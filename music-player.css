@@ -10,7 +10,7 @@
 .record-body{fill:var(--ink)}.record-grooves{stroke:var(--paper);stroke-width:.5;opacity:.3}.record-label{fill:var(--red)}.record-disc text{fill:var(--paper);font:18px Georgia,serif;letter-spacing:.1em}.record-disc .record-side{font-size:9px;letter-spacing:.16em}.record-hole{fill:var(--paper)}.record-rule{fill:none;stroke:var(--paper);stroke-width:.6}
 .selected-track{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;margin:20px 0;min-height:64px}
 #track-number{font:28px/1.25 var(--display);color:var(--red)}
-#track-title{font:18px/1.5 var(--display);white-space:nowrap}
+#track-title{font:600 18px/1.5 var(--display);white-space:nowrap}
 #track-artist{font:12px/1.65 var(--body);margin-top:8px;overflow-wrap:anywhere}
 .player-controls{display:flex;justify-content:space-between;align-items:center;gap:4px;margin:16px 0}
 .page-music .player-controls button{display:grid;place-items:center;width:40px;height:44px;border:0;background:transparent;color:var(--ink)}
