@@ -104,7 +104,7 @@ html, body { overflow-x: clip; }
   overflow: clip;
   min-height: 300px;
   padding: 28px 26px;
-  background: var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='none' stroke='white' stroke-width='.4' stroke-opacity='.55' d='M32 58S4 40 4 20A14 14 0 0 1 32 14 14 14 0 0 1 60 20C60 40 32 58 32 58Z'/%3E%3C/svg%3E") 60px 100% / 340px auto no-repeat;
+  background: var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='none' stroke='white' stroke-width='.4' stroke-opacity='.55' d='M32 58S4 40 4 20A14 14 0 0 1 32 14 14 14 0 0 1 60 20C60 40 32 58 32 58Z'/%3E%3C/svg%3E") calc(100% + 40px) calc(100% + 12px) / 270px auto no-repeat;
   color: #fff;
 }
 .site-shell .intro-title > p { font-size: clamp(34px, 3.4vw, 46px); line-height: 1.25; color: #fff; }
