@@ -132,10 +132,10 @@ body *:has(.nz[open]) { animation: none; transform: none; filter: none; contain:
 #guide:has(#guide-topic-tips[open]) .guide-panel-tips,
 #guide:has(#guide-topic-examples[open]) .guide-panel-examples,
 #guide:has(#guide-topic-budget[open]) .guide-panel-budget,
-#guide:has(#guide-topic-recommended[open]) .guide-panel-recommended,
+#guide:has(:is(#guide-topic-recommended, #guide-jump-recommended)[open]) .guide-panel-recommended,
 #guide:has(#guide-topic-models[open]) .guide-panel-models,
-#guide:has(#guide-topic-output[open]) .guide-panel-output,
-#guide:has(#guide-topic-memory[open]) .guide-panel-memory,
+#guide:has(:is(#guide-topic-output, #guide-jump-output)[open]) .guide-panel-output,
+#guide:has(:is(#guide-topic-memory, #guide-jump-memory)[open]) .guide-panel-memory,
 #guide:has(#guide-topic-commands[open]) .guide-panel-commands,
 #guide:has(#guide-topic-transfer[open]) .guide-panel-transfer,
 #guide:has(#guide-topic-restore[open]) .guide-panel-restore { display: block; }
@@ -144,23 +144,20 @@ body *:has(.nz[open]) { animation: none; transform: none; filter: none; contain:
 .nody-guide-choice + .nody-guide-choice > summary { border-top: 0; }
 .site-shell #guide-tabs .nody-guide-choice > summary { border-color: var(--line); --hover-move: translateX(8px); }
 @media (min-width: 1040px) and (pointer: fine) { #guide-tabs .nody-guide-choice > summary { min-height: 36px; padding: 7px 12px 7px 9px; font-size: 14px; } }
-.site-shell #guide-tabs .nody-guide-choice[open] > summary {
+.site-shell #guide-tabs .nody-guide-choice[open] > summary,
+.site-shell #guide:has(#guide-jump-recommended[open]) #guide-topic-recommended > summary,
+.site-shell #guide:has(#guide-jump-output[open]) #guide-topic-output > summary,
+.site-shell #guide:has(#guide-jump-memory[open]) #guide-topic-memory > summary {
   outline: 2px solid var(--red);
   outline-offset: -2px;
   border-left-color: var(--red);
   color: var(--red);
   pointer-events: none;
 }
-/* 표 안의 이동 글자: 누르면 그 항목을 보여 준다 */
-.nody-guide-panels { position: relative; }
-.guide-bookmark-target { position: absolute; top: -112px; left: 0; width: 1px; height: 100vh; padding: 0; border: 0; opacity: 0; pointer-events: none; }
-.nody-guide-panel[tabindex] { outline: 0; }
-#guide:has(#guide-jump-recommended:focus, .guide-panel-recommended:is(:focus-within, :active)) .nody-guide-panel:not(.guide-panel-recommended),
-#guide:has(#guide-jump-output:focus, .guide-panel-output:is(:focus-within, :active)) .nody-guide-panel:not(.guide-panel-output),
-#guide:has(#guide-jump-memory:focus, .guide-panel-memory:is(:focus-within, :active)) .nody-guide-panel:not(.guide-panel-memory) { display: none; }
-#guide:has(#guide-jump-recommended:focus, .guide-panel-recommended:is(:focus-within, :active)) .guide-panel-recommended,
-#guide:has(#guide-jump-output:focus, .guide-panel-output:is(:focus-within, :active)) .guide-panel-output,
-#guide:has(#guide-jump-memory:focus, .guide-panel-memory:is(:focus-within, :active)) .guide-panel-memory { display: block; }
+/* 본문 이동과 메뉴는 같은 details 그룹의 선택 상태를 쓴다. */
+.nody-guide-jump > summary { list-style: none; cursor: var(--sh-cur-act, pointer); }
+.nody-guide-jump > summary::-webkit-details-marker { display: none; }
+.nody-guide-jump > .guide-inline-link { display: inline-block; }
 .guide-inline-link.nody-link { border-bottom: 1px solid currentColor; }
 .guide-inline-link.nody-link:is(:hover, :active) { background: var(--red); color: var(--paper); }
 @media (max-width: 800px) {
@@ -171,7 +168,8 @@ body *:has(.nz[open]) { animation: none; transform: none; filter: none; contain:
 /* 홈페이지에서는 플랫폼 단추 줄이 긋던 선 */
 .nody-guide-panel > .settings-platform-title:not(.is-ruled) { padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
 .nody-guide-panel > .guide-list { margin-bottom: 24px; }
-.nody-guide-panel > .guide-external-row {
+.nody-guide-panel > .guide-external-row,
+.nody-guide-panel > .nody-guide-jump > .guide-external-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -181,8 +179,8 @@ body *:has(.nz[open]) { animation: none; transform: none; filter: none; contain:
   border: 1px solid var(--line);
   font: 700 var(--sh-body-size)/var(--sh-reading-leading) var(--body);
 }
-.nody-guide-panel > .guide-external-row > .guide-row-action { flex: none; color: var(--red); font-size: var(--guide-note-size); }
-.nody-guide-panel > .guide-external-row:active { border-color: var(--red); }
+.nody-guide-panel .guide-external-row > .guide-row-action { flex: none; color: var(--red); font-size: var(--guide-note-size); }
+.nody-guide-panel .guide-external-row:active { border-color: var(--red); }
 .nody-guide-panel .guide-table-disclosure > summary { pointer-events: none; }
 .nody-url { overflow-wrap: anywhere; user-select: all; }
 .nody-url-row { display: grid; gap: 4px; padding: 14px 16px; border: 1px solid var(--line); }

@@ -36,9 +36,9 @@
       const widths = items.map(item => item.getBoundingClientRect().width);
       const total = widths.reduce((sum, width) => sum + width, 0) + gap * (items.length - 1);
       const overflow = total > rail.clientWidth;
-      const available = rail.clientWidth - (overflow ? 52 : 0);
       rail.classList.toggle('has-overflow', overflow);
       rail.classList.add('is-enhanced');
+      const available = nav.clientWidth;
       const pages = [[]];
       let used = 0;
       items.forEach((item, index) => {

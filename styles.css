@@ -1864,21 +1864,15 @@ footer button { height: 40px; width: 40px; border: 0; background: var(--ink); co
     margin: 0;
     align-self: center;
     grid-template-columns: 26px minmax(0, 1fr) 26px;
-    gap: 0;
+    column-gap: 6px;
     position: relative;
     top: 5px;
   }
   .site-header .sh-nav-arrow { display: flex; width: 26px; min-width: 26px; height: 38px; text-decoration: none; position: relative; }
-  .site-header .sh-nav-arrow:first-child { left: -7px; }
-  .site-header .sh-nav-arrow:last-child { left: 5px; }
-  .site-header:has(> .character-switcher) .sh-nav-arrow:last-child { left: -2px; }
   .site-header .sh-nav-rail.is-enhanced:not(.has-overflow) { grid-template-columns: minmax(0, 1fr); }
   .site-header .sh-nav-rail.is-enhanced:not(.has-overflow) > .sh-nav-arrow { display: none; }
   .site-header .sh-nav-arrow[aria-disabled="true"] { opacity: .354; cursor: default; }
   .site-header .sh-nav-arrow svg { width: 16px; height: 16px; translate: 0 -5px; }
-  .site-header .sh-nav-arrow:first-child svg { translate: 7px -5px; }
-  .site-header .sh-nav-arrow:last-child svg { translate: -5px -5px; }
-  .site-header:has(> .character-switcher) .sh-nav-arrow:last-child svg { translate: 2px -5px; }
   .site-header .sh-nav-rail nav {
     display: flex;
     justify-content: start;
