@@ -1,7 +1,38 @@
 <!doctype html><html><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://fastly.jsdelivr.net https://gcore.jsdelivr.net https://hangeul.pstatic.net; img-src data: blob: https:; media-src data: blob:; font-src data: https://fonts.gstatic.com https://cdn.jsdelivr.net https://fastly.jsdelivr.net https://gcore.jsdelivr.net https://hangeul.pstatic.net; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://fastly.jsdelivr.net https://gcore.jsdelivr.net https://hangeul.pstatic.net; img-src data: blob: https:; media-src data: blob:; font-src data: https://fonts.gstatic.com https://cdn.jsdelivr.net https://fastly.jsdelivr.net https://gcore.jsdelivr.net https://hangeul.pstatic.net; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><script data-page-guard>/* No right-click menu, text dragging or image dragging. Copy buttons and text fields keep working. */
+(() => {
+  'use strict';
+  const mark = '475395ed';
+  const field = 'textarea, [contenteditable=""], [contenteditable="true"], input:not([type="range"], [type="checkbox"], [type="radio"], [type="button"], [type="submit"])';
+  for (const type of ['contextmenu', 'selectstart', 'dragstart']) {
+    addEventListener(type, event => {
+      const target = event.target?.nodeType === 1 ? event.target : event.target?.parentElement;
+      if (target?.closest(field) || (type === 'dragstart' && target?.closest('[draggable="true"]'))) return;
+      event.preventDefault();
+    }, { capture: true });
+  }
+  const rules = 'img, a { -webkit-user-drag: none; -webkit-touch-callout: none; } @media (hover: none) { html { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } textarea, input { -webkit-user-select: text; user-select: text; } }';
+  try {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(rules);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+  } catch {
+    const style = document.createElement('style');
+    style.textContent = rules;
+    document.head.append(style);
+  }
+  if (window.top !== window) return;
+  const settle = () => {
+    for (const part of document.querySelectorAll('section, article, header, footer, nav, figure, dialog')) if (!part.dataset.r) part.dataset.r = mark;
+  };
+  let timer = 0;
+  const later = () => { clearTimeout(timer); timer = setTimeout(settle, 400); };
+  const start = () => { settle(); new MutationObserver(later).observe(document.body, { childList: true, subtree: true }); };
+  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', start) : start();
+})();
+</script>
   <meta name="referrer" content="no-referrer">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <style>

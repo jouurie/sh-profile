@@ -1,0 +1,204 @@
+/* The existing home is the resting state; these styles add its entrance and interaction feedback. */
+#home [data-sh-home-control] { touch-action: pan-y; }
+#home [data-sh-home-control]:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+#home .heart-outline:focus-visible { outline: none; }
+#home .heart-outline:focus-visible > path:first-child {
+  stroke: var(--paper);
+  stroke-width: 8;
+}
+/* The portrait only drifts right and down, so its cropped right and bottom edges stay covered. */
+#home .hero-art > img {
+  transform-origin: 50% 100%;
+  translate: calc(var(--sh-home-x, 0px) + var(--sh-home-shift, 0px)) calc(var(--sh-home-y, 0px) + var(--sh-home-drop, 0px));
+}
+#home .hero-art .heart-outline {
+  translate: calc(var(--sh-home-x, 0px) * -2.6) calc(var(--sh-home-y, 0px) * -2.4 - var(--sh-home-drop, 0px));
+}
+#home .hero-art .hand-note {
+  translate: calc(var(--sh-home-x, 0px) * 3.4 + var(--drag-x, 0px)) calc(var(--sh-home-y, 0px) * 3 + var(--sh-home-drop, 0px) * 1.6 + var(--drag-y, 0px));
+}
+#home .hero-art .stamp {
+  translate: calc(var(--sh-home-x, 0px) * -1.8 + var(--drag-x, 0px)) calc(var(--sh-home-y, 0px) * -1.6 + var(--drag-y, 0px));
+}
+#home .hero-art :is(.hand-note, .stamp) { rotate: var(--drag-turn, 0deg); cursor: grab; touch-action: pan-y; user-select: none; }
+#home .hero-art :is(.hand-note, .stamp).is-held { cursor: grabbing; transition: none; }
+#home .hero-art:has(.is-held) { z-index: 4; }
+#home .sh-home-imprint {
+  position: absolute;
+  z-index: 3;
+  opacity: .722;
+  mix-blend-mode: multiply;
+  background: transparent;
+  pointer-events: none;
+}
+
+/* Entrance: heart, portrait, note, then the stamp lands and jolts the document. */
+#home .heart-outline { animation: sh-heart-in 817ms cubic-bezier(.203, .801, .301, 1) backwards; }
+#home .hero-art > img { animation: sh-portrait-in 817ms cubic-bezier(.163, 1, .304, 1) 41ms backwards; }
+#home .hero-art .hand-note { animation: sh-note-in 757ms cubic-bezier(.203, .801, .301, 1) 139ms backwards; }
+#home .hero-art .stamp { animation: sh-stamp-in 419ms cubic-bezier(.604, 0, .802, .401) 337ms backwards; }
+#home .hero-document { animation: sh-jolt 337ms linear 638ms; }
+#home .name-line { --rise: -36px; animation: sh-reveal-rise 618ms cubic-bezier(.163, 1, .304, 1) backwards; }
+#home .sh-hook { animation: sh-title-wipe 757ms cubic-bezier(.084, 1, .201, 1) backwards; }
+#home :is(.hero-lede, .hero-caption, .approval, .hero-actions) { --rise: 36px; animation: sh-reveal-rise 618ms cubic-bezier(.163, 1, .304, 1) backwards; }
+#home .hero-lede { animation-delay: 13ms; }
+#home .hero-caption { animation-delay: 29ms; }
+#home .approval { animation-delay: 53ms; }
+#home .hero-actions { animation-delay: 67ms; }
+#home .tags .tag-row > span { animation: sh-tag-in 419ms cubic-bezier(.301, 1.702, .503, 1) calc(23ms + var(--tag-order, 0) * 13ms) backwards; }
+#home .red-band { animation: sh-band-in 716ms cubic-bezier(.084, 1, .201, 1) 41ms backwards; }
+@keyframes sh-heart-in { from { scale: 0; } 48% { scale: 1.16; } 70% { scale: .95; } 86% { scale: 1.02; } }
+@keyframes sh-portrait-in { from { opacity: 0; translate: 0 130px; } }
+@keyframes sh-note-in { from { opacity: 0; translate: 220px -150px; rotate: 58deg; } 60% { opacity: 1; translate: -10px 8px; rotate: -12deg; } 80% { translate: 4px -2px; rotate: 6deg; } }
+@keyframes sh-stamp-in { from { opacity: 0; scale: 3.4; } 72% { opacity: 1; scale: .86; animation-timing-function: ease-out; } 88% { scale: 1.06; } }
+@keyframes sh-jolt { 15% { translate: 0 7px; } 35% { translate: -4px -4px; } 55% { translate: 3px 3px; } 75% { translate: -1px -2px; } }
+@keyframes sh-tag-in { from { opacity: 0; scale: .3; translate: 0 18px; } 16% { opacity: 1; } }
+@keyframes sh-band-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+#home .sh-home-response {
+  position: absolute;
+  z-index: 4;
+  top: 59%;
+  right: 12px;
+  max-width: min(85%, 276px);
+  padding: 8px 12px;
+  border: 1px solid var(--red);
+  background: var(--paper);
+  color: var(--ink);
+  font: 14px/1.6 var(--body);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  box-shadow: 2px 3px 0 var(--line);
+  pointer-events: none;
+}
+#home .sh-home-response[data-kind="note"] {
+  font-family: 'Nanum Pen Script', cursive;
+  color: var(--red);
+  font-size: 21px;
+  line-height: 1.3;
+  white-space: pre-line;
+}
+#home .sh-home-response[data-kind="heart"] { color: var(--red); }
+#home .sh-home-response[data-kind="heart-meter"] {
+  width: 216px;
+  color: var(--red);
+}
+#home .sh-home-meter-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+#home .sh-home-meter-label strong { font: 700 23px/1.2 var(--display); }
+#home .sh-home-meter-track { display: block; height: 3px; margin: 4px 0 4px; background: var(--line); }
+#home .sh-home-meter-fill { display: block; height: 100%; background: var(--red); transform-origin: left center; transform: scaleX(.98); }
+#home .sh-home-meter-status { font-size: 11px; color: var(--ink); }
+#home .sh-home-note-back {
+  position: absolute;
+  inset: 0 0 auto;
+  min-height: 100%;
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: 4px 6px;
+  background: var(--paper);
+  color: var(--red);
+  font: 19px/1.15 'Nanum Pen Script', cursive;
+  box-shadow: inset 0 1px 0 var(--line);
+  pointer-events: none;
+  white-space: normal;
+}
+#home .sh-home-note-back small { color: var(--ink); font: 11px/1.2 var(--body); }
+#home .sh-home-stamp-comment {
+  position: absolute;
+  z-index: 4;
+  bottom: 32px;
+  left: 126px;
+  max-width: min(240px, calc(100% - 138px));
+  padding: 6px 8px;
+  background: var(--paper);
+  border: 1px solid var(--red);
+  color: var(--red);
+  font: 21px/1.2 'Nanum Pen Script', cursive;
+  pointer-events: none;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#home .stamp[data-sh-stamp-state="rejected"] > span,
+#home .stamp[data-sh-stamp-state="personal"] > span { font-size: 9px; }
+#home [data-sh-home-control="report"].sh-home-selected {
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-underline-offset: 4px;
+}
+#home [data-sh-home-control="tag"].sh-home-selected {
+  box-shadow: 0 0 0 2px var(--red);
+}
+#home [data-sh-home-control="tag"] { transition-duration: 149ms; }
+#home .red-band > p { position: relative; }
+#home .sh-home-banner-hit,
+#home .sh-home-banner-hit:is(:hover,:active,.is-pressed) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px; min-width: 40px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+  box-shadow: none;
+  transform: none;
+  filter: none;
+}
+#home .sh-home-banner-hit.sh-home-selected { box-shadow: inset 0 -2px 0 var(--paper); }
+#home .sh-home-banner-hit:focus-visible { outline-color: var(--paper); }
+#home #intro-copy > p {
+  border-inline-start: 2px solid var(--line);
+  padding: 4px 12px;
+}
+#home #intro-copy > p:is(.sh-home-bookmark,:focus-visible,[aria-pressed="true"]) { border-inline-start-color: var(--red); }
+#home .sh-home-margin-note {
+  display: block;
+  margin-top: 6px;
+  text-align: right;
+  color: var(--red);
+  font: 16px/1.35 'Nanum Pen Script', cursive;
+  pointer-events: none;
+}
+#home .home-bottom strong .sh-home-link-arrow { display: inline-block; font: inherit; }
+#home .sh-home-heart-ripple { fill: none; stroke: var(--red); stroke-width: 2.5; pointer-events: none; transform-box: fill-box; transform-origin: center; }
+#home .hero-actions .button.sh-home-cta-hint { box-shadow: inset 0 -2px 0 var(--red); }
+@media (hover: hover) and (pointer: fine) {
+  #home .heart-outline.sh-home-heart-hover { filter: drop-shadow(-14px 14px 0 var(--ink)) brightness(1.055); }
+  #home [data-sh-home-control="report"]:hover { text-decoration: underline; text-underline-offset: 3px; }
+  #home .sh-home-banner-hit:hover { box-shadow: inset 0 -2px 0 var(--paper); }
+  #home #intro-copy > p:hover { border-inline-start-color: var(--red); }
+}
+@media (max-width: 700px) {
+  #home .hero-art .hand-note:not(.is-held) { transition: transform 177ms ease-out, translate 149ms ease-out; }
+  #home .hero-art.sh-home-popup-active .hand-note { translate: var(--drag-x, 0px) calc(var(--drag-y, 0px) - 20px); }
+  #home .sh-home-response {
+    top: auto;
+    bottom: 4px;
+    right: 4px;
+    max-width: calc(100% - 108px);
+    padding: 4px 8px;
+    font-size: 13px;
+  }
+  #home .sh-home-response[data-kind="note"] { font-size: 17px; }
+  #home .sh-home-meter-label strong { font-size: 20px; }
+  #home .sh-home-note-back { font-size: 16px; line-height: 1.1; }
+  #home .sh-home-note-back small { font-size: 10px; line-height: 1.2; }
+  #home .sh-home-stamp-comment { bottom: 6px; left: 84px; max-width: calc(100% - 88px); font-size: 18px; padding: 4px 6px; }
+  #home .stamp[data-sh-stamp-state] > span { font-size: 8px; }
+}
+
+/* Resting controls retain the document look while exposing their real hit and focus cues. */
+#home [data-sh-home-control]:not([data-sh-home-control="paragraph"]):active { outline: 2px solid var(--red); outline-offset: 2px; }
+#home .sh-home-banner-hit:active { outline-color: var(--paper); }

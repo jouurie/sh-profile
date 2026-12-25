@@ -1,0 +1,242 @@
+/* 노디 소개에서만 다른 모양. 홈페이지 CSS(fonts, styles, home-interactions, music-player) 다음에 불러온다.
+   HTML은 .agents/tools/build-sh-nody-intro.cjs가 홈페이지에서 뽑는다. */
+
+/* ---------- 폭: 본문 920px, 양옆은 비운다 ---------- */
+@media (min-width: 1040px) {
+  .site-shell { max-width: 920px; padding-inline: 0; }
+  .hero-copy { padding: 36px 16px 0 36px; }
+  .hero-details { padding: 0 16px 40px 36px; }
+  .approval dd { font-size: 21px; }
+  .hand-note { font-size: 27px; }
+  .stamp { left: 0; width: 112px; height: 112px; }
+  .red-band { padding: 18px 36px; }
+  .red-band p { font-size: 25px; }
+  .intro-grid { grid-template-columns: 200px minmax(0, 1fr); gap: 36px; }
+  #intro-copy, #profile-content { column-gap: 36px; }
+  #intro-copy { max-width: none; }
+  /* 사진은 기본 정보 옆에만 두고, 아래 구획은 본문 폭을 다 쓴다 */
+  .dossier { display: block; position: relative; }
+  .profile-photo { position: absolute; left: 0; top: 0; width: 196px; }
+  #profile-content > .file-section:first-child { min-height: 352px; margin-left: 232px; }
+  #profile-content > .file-section:first-child .text-block { grid-template-columns: 132px minmax(0, 1fr); }
+  .world-grid, .ideas-grid { column-gap: 30px; }
+  .people-grid { gap: 16px; }
+  .person { grid-template-columns: 54px minmax(0, 1fr); gap: 14px; padding: 18px 14px; }
+  .person-mark { height: 72px; }
+  .starts-grid { gap: 24px 18px; }
+  .home-bottom strong { font-size: 23px; }
+  .guide-layout { grid-template-columns: 186px minmax(0, 1fr); gap: 32px; }
+  .music-layout { grid-template-columns: 280px minmax(0, 1fr); gap: 32px; }
+  .intro-title { position: static; }
+}
+
+/* ---------- 한 장으로 이어지는 구획 ---------- */
+.view { position: relative; padding-bottom: 64px; }
+.view:not(#home) { padding-top: 0; }
+.view > .page-title { margin-top: 0; }
+.sh-section-break { display: flex; justify-content: center; margin: 0 0 56px; color: var(--red); }
+.sh-section-break svg { fill: none; stroke: currentColor; stroke-width: .8; overflow: visible; }
+.home-bottom { margin-bottom: 0; }
+.page-title, .file-section > h2, .document-top { position: relative; }
+:is(.page-title, .file-section > h2, .document-top)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: min(42px, 16%);
+  height: 2px;
+  background: var(--red);
+  pointer-events: none;
+}
+
+/* ---------- 라벨로 움직이는 메뉴 ---------- */
+@media (min-width: 801px) { .site-header .sh-nav-rail .sh-nav-arrow { display: none; } }
+.home-bottom .nody-link, .site-footer .nody-link { text-decoration: underline; text-underline-offset: 3px; }
+.nody-jump, .nody-nav-edge {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+/* 초점이 옮겨 갈 때 브라우저는 표식을 화면 가운데에 둔다. 표식을 화면만큼 길게 잡아야 제목이 위에 온다 */
+.nody-jump { top: -44px; left: 0; height: 100vh; }
+#jump-home { top: -160px; }
+.site-shell { overflow-y: clip; }
+.site-shell :is(.nody-jump, .nody-nav-edge):focus-visible { outline: 0; }
+.sh-nav-group { position: relative; }
+.site-nav {
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+.site-nav::-webkit-scrollbar { display: none; }
+.site-nav label { flex: none; padding: 10px 0; font-size: 14px; font-weight: 600; line-height: 1.5; }
+.site-nav label > span { border-bottom: 2px solid transparent; padding-bottom: 4px; transition: border-color .157s ease; }
+.site-footer { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; border-top: 2px solid var(--ink); }
+.site-footer .nody-link { font-family: var(--display); font-size: 23px; }
+.site-footer .nody-link span { margin-left: 20px; font-family: Georgia, serif; font-size: 9px; }
+.nody-back { display: grid; place-items: center; width: 40px; height: 40px; background: var(--ink); color: var(--paper); font-size: 20px; }
+
+@media (max-width: 800px) {
+  .view { padding-bottom: 44px; }
+  .sh-section-break { margin-bottom: 40px; }
+  .nody-jump { top: -56px; }
+  .site-header .sh-nav-rail.is-enhanced { grid-template-columns: 26px minmax(0, 1fr) 26px; }
+  .site-nav { justify-content: start; gap: 0; min-height: 46px; scroll-snap-type: x mandatory; }
+  .site-nav label { position: relative; display: flex; align-items: center; min-height: 44px; padding: 7px 0; font-size: 15px; font-weight: 700; }
+  .site-nav label > span { translate: 0 -2px; }
+}
+@media (max-width: 540px) {
+  .site-shell { padding-inline: 12px; }
+  .site-footer { padding: 18px 0; }
+  .site-footer .nody-link { font-size: 21px; }
+  .site-footer .nody-link span { display: block; margin: 0; font-size: 8px; }
+}
+
+/* ---------- 그림 확대 ---------- */
+.nz > summary { display: block; list-style: none; cursor: zoom-in; }
+.nz > summary::-webkit-details-marker { display: none; }
+.nz[open] { min-height: 100px; }
+.site-shell .nz[open] > summary {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #171717ef;
+  box-shadow: none;
+  transform: none;
+  filter: none;
+  cursor: zoom-out;
+}
+.site-shell .nz[open] img { width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 40px); aspect-ratio: auto; object-fit: contain; transform: none; animation: none; }
+.nz[open] > summary::after { content: '×'; position: fixed; right: 14px; top: 6px; color: var(--paper); font: 30px/1 sans-serif; }
+body *:has(.nz[open]) { animation: none; transform: none; filter: none; contain: none; overflow: visible; z-index: auto; }
+.opening-image { cursor: inherit; }
+
+/* ---------- 이용 가이드 ---------- */
+.nody-guide-panels { min-width: 0; }
+.nody-guide-panel { display: none; }
+#guide:has(#guide-topic-progress[open]) .guide-panel-progress,
+#guide:has(#guide-topic-tips[open]) .guide-panel-tips,
+#guide:has(#guide-topic-examples[open]) .guide-panel-examples,
+#guide:has(#guide-topic-budget[open]) .guide-panel-budget,
+#guide:has(#guide-topic-recommended[open]) .guide-panel-recommended,
+#guide:has(#guide-topic-models[open]) .guide-panel-models,
+#guide:has(#guide-topic-output[open]) .guide-panel-output,
+#guide:has(#guide-topic-memory[open]) .guide-panel-memory,
+#guide:has(#guide-topic-commands[open]) .guide-panel-commands,
+#guide:has(#guide-topic-transfer[open]) .guide-panel-transfer,
+#guide:has(#guide-topic-restore[open]) .guide-panel-restore { display: block; }
+.nody-guide-choice > summary { display: block; cursor: var(--sh-cur-act, pointer); list-style: none; }
+.nody-guide-choice > summary::-webkit-details-marker { display: none; }
+.nody-guide-choice + .nody-guide-choice > summary { border-top: 0; }
+.site-shell #guide-tabs .nody-guide-choice > summary { border-color: var(--line); --hover-move: translateX(8px); }
+@media (min-width: 1040px) and (pointer: fine) { #guide-tabs .nody-guide-choice > summary { min-height: 36px; padding: 7px 12px 7px 9px; font-size: 14px; } }
+.site-shell #guide-tabs .nody-guide-choice[open] > summary {
+  outline: 2px solid var(--red);
+  outline-offset: -2px;
+  border-left-color: var(--red);
+  color: var(--red);
+  pointer-events: none;
+}
+/* 표 안의 이동 글자: 누르면 그 항목을 보여 준다 */
+.nody-guide-panels { position: relative; }
+.guide-bookmark-target { position: absolute; top: -112px; left: 0; width: 1px; height: 100vh; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+.nody-guide-panel[tabindex] { outline: 0; }
+#guide:has(#guide-jump-recommended:focus, .guide-panel-recommended:is(:focus-within, :active)) .nody-guide-panel:not(.guide-panel-recommended),
+#guide:has(#guide-jump-output:focus, .guide-panel-output:is(:focus-within, :active)) .nody-guide-panel:not(.guide-panel-output),
+#guide:has(#guide-jump-memory:focus, .guide-panel-memory:is(:focus-within, :active)) .nody-guide-panel:not(.guide-panel-memory) { display: none; }
+#guide:has(#guide-jump-recommended:focus, .guide-panel-recommended:is(:focus-within, :active)) .guide-panel-recommended,
+#guide:has(#guide-jump-output:focus, .guide-panel-output:is(:focus-within, :active)) .guide-panel-output,
+#guide:has(#guide-jump-memory:focus, .guide-panel-memory:is(:focus-within, :active)) .guide-panel-memory { display: block; }
+.guide-inline-link.nody-link { border-bottom: 1px solid currentColor; }
+.guide-inline-link.nody-link:is(:hover, :active) { background: var(--red); color: var(--paper); }
+@media (max-width: 800px) {
+  #guide-tabs > .guide-nav-group:nth-child(2) { grid-area: 1 / 2 / 3 / 3; }
+  #guide-tabs > .guide-nav-group:nth-child(3) { grid-area: 2 / 1 / 4 / 2; }
+  #guide-tabs > .guide-nav-group:nth-child(4) { grid-area: 3 / 2 / 4 / 3; }
+}
+/* 홈페이지에서는 플랫폼 단추 줄이 긋던 선 */
+.nody-guide-panel > .settings-platform-title:not(.is-ruled) { padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
+.nody-guide-panel > .guide-list { margin-bottom: 24px; }
+.nody-guide-panel > .guide-external-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-block-size: 44px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  font: 700 var(--sh-body-size)/var(--sh-reading-leading) var(--body);
+}
+.nody-guide-panel > .guide-external-row > .guide-row-action { flex: none; color: var(--red); font-size: var(--guide-note-size); }
+.nody-guide-panel > .guide-external-row:active { border-color: var(--red); }
+.nody-guide-panel .guide-table-disclosure > summary { pointer-events: none; }
+.nody-url { overflow-wrap: anywhere; user-select: all; }
+.nody-url-row { display: grid; gap: 4px; padding: 14px 16px; border: 1px solid var(--line); }
+.copy-content { user-select: all; }
+.play-ideas .mascot-note { position: absolute; right: 0; top: calc(var(--sh-body-size) * var(--sh-reading-leading)); }
+@media (max-width: 540px) {
+  .play-ideas .mascot-note { position: static; display: inline-block; vertical-align: baseline; margin-left: 8px; }
+}
+.mascot-note > summary { padding: 0 3px; color: var(--red); font: 16px/1.25 'Nanum Pen Script', cursive; white-space: nowrap; list-style: none; cursor: var(--sh-cur-act, pointer); }
+.mascot-note > summary::-webkit-details-marker { display: none; }
+.mascot-note .mascot-guidance { position: absolute; inset: calc(100% + 6px) 0 auto auto; z-index: 20; width: min(300px, calc(100vw - 64px)); max-height: none; margin: 0; padding: 18px; }
+
+/* ---------- 플레이리스트: 음반과 곡 목록 ---------- */
+.music-layout { align-items: stretch; }
+.record-sleeve { min-width: 0; }
+#track-list .track-button { cursor: inherit; }
+@media (min-width: 801px) {
+  #track-list { grid-template-rows: repeat(6, 1fr); grid-auto-flow: column; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+  #track-list > li:nth-child(7) { border-top: 1px solid var(--line); }
+  #track-list .track-button b { white-space: normal; }
+}
+@media (max-width: 800px) { #track-list { row-gap: 0; } }
+
+/* ---------- 누르는 기능이 없는 것은 누를 수 있어 보이지 않게 ---------- */
+.approval dd { text-decoration: none; }
+#home .hero-art :is(.hand-note, .stamp) { cursor: inherit; touch-action: auto; }
+
+/* ---------- 움직임: 홈페이지의 반응을 스크립트 없이 ---------- */
+.nody-link, .nody-back { transition: transform .236s cubic-bezier(.301, 1.702, .503, 1), box-shadow .197s ease-out, color .197s ease, background-color .157s ease, background-size .337s cubic-bezier(.203, .803, .204, 1); }
+.home-bottom .nody-link { display: block; padding: 20px 16px; background: linear-gradient(var(--red), var(--red)) no-repeat left bottom / 100% 0; }
+.home-bottom .nody-link + .nody-link { border-left: 1px solid var(--line); }
+.home-bottom .nody-link:active { background-size: 100% 100%; color: var(--paper); }
+.site-nav label:active { color: var(--red); }
+.nody-back:active, .brand.nody-link:active { transform: translateY(2px) scale(.94); }
+#track-list .track-button:active { background-size: 100% 100%; }
+@media (hover: hover) and (pointer: fine) {
+  .home-bottom .nody-link:hover { background-size: 100% 100%; color: var(--paper); }
+  .home-bottom .nody-link:hover strong { left: 12px; }
+  .site-nav label:hover { color: var(--red); }
+  .site-nav label:hover > span { border-color: var(--red); }
+  .nody-back:hover { transform: translateY(-8px); box-shadow: 0 8px 0 var(--ink); background: var(--red); }
+  .nody-guide-panel > .guide-external-row:hover { border-color: var(--red); }
+  .record-sleeve:hover .record-disc { animation-play-state: running; }
+  :is(.text-block, .person, .opening-copy, .reading-copy, .page-title, .guide-card, .guide-list) :is(p, li):hover { text-decoration: underline 1px var(--red); text-underline-offset: .22em; }
+}
+@media (min-width: 1040px) { .home-bottom .nody-link { padding: 24px 24px; } }
+@media (max-width: 540px) { .home-bottom .nody-link { padding: 18px 10px; } }
+@supports (animation-timeline: view()) {
+  :is(.intro-section > .section-heading, .intro-title, .home-bottom, .file-section, .world-lead, .profile-photo, .person, .opening, .world-art, .music-sheet, .sh-section-break) {
+    animation: nody-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 120px;
+  }
+  .person:nth-child(even), .opening:nth-child(even) { --turn: -3deg; }
+  :is(.person, .opening) { --turn: 3deg; }
+  @keyframes nody-rise { from { opacity: 0; translate: 0 48px; rotate: var(--turn, 0deg); } 30% { opacity: 1; } }
+}
