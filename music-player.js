@@ -10,7 +10,7 @@
   const play = $('track-play'), seek = $('track-seek'), volume = $('track-volume'), mute = $('track-mute');
   let preferredVolume = Number(volume.value), lastAudibleVolume = preferredVolume || 50;
   let selected = 0, widget, ready = false, playing = false, duration = 0, repeatOne = false, failed = false, dead = false;
-  let loadTimer, requestTimer;
+  let loadTimer, requestTimer, begun = false, createdURL;
   const setStatus = text => {
     const status = $('player-status');
     if (status) status.textContent = text;
@@ -53,7 +53,7 @@
   function waitForPlay() {
     window.clearTimeout(requestTimer);
     requestTimer = window.setTimeout(() => {
-      if (!dead && !playing && !failed) setStatus('재생이 시작되지 않았습니다. 재생을 다시 누르거나 원본 링크를 이용해 주세요.');
+      if (!dead && !playing && !failed) begun = false, setStatus('재생이 시작되지 않았습니다. 재생을 다시 누르거나 원본 링크를 이용해 주세요.');
     }, 10000);
   }
   const buttons = tracks.map((track, index) => {
@@ -79,6 +79,7 @@
     clearTimers();
     selected = (index + tracks.length) % tracks.length;
     failed = false;
+    begun = start;
     duration = 0;
     const track = tracks[selected]; $('track-number').textContent = String(selected + 1).padStart(2, '0');
     buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === selected)));
@@ -102,7 +103,7 @@
       window.clearTimeout(requestTimer);
       widget.pause();
     } else {
-      if (failed) { failed = false; widget.load(currentURL(), { auto_play: true }); }
+      if (failed || !begun) { failed = false; begun = true; widget.load(currentURL(), { auto_play: true }); }
       else widget.play();
       setStatus('재생을 요청했습니다.');
       waitForPlay();
@@ -166,14 +167,15 @@
       await window.RieYouTube.sdk();
       if (dead) return;
       loadTimer = window.setTimeout(() => { if (!ready && !dead) failure('플레이어 연결이 지연되고 있습니다.'); }, 15000);
-      widget = window.RieYouTube.create('youtube-player', currentURL(), {
+      createdURL = currentURL(); begun = false;
+      widget = window.RieYouTube.create('youtube-player', createdURL, {
         ready() {
           if (dead) return;
           window.clearTimeout(loadTimer);
           ready = true;
           failed = false;
           setVolume(Number(volume.value));
-          widget.load(currentURL(), { auto_play: false });
+          if (currentURL() !== createdURL) widget.load(currentURL(), { auto_play: false });
           controls();
           setStatus('');
         },

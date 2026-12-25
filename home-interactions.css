@@ -182,7 +182,8 @@
 }
 @media (max-width: 700px) {
   #home .hero-art .hand-note:not(.is-held) { transition: transform 177ms ease-out, translate 149ms ease-out; }
-  #home .hero-art.sh-home-popup-active .hand-note { translate: var(--drag-x, 0px) calc(var(--drag-y, 0px) - 20px); }
+  #home .hero-art.sh-home-popup-active .hand-note { translate: var(--drag-x, 0px) calc(var(--drag-y, 0px) - 32px); }
+  #home .hero-art:has(> .sh-home-response:not([hidden])) .sh-home-stamp-comment { visibility: hidden; }
   #home .sh-home-response {
     top: auto;
     bottom: 4px;
