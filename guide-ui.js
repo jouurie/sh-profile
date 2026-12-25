@@ -193,9 +193,9 @@
   const renderers = {
     progress() {
       topicTitle('진행 안내');
-      const table = make('table', 'guide-table guide-progress-table'), body = make('tbody');
-      rowsFromBlock('\n' + guide('진행 안내').join('\n')).forEach(line => { const row = make('tr'), key = make('th', '', line.label); key.scope = 'row'; row.append(key, make('td', '', line.value)); body.append(row); });
-      table.append(body); panel.append(table);
+      const desk = make('div', 'guide-desk');
+      rowsFromBlock('\n' + guide('진행 안내').join('\n')).forEach(line => { const sheet = make('article'); sheet.append(make('h3', '', line.label)); line.value.split(/(?<=\.)\s+/).forEach(text => sheet.append(make('p', '', text))); desk.append(sheet); });
+      panel.append(desk);
     },
     tips() {
       topicTitle('플레이 팁');

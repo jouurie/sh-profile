@@ -235,11 +235,30 @@ html, body { overflow-x: clip; }
 .site-shell .opening h2 { font-size: 25px; line-height: 1.25; padding-bottom: 6px; }
 
 /* ---------- 이용 가이드: 표 대신 이름표가 붙은 안내판 ---------- */
-.site-shell #guide .guide-table:not(:has(td + td, thead)) { border: 0; border-collapse: separate; border-spacing: 0 8px; }
-.site-shell #guide .guide-table:not(:has(td + td, thead)) :is(tr, th, td) { border: 0; }
-.site-shell #guide .guide-table:not(:has(td + td, thead)) td { background: #f4f2f1; padding: 18px 16px; text-wrap: pretty; }
-.site-shell #guide .guide-table:not(:has(td + td, thead)) th { background: #171717; color: #fff; padding: 18px 20px; font: 400 18px/1.4 var(--display); vertical-align: middle; }
-.site-shell #guide .guide-table:not(:has(td + td, thead)) tr:hover th { background: #b6402c; }
+.site-shell #guide .guide-desk { display: grid; gap: 40px 34px; padding: 22px 6px 24px; }
+.site-shell #guide .guide-desk > article { position: relative; transition: rotate 417ms cubic-bezier(.303, 1.601, .502, 1); }
+.site-shell #guide .guide-desk > article:hover { rotate: 0deg; }
+.site-shell #guide .guide-desk h3 { margin: 0 0 12px; padding: 0; border: 0; font: 400 28px/1.3 var(--display); }
+.site-shell #guide .guide-desk p { margin: 0; font-size: 16px; line-height: 32px; word-break: keep-all; text-wrap: pretty; }
+/* 결재판에 끼운 서류 */
+.site-shell #guide .guide-desk > article:nth-child(1) { rotate: -1.1deg; padding: 44px 30px 118px; border: 14px solid #171717; border-top-width: 30px; background: linear-gradient(#fff 0 94px, transparent 94px), repeating-linear-gradient(to bottom, #fff 0 31px, #b6402c38 31px 32px) 0 94px; background-color: #fff; }
+.site-shell #guide .guide-desk > article:nth-child(1)::before { content: ''; position: absolute; left: 50%; top: -48px; width: 150px; height: 58px; translate: -50% 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 58'%3E%3Cpath fill='rgb(182,64,44)' d='M52 0h46a8 8 0 0 1 8 8v14h32a12 12 0 0 1 12 12v24H0V34a12 12 0 0 1 12-12h32V8a8 8 0 0 1 8-8z'/%3E%3Ccircle cx='75' cy='15' r='7' fill='white'/%3E%3Cpath stroke='white' stroke-width='2' d='M12 46h126'/%3E%3C/svg%3E") center / contain no-repeat; }
+.site-shell #guide .guide-desk > article:nth-child(1)::after { content: ''; position: absolute; right: 18px; bottom: 12px; width: 92px; height: 92px; rotate: -14deg; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='rgb(182,64,44)'%3E%3Ccircle cx='50' cy='50' r='46' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='38' stroke-width='1.4'/%3E%3C/g%3E%3Cpath fill='rgb(182,64,44)' transform='translate(27 28) scale(.72)' d='M32 58S4 40 4 20A14 14 0 0 1 32 14 14 14 0 0 1 60 20C60 40 32 58 32 58Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+/* 벽에서 뜯은 달력 한 장 */
+.site-shell #guide .guide-desk > article:nth-child(2) { rotate: .9deg; padding: 50px 134px 26px 26px; background: radial-gradient(circle at 14px 18px, #fff 0 5px, transparent 5.5px) 0 0 / 28px 36px repeat-x, linear-gradient(#b6402c 0 36px, #f6e9e6 36px); }
+.site-shell #guide .guide-desk > article:nth-child(2)::after { content: ''; position: absolute; right: 18px; top: 54px; width: 104px; height: 92px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 92'%3E%3Cg fill='rgb(23,23,23)' fill-opacity='.24'%3E%3Crect x='32' y='4' width='8' height='8'/%3E%3Crect x='46' y='4' width='8' height='8'/%3E%3Crect x='60' y='4' width='8' height='8'/%3E%3Crect x='74' y='4' width='8' height='8'/%3E%3Crect x='88' y='4' width='8' height='8'/%3E%3Crect x='4' y='21' width='8' height='8'/%3E%3Crect x='18' y='21' width='8' height='8'/%3E%3Crect x='32' y='21' width='8' height='8'/%3E%3Crect x='46' y='21' width='8' height='8'/%3E%3Crect x='60' y='21' width='8' height='8'/%3E%3Crect x='74' y='21' width='8' height='8'/%3E%3Crect x='88' y='21' width='8' height='8'/%3E%3Crect x='4' y='38' width='8' height='8'/%3E%3Crect x='18' y='38' width='8' height='8'/%3E%3Crect x='32' y='38' width='8' height='8'/%3E%3Crect x='46' y='38' width='8' height='8'/%3E%3Crect x='60' y='38' width='8' height='8'/%3E%3Crect x='74' y='38' width='8' height='8'/%3E%3Crect x='88' y='38' width='8' height='8'/%3E%3Crect x='4' y='55' width='8' height='8'/%3E%3Crect x='18' y='55' width='8' height='8'/%3E%3Crect x='32' y='55' width='8' height='8'/%3E%3Crect x='46' y='55' width='8' height='8'/%3E%3Crect x='60' y='55' width='8' height='8'/%3E%3Crect x='74' y='55' width='8' height='8'/%3E%3Crect x='88' y='55' width='8' height='8'/%3E%3Crect x='4' y='72' width='8' height='8'/%3E%3Crect x='18' y='72' width='8' height='8'/%3E%3Crect x='32' y='72' width='8' height='8'/%3E%3Crect x='46' y='72' width='8' height='8'/%3E%3Crect x='60' y='72' width='8' height='8'/%3E%3C/g%3E%3Crect x='60' y='38' width='8' height='8' fill='rgb(182,64,44)'/%3E%3Cpath fill='none' stroke='rgb(182,64,44)' stroke-width='3' stroke-linecap='round' d='M74 30C60 24 48 32 49 43s14 16 24 11 10-20-2-26'/%3E%3C/svg%3E") center / contain no-repeat; }
+/* 급히 붙인 메모지 */
+.site-shell #guide .guide-desk > article:nth-child(3) { --ink: #fff; rotate: -1.4deg; padding: 30px 26px 34px; color: #fff; background: #b6402c; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 34px), calc(100% - 34px) 100%, 0 100%); }
+.site-shell #guide .guide-desk > article:nth-child(3)::after { content: ''; position: absolute; right: 0; bottom: 0; width: 34px; height: 34px; background: linear-gradient(135deg, #7d2618 50%, transparent 50%); }
+.site-shell #guide .guide-desk > article:nth-child(3) h3 { font: 400 34px/1.2 "Nanum Pen Script", var(--display); }
+/* 모델별 특징: 이름표가 튀어나온 서류철 */
+.site-shell #guide .guide-model-features .guide-table, .site-shell #guide .guide-model-features .guide-table > tbody { display: block; width: 100%; }
+.site-shell #guide .guide-model-features .guide-table > tbody { display: grid; gap: 18px 14px; }
+.site-shell #guide .guide-model-features .guide-table tr { display: flex; flex-direction: column; }
+.site-shell #guide .guide-model-features .guide-table :is(th, td) { display: block; width: auto; border: 0; background: #f6e9e6; box-shadow: none; }
+.site-shell #guide .guide-model-features .guide-table th { align-self: flex-start; min-width: 46%; padding: 9px 34px 5px 18px; font: 400 18px/1.4 var(--display); clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 100%, 0 100%); }
+.site-shell #guide .guide-model-features .guide-table td { flex: 1; padding: 12px 18px 16px; line-height: 1.75; text-wrap: pretty; }
+.site-shell #guide .guide-model-features .guide-table tr:nth-child(4n+1) > *, .site-shell #guide .guide-model-features .guide-table tr:nth-child(4n) > * { background: #f0eeec; }
 .site-shell #guide #guide-tabs [aria-selected="true"], .site-shell #guide .nody-guide-choice[open] > summary { background: #b6402c; color: #fff; }
 
 .site-shell #guide .play-tip-grid { gap: 12px; }
@@ -288,6 +307,11 @@ html, body { overflow-x: clip; }
   .site-shell .ideas-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
   .site-shell #world .ideas-grid > .text-block { grid-column: span 4; }
   .site-shell #world .ideas-grid > .text-block:nth-child(-n+2) { grid-column: span 6; }
+}
+@media (min-width: 801px) {
+  .site-shell #guide .guide-desk { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+  .site-shell #guide .guide-desk > article:nth-child(1) { grid-row: span 2; }
+  .site-shell #guide .guide-model-features .guide-table > tbody { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 1039px) { .site-shell .ideas-grid { gap: 12px; } }
 @media (max-width: 800px) {
