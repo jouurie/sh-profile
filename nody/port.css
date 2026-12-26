@@ -263,3 +263,9 @@ body *:has(.nz[open]) { animation: none; transform: none; filter: none; contain:
   .site-shell .view#profile > .page-title::before { background-size: 270px auto; background-position: 50% 6px; }
   .site-shell #profile > .page-title > .stage-scene { inset: auto auto -228px calc(50% - 150px); width: 300px; height: auto; }
 }
+
+@media (max-width: 540px) {
+  .site-shell .view:not(#home) > .page-title { margin-inline: -12px; padding-inline: 12px; }
+  .site-shell .view:not(#home) > .page-title > span:first-child { max-inline-size: calc(100% - 24px); font-size: clamp(20px, 8vw, 38px); }
+  .site-shell .view#profile > .page-title { padding-bottom: 212px; }
+}
