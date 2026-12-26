@@ -1319,11 +1319,11 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
 /* 가장 중요한 묶음 */
 .face-red { padding:2rem; background:#b6402c; color:#fff; --red:#fff; --ink:#fff; --line:#ffffff6b; }
 .guide-metrics { margin-inline:0.4375rem; padding:1.75rem 2rem; border:2px solid var(--red); outline:1px solid var(--red); outline-offset:4px; }
-.settings-metrics { display:flex; flex-wrap:wrap; gap:0.875rem 3.5rem; }
+.settings-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0.875rem 2rem; }
 .page-guide .settings-metrics dt { font-size:0.875rem; font-weight:400; }
 .page-guide .settings-metrics dd { font:1.25rem/1.4 var(--display); }
-.page-guide .settings-metrics > div { display:flex; flex-direction:column; justify-content:end; }
-.is-list .settings-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 3rem; }
+.guide-metrics:not(.is-list) .settings-metrics > div { padding-top:0.75rem; border-top:1px solid var(--line); }
+.is-list .settings-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 3rem; }
 .page-guide .is-list .settings-metrics > div { display:grid; grid-template-columns:minmax(0,42%) minmax(0,1fr); gap:0 1rem; align-items:baseline; padding:0.5rem 0; }
 .page-guide .is-list .settings-metrics dt { font-size:var(--text); }
 .page-guide .is-list .settings-metrics > div dd { font:700 var(--text)/1.75 var(--body); }
@@ -1455,8 +1455,7 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
  .play-ideas > li { padding-left:2.625rem; }
  .guide-table > div { gap:4px 1rem; }
  .guide-metrics { padding:1.375rem 1.25rem; }
- .settings-metrics { gap:0.875rem 2.5rem; }
- .is-list .settings-metrics { grid-template-columns:minmax(0,1fr); }
+ .settings-metrics,.is-list .settings-metrics { grid-template-columns:minmax(0,1fr); }
  .command-guide-grid article > h3 { grid-row:auto; }
  .command-explainer { grid-column:1; grid-template-columns:7.25rem minmax(0,1fr); gap:2px 0.875rem; }
  .guidance-code-grid .copy-card-header { display:flex; align-items:start; justify-content:space-between; }
