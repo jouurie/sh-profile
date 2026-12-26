@@ -287,7 +287,9 @@ html, body { overflow-x: clip; }
 .site-shell #world-content .world-grid > .file-section:nth-child(2) .text-block > h3 ~ p,
 .site-shell #world .ideas-grid > .text-block > :is(h3, p),
 .page-guide .play-tip-grid article > :is(h3, p),
-.page-guide .guide-model-features .guide-table > div > :is(dt, dd),
+.page-guide .guide-table > div > dt,
+.page-guide .is-list .settings-metrics dt,
+.page-guide :is(.guide-model-operation, .guide-model-features, .is-models) .guide-table > div > dd,
 .page-guide .command-explainer > code,
 .page-guide .status-field-table dt > code { position: relative; padding-left: var(--item-in); }
 .site-shell #profile-content > .file-section .text-block > p::before,
@@ -295,7 +297,8 @@ html, body { overflow-x: clip; }
 .site-shell #world-content .world-grid > .file-section:nth-child(2) .text-block > h3::before,
 .site-shell #world .ideas-grid > .text-block > h3::before,
 .page-guide .play-tip-grid article > h3::before,
-.page-guide .guide-model-features .guide-table > div > dt::before,
+.page-guide .guide-table > div > dt::before,
+.page-guide .is-list .settings-metrics dt::before,
 .page-guide .command-explainer > code::before,
 .page-guide .status-field-table dt > code::before {
   content: "\2665\FE0E";
@@ -311,7 +314,7 @@ html, body { overflow-x: clip; }
   font-weight: 400;
   line-height: 1lh;
 }
-.page-guide .guide-model-features dt:not(:has(.model-recommended)) { --heart: var(--ink); }
+.page-guide :is(.guide-model-features, .is-models) dt:not(:has(.model-recommended)) { --heart: var(--ink); }
 .site-shell #profile-content > .file-section .text-block > p,
 .site-shell #world-content .world-grid > .file-section:not(:nth-child(2)) .text-block > p { padding-bottom: 0.625rem; }
 .site-shell #profile-content > .file-section .text-block > p + p,
