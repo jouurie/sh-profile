@@ -74,7 +74,7 @@
   .site-nav label > span { translate: 0 -2px; }
 }
 @media (max-width: 540px) {
-  .site-shell { padding-inline: 12px; }
+  .site-shell { padding-inline: 16px; }
 
   .site-footer { padding: 18px 0; }
   .site-footer .nody-link { font-size: 21px; }
@@ -119,22 +119,24 @@ body *:has(.nz[open]) { animation: none; transform: none; filter: none; contain:
 #guide:has(#guide-topic-restore[open]) .guide-panel-restore { display: block; }
 .nody-guide-choice > summary { display: block; cursor: var(--sh-cur-act, pointer); list-style: none; }
 .nody-guide-choice > summary::-webkit-details-marker { display: none; }
+.nody-guide-choice + .nody-guide-choice > summary { border-top: 0; }
+.site-shell #guide-tabs .nody-guide-choice > summary { border-color: var(--line); --hover-move: translateX(8px); }
+@media (min-width: 1040px) and (pointer: fine) { #guide-tabs .nody-guide-choice > summary { min-height: 36px; padding: 7px 12px 7px 9px; font-size: 14px; } }
 .site-shell #guide-tabs .nody-guide-choice[open] > summary,
 .site-shell #guide:has(#guide-jump-recommended[open]) #guide-topic-recommended > summary,
 .site-shell #guide:has(#guide-jump-output[open]) #guide-topic-output > summary,
 .site-shell #guide:has(#guide-jump-memory[open]) #guide-topic-memory > summary {
-
-  color:var(--red);
-  text-decoration:underline;
-  text-underline-offset:6px;
-  font-weight:700;
-  pointer-events:none;
+  outline: 2px solid var(--red);
+  outline-offset: -2px;
+  border-left-color: var(--red);
+  background: var(--red);
+  color: #fff;
+  pointer-events: none;
 }
 /* 본문 이동과 메뉴는 같은 details 그룹의 선택 상태를 쓴다. */
 .nody-guide-jump > summary { list-style: none; cursor: var(--sh-cur-act, pointer); }
 .nody-guide-jump > summary::-webkit-details-marker { display: none; }
 .nody-guide-jump > .guide-inline-link { display: inline-block; }
-.guide-inline-link.nody-link { border-bottom: 1px solid currentColor; }
 .guide-inline-link.nody-link:is(:hover, :active) { background: var(--red); color: var(--paper); }
 @media (max-width: 800px) {
   #guide-tabs > .guide-nav-group:nth-child(2) { grid-area: 1 / 2 / 3 / 3; }
@@ -144,9 +146,11 @@ body *:has(.nz[open]) { animation: none; transform: none; filter: none; contain:
 
 .nody-url { font-weight:400; overflow-wrap:anywhere; user-select:all; }
 .copy-content { user-select:all; }
-.mascot-note { display:inline-block; }
-.mascot-note summary { list-style:none; cursor:pointer; }
-.mascot-note .mascot-guidance { position:absolute; inset:100% 0 auto auto; z-index:20; margin:0; }
+.mascot-note { display: inline-block; position: relative; margin-left: 8px; vertical-align: middle; }
+.mascot-note > summary { padding: 2px 10px; border: 1px solid currentColor; font-size: 14px; list-style: none; cursor: var(--sh-cur-act, pointer); }
+.mascot-note > summary::-webkit-details-marker { display: none; }
+.mascot-note .mascot-guidance { position: absolute; inset: calc(100% + 6px) auto auto 0; z-index: 20; width: min(300px, calc(100vw - 96px)); max-height: none; margin: 0; padding: 20px; }
+
 /* ---------- 플레이리스트: 음반과 곡 목록 ---------- */
 .music-layout { align-items: stretch; }
 .record-sleeve { min-width: 0; }
@@ -180,7 +184,7 @@ body *:has(.nz[open]) { animation: none; transform: none; filter: none; contain:
   :is(.text-block, .person, .opening-copy, .reading-copy, .page-title, .guide-card, .guide-list) :is(p, li):hover { text-decoration: underline 1px var(--red); text-underline-offset: .22em; }
 }
 @media (min-width: 1040px) { .home-bottom .nody-link { padding: 24px 24px; } }
-@media (max-width: 540px) { .home-bottom .nody-link { padding: 18px 10px; } }
+@media (max-width: 540px) { .home-bottom .nody-link { padding: 18px; } }
 @supports (animation-timeline: view()) {
   :is(.intro-section > .section-heading, .intro-title, .home-bottom, .file-section, .world-lead, .profile-photo, .person, .opening, .world-art, .music-sheet, .sh-section-break) {
     animation: nody-rise linear both;
@@ -190,4 +194,33 @@ body *:has(.nz[open]) { animation: none; transform: none; filter: none; contain:
   .person:nth-child(even), .opening:nth-child(even) { --turn: -3deg; }
   :is(.person, .opening) { --turn: 3deg; }
   @keyframes nody-rise { from { opacity: 0; translate: 0 48px; rotate: var(--turn, 0deg); } 30% { opacity: 1; } }
+}
+
+/* ---------- 제목 띠와 이동 칸의 그림: 노디에 올린 그림을 img로 깐다 (홈페이지는 stage.css의 배경) ---------- */
+.site-shell .view:not(#home) > .page-title::before { background: var(--slats); }
+.site-shell .view#people > .page-title::before { content: none; }
+.site-shell .view#profile > .page-title::before { background: var(--heart) 50% 18px / 470px auto no-repeat; }
+.site-shell .home-bottom > .nody-link + .nody-link::before, .site-shell .home-bottom > .nody-link::before { background: linear-gradient(to top, #171717f2 6%, #17171726 74%); }
+.site-shell .stage-scene { position: absolute; z-index: -2; max-width: none; border: 0; object-fit: cover; pointer-events: none; }
+.site-shell .page-title > .stage-scene { inset: 0 0 0 calc(50% - 60px); width: calc(50% + 60px); height: 100%; -webkit-mask-image: linear-gradient(100deg, transparent 4%, #000 34%); mask-image: linear-gradient(100deg, transparent 4%, #000 34%); }
+.site-shell #profile > .page-title > .stage-scene { z-index: -1; inset: 8px auto auto calc(50% + 46px); width: 500px; height: auto; -webkit-mask-image: none; mask-image: none; }
+.site-shell .home-bottom .stage-scene { inset: 0; width: 100%; height: 100%; object-position: center 60%; }
+.site-shell .home-bottom > .nody-link + .nody-link { border: 0; }
+.site-shell #guide #guide-tabs .nody-guide-choice[open] > summary { color: #fff; }
+@media (max-width: 800px) {
+  .site-shell .page-title > .stage-scene { inset: auto 0 0; width: 100%; height: 176px; -webkit-mask-image: linear-gradient(transparent, #000 40%); mask-image: linear-gradient(transparent, #000 40%); }
+  .site-shell .view#profile > .page-title::before { background-size: 270px auto; background-position: 50% 6px; }
+  .site-shell #profile > .page-title > .stage-scene { inset: calc(100% - 186px) auto auto calc(50% - 150px); width: 300px; height: auto; }
+}
+
+/* ---------- 확대되는 그림: details 안에서도 칸을 채운다 ---------- */
+@media (min-width: 1000px) {
+  .site-shell #profile .profile-photo > details { grid-row: 1; min-height: 0; position: relative; }
+  .site-shell #profile .profile-photo > details:not([open]) > summary { position: absolute; inset: 0; }
+  .site-shell #profile .profile-photo > details:not([open]) img { width: 100%; height: 100%; aspect-ratio: auto; }
+}
+@media (min-width: 801px) {
+  .site-shell .secretary-art > .nz:not([open]),
+  .site-shell .secretary-art > .nz:not([open]) > summary { position: absolute; inset: 0; }
+  .site-shell .secretary-art > .nz:not([open]) img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
 }

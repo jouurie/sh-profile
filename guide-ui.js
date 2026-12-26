@@ -68,26 +68,18 @@
   }
   const topicTitle = (text, ...tools) => { const head = make('div', 'guide-topic-head'); head.append(make('h2', 'settings-platform-title', text), ...tools); panel.append(head); };
   function appendSettingLink(section, label, link) {
-    let links = section.querySelector('.guide-links');
-    if (!links) { links = make('dl', 'guide-links'); section.append(links); }
-    const row = make('div'), value = make('dd'); value.append(link); row.append(make('dt', '', label), value); links.append(row);
+    const row = make('div'), value = make('dd'); value.append(link); row.append(make('dt', '', label), value); section.querySelector('.guide-table').append(row);
   }
   const face = (node, name) => { node.classList.add('face-' + name); return node; };
-  function board(...nodes) { const grid = make('div', 'settings-board'); grid.append(...nodes); panel.append(grid); return grid; }
-  /* 값이 주인공인 묶음: 가장 중요한 값 하나만 가장 크고, 덜 중요한 값은 한 줄로 내린다. */
-  function metricsSection(title, rows, lead, minor = []) {
-    const section = face(make('section', 'guide-metrics'), 'red'), grid = make('div', 'settings-metrics'), small = make('div', 'settings-metrics-minor');
-    [...rows].sort((a, b) => (b.label === lead) - (a.label === lead)).forEach(row => {
-      const metric = make('div', 'setting-metric' + (row.label === lead ? ' is-lead' : ''));
-      metric.append(make('span', '', row.label), document.createTextNode(' '), make('strong', '', row.value));
-      (minor.includes(row.label) ? small : grid).append(metric);
-    });
+  function board(...columns) { const grid = make('div', 'settings-board'); columns.forEach(nodes => { const column = make('div', 'settings-column'); column.append(...nodes); grid.append(column); }); panel.append(grid); }
+  function metricsSection(title, rows) {
+    const section = face(make('section', 'guide-metrics'), 'red'), grid = make('dl', 'settings-metrics');
+    rows.forEach(row => { const metric = make('div', 'setting-metric'); metric.append(make('dt', '', row.label), make('dd', '', row.value)); grid.append(metric); });
     section.append(make('h3', '', title), grid);
-    if (small.childElementCount) section.append(small);
     return section;
   }
   function settingsList(host, items) {
-    const ul = make('ul', 'guide-list'); if (host === panel) face(ul, 'sheet');
+    const ul = make('ul', 'guide-list');
     items.forEach(raw => {
       const note = /^\s*↳/.test(raw), line = raw.replace(/^\s*↳[\s\u00a0]*/, ''), item = make(note ? 'p' : 'li', note ? 'guide-subnote' : '');
       const reference = line.match(/(?:하단\s*)?\[\s*⭐?\s*출력 가이던스\s*\]/);
@@ -137,6 +129,7 @@
     const title = block.split('\n')[0], section = make('section', 'guide-model-section'), table = make('dl', 'guide-table'), body = document.createDocumentFragment(), notes = [];
     if(title==='운용')section.classList.add('guide-model-operation');
     if(title==='모델별 특징'||title==='모델별 특징 · 개별 추론')section.classList.add('guide-model-features');
+    if (title === '모델별 추론값') section.classList.add('is-models');
     section.append(make('h3', '', title));
     rowsFromBlock(block).forEach(row => {
       if (title === '참고' && !row.label) { notes.push(row.value, ...row.notes); return; }
@@ -145,33 +138,13 @@
       const labelGroups={'자동으로 요약하기':['자동으로','요약하기'],'원문 줄바꿈 그대로':['원문 줄바꿈','그대로'],'내 캐릭터 대신하기':['내 캐릭터','대신하기'],'적극적인 사칭 플레이':['적극적인','사칭 플레이']};
       if(labelGroups[row.label]){th.replaceChildren();labelGroups[row.label].forEach((part,index)=>{if(index)th.append(document.createTextNode(' '));th.append(make('span','guide-label-part',part));});}
       if(section.classList.contains('guide-model-features')&&/^(?:Claude )?Opus$/.test(row.label)){
-        [row.value,...row.notes].forEach(text=>{const match=text.match(/^((?:Claude )?Opus \d+(?:\.\d+)*):\s*(.*)$/);const line=make('div','model-opus-version');if(match){line.append(/^(?:Claude )?Opus (?:4\.8|5\.5)$/.test(match[1])?recommendedModelText('span','model-opus-label',match[1]):make('span','model-opus-label',match[1]),document.createTextNode(match[2]));}else line.textContent=text;td.append(line);});
+        [row.value,...row.notes].forEach(text=>{const match=text.match(/^((?:Claude )?Opus \d+(?:\.\d+)*):\s*(.*)$/);const line=make('div','model-opus-version');if(match){line.append(/^(?:Claude )?Opus (?:4\.8|5\.5)$/.test(match[1])?recommendedModelText('span','model-opus-label',match[1]):make('span','model-opus-label',match[1]),document.createTextNode(': '+match[2]));}else line.textContent=text;td.append(line);});
       }else{td.append(section.classList.contains('guide-model-features') ? make('div', '', row.value) : modelValue(row.value, nody));if(title==='추론 조절')notes.push(...row.notes);else row.notes.forEach(n=>td.append(make('small','',n)));}
       tr.append(th, td); body.append(tr);
     });
     if (body.childElementCount) {
       table.append(body); section.append(table);
       const rows = [...table.children];
-      if (section.classList.contains('guide-model-features')) {
-        const opus = rows.findIndex(row => row.querySelector('.model-opus-version')), after = opus < 0 ? [] : rows.slice(opus + 1);
-        const pack = items => {
-          while (items.length) {
-            const count = items.length === 1 ? 1 : items.length % 3 === 0 ? 3 : 2, line = items.splice(0, count);
-            const wide = line[0].textContent.length >= (line[1]?.textContent.length || 0) ? 7 : 5;
-            line.forEach((row, i) => row.classList.add('w' + (count === 2 ? (i ? 12 - wide : wide) : 12 / count)));
-          }
-        };
-        pack(rows.slice(0, opus < 0 ? rows.length : opus));
-        if (opus >= 0) {
-          face(rows[opus], 'red').classList.add(after.length === 1 ? 'w8' : 'w12');
-          after.forEach((row, i) => face(row, i ? 'sheet' : 'ink').classList.add(after.length === 1 ? 'w4' : 'w6'));
-        }
-      }
-      if (title === '모델별 추론값') {
-        const others = make('dl', 'guide-table'), pair = make('div', 'reason-pair');
-        rows.filter(row => !row.querySelector('.model-recommended')).forEach(row => others.append(row));
-        table.before(pair); pair.append(face(table, 'ink'), face(others, 'sheet'));
-      }
       if (title === '추론 조절') {
         section.classList.add('guide-reason-steps');
         rows.forEach(row => { const value = row.querySelector('dd'), [amount, level] = value.textContent.split(' / '); value.replaceChildren(make('strong', '', amount), make('span', '', level)); });
@@ -206,18 +179,17 @@
       settingsList(panel, ["로어북은 키워드가 나올 때만 꺼내 쓰는 설정입니다.","로어북 예산은 한 번의 답변에 가져올 수 있는 로어북 내용의 글자수 한도이며, 캐시 금액이 아닙니다.","내용이 예산 한도로 잘리지 않도록 최대로 설정하는 것을 권장합니다. 예산을 늘리면 더 많은 설정을 담는 대신 매 턴 캐시 사용량도 늘 수 있습니다."]); panel.append(referenceRow('권장 예산', '추천 설정값', 'guide-recommended'));
     } else if (active === 'recommended') {
       panel.append(settingsPath('채팅방 설정 → 대화'));
-      const answer = metricsSection('답변', rowsFromBlock("답변\n출력량: 길게\n최대 출력량: 6,000토큰\n추론 조절: 최대 권장\n로어북 예산: 50,000자\n출력 속도: 즉시"), '최대 출력량', ['출력량', '출력 속도']);
+      const answer = metricsSection('답변', rowsFromBlock("답변\n출력량: 길게\n최대 출력량: 6,000토큰\n추론 조절: 최대 권장\n로어북 예산: 50,000자\n출력 속도: 즉시")); answer.classList.add('is-list');
       answer.append(make('p', 'guide-note', '응답 속도와 캐시 사용량이 부담되면 꼼꼼히로 낮춰 사용하세요.')); panel.append(answer);
-      const style = face(settingList("추천 답변 문체\n지문 표기: 안 씀\n인칭: 3인칭\n시제: 과거"), 'sheet'), marks = face(settingList("문체\n지문 별표 쓰기: 끔"), 'ink');
-      [style, marks].forEach(node => node.classList.add('is-value')); style.classList.add('w8'); marks.classList.add('w4'); board(style, marks);
-      const guidance = settingList('출력 가이던스\n역할극 유지: 적용\n관계 진행: 적용\n분량과 리듬: 선택 적용'); appendSettingLink(guidance,'입력 위치',disclosureLink('가이던스 내용과 입력 위치', 'guide-output')); panel.append(guidance);
-      const acting = settingList("AI 연기 방식\n이야기 전개: 차분하게 또는 적극적으로\n캐릭터 태도: 중립 또는 거칠게"), statusDisplay = face(settingList("기타\n상태창 표시: 켬"), 'sheet');
+      const style = settingList("추천 답변 문체\n지문 표기: 안 씀\n인칭: 3인칭\n시제: 과거"), marks = settingList("문체\n지문 별표 쓰기: 끔");
+      const guidance = settingList('출력 가이던스\n역할극 유지: 적용\n관계 진행: 적용\n분량과 리듬: 선택 적용'); appendSettingLink(guidance,'입력 위치',disclosureLink('가이던스 내용과 입력 위치', 'guide-output'));
+      const acting = settingList("AI 연기 방식\n이야기 전개: 차분하게 또는 적극적으로\n캐릭터 태도: 중립 또는 거칠게"), statusDisplay = settingList("기타\n상태창 표시: 켬");
       statusDisplay.append(make("p", "guide-note", "상태창과 연결된 로어북이 있으므로, 상태창 표시를 켜 주세요."));
-      statusDisplay.classList.add('is-value', 'w5'); acting.classList.add('w7'); board(acting, statusDisplay);
+      board([style, marks, statusDisplay], [guidance, acting]);
       panel.append(settingsPath('채팅방 설정 → 기억'));
-      const recent = face(settingList("대화 기억 범위\n최근 대화: 5턴"), 'red'), memorySettings = face(settingList("장기기억 설정\n요약 주기: 5턴\n요약 글자수: 6,000자\n자동으로 요약하기: 켬"), 'sheet');
+      const recent = settingList("대화 기억 범위\n최근 대화: 5턴"), memorySettings = settingList("장기기억 설정\n요약 주기: 5턴\n요약 글자수: 6,000자\n자동으로 요약하기: 켬");
       appendSettingLink(memorySettings,'요약 방식',disclosureLink('기억 지침', 'guide-memory'));
-      [recent, memorySettings].forEach(node => node.classList.add('is-value')); recent.classList.add('w4'); memorySettings.classList.add('w8'); board(recent, memorySettings);
+      board([recent], [memorySettings]);
       const memoryNotes = make('div', 'guide-memory-notes');
       memoryNotes.append(make('p', 'guide-note', '1턴은 내 말과 캐릭터 답변 한 쌍입니다. 최근 대화는 원문으로 기억할 범위이고, 요약 주기는 장기기억을 갱신할 간격입니다. 원문 비용을 줄이려면 최근 대화부터 조절하세요.'), make('p', 'guide-note', '요약 주기가 짧을수록 장기기억을 더 자주 갱신합니다. 요약 글자수는 6,000자로 시작하세요. 대화가 길어져 기억할 내용이 많아지면 요약 글자수를 늘리세요.'));
       panel.append(memoryNotes);
@@ -244,7 +216,7 @@
     progress() {
       topicTitle('진행 안내');
       const desk = make('div', 'guide-desk');
-      rowsFromBlock('\n' + guide('진행 안내').join('\n')).forEach(line => { const sheet = make('article'); sheet.append(make('h3', '', line.label)); line.value.split(/(?<=\.)\s+/).forEach(text => sheet.append(make('p', '', text))); desk.append(face(sheet, ['sheet', 'red', 'ink'][desk.childElementCount])); });
+      rowsFromBlock('\n' + guide('진행 안내').join('\n')).forEach(line => { const sheet = make('article'); sheet.append(make('h3', '', line.label)); line.value.split(/(?<=\.)\s+/).forEach(text => sheet.append(make('p', '', text))); if (!desk.childElementCount) face(sheet, 'red'); desk.append(sheet); });
       panel.append(desk);
     },
     tips() {
@@ -289,7 +261,7 @@
       });
       panel.append(options);
       const blocks = source('⭐ 모델 추천').split('\n\n'), common = rowsFromBlock(blocks[0]);
-      const basics = metricsSection('공통 설정', common.slice(0, 3), '출력 길이'); basics.append(make('p', 'guide-note', common.slice(3).map(x => x.value).join(' '))); panel.append(basics);
+      const basics = metricsSection('공통 설정', common.slice(0, 3)); basics.append(make('p', 'guide-note', common.slice(3).map(x => x.value).join(' '))); panel.append(basics);
       const settings = make('div', 'guide-models');
       settings.append(settingList('모델별 추론값\n' + rowsFromBlock(blocks[2]).map(row => row.label + ': ' + row.value).join('\n')), settingList(blocks[3]));
       const settingsNotes = rowsFromBlock(blocks[4]).filter(row => row.label);
@@ -323,13 +295,13 @@
       topicTitle('명령어'); const intro = make('div', 'guide-instructions'); paragraphs(intro, guide('명령어').join('\n') + ' 실제 채팅에서는 버튼을 누르면 1턴이 소모됩니다.'); panel.append(intro);
       const groups = [ ['이어가기와 시간', ['/이어서', '/잠시후', '/다음날', '/다음달']], ['사건과 분위기', ['/사건', '/장면고조', '/장면완화', '/이벤트']], ['출력과 장면 전환', ['/회복', '/스킵']], ['세혁의 보고서', ['/보고서']] ];
       const grid = make('div', 'command-guide-grid'); groups.forEach(([title, names]) => { const c = card(title, ''); names.forEach(name => { const command = d.commands.find(x => x.command === name), row = make('div', 'command-explainer'); row.append(make('code', '', command.command), make('span', 'command-description', command.description)); c.append(row); }); grid.append(c); });
-      ['red', 'sheet', 'ink', 'sheet'].forEach((name, i) => face(grid.children[i], name)); grid.firstChild.classList.add('is-timeline'); panel.append(grid);
+      panel.append(grid);
     },
     status() {
       if (!platformSection('status', '상태창')) return;
       const platform = platformSelections.status, data = window.SH_STATUS_GUIDE?.[platform];
       if (!data) { panel.append(make('p', 'guide-note', '상태창 안내를 불러오지 못했습니다.')); return; }
-      const intro = card('상태창 읽는 법', '', 'face-sheet'); list(intro, data.summary); panel.append(intro);
+      const intro = card('상태창 읽는 법', ''); list(intro, data.summary); panel.append(intro);
       const preview = card('실제 상태창 미리보기');
       preview.dataset.reveal = 'true';
       preview.append(make('p', 'guide-note', '예시 상태입니다. 펼치기와 명령어 버튼을 눌러 볼 수 있으며 실제 채팅에는 전송되지 않습니다.'));
@@ -357,8 +329,8 @@
       const fields = make('details', 'status-reference'), referenceBody = make('div', 'status-reference-body');
       fields.append(make('summary', '', '상태값 ' + data.fields.length + '개 항목'), referenceBody);
       const tables = make('div', 'status-field-groups');
-      [['sheet', name => !/^(?:char|user)/.test(name)], ['red', name => /^char/.test(name)], ['ink', name => /^user/.test(name)]].forEach(([tone, match]) => {
-        const table = face(make('dl', 'status-field-table'), tone); table.setAttribute('aria-label', '세혁 상태값 설명');
+      [name => !/^(?:char|user)/.test(name), name => /^char/.test(name), name => /^user/.test(name)].forEach(match => {
+        const table = make('dl', 'status-field-table'); table.setAttribute('aria-label', '세혁 상태값 설명');
         data.fields.forEach(text => { const split = text.indexOf(': '), name = split < 0 ? text : text.slice(0, split); if (!match(name)) return; const row = make('div'), key = make('dt'); key.append(make('code', '', name)); row.append(key, make('dd', '', split < 0 ? '' : text.slice(split + 2))); table.append(row); });
         if (table.childElementCount) tables.append(table);
       });
@@ -368,13 +340,13 @@
     },
     transfer() {
       if (!platformSection('recovery', '채팅방 이전 안내')) return;
-      const when = card('사용 시점', '', 'face-sheet'); list(when, ["대화가 길어져 맥락이 흐려졌을 때","새 채팅방에서 이어가고 싶을 때"]);
+      const when = card('사용 시점', ''); list(when, ["대화가 길어져 맥락이 흐려졌을 때","새 채팅방에서 이어가고 싶을 때"]);
       panel.append(when, externalRow('RP 인계 방법', platformSelections.recovery === 'nody'
         ? 'https://rentry.co/rp-handoff-note-nody' : 'https://rentry.co/rp-handoff-note'));
     },
     restore() {
       if (!platformSection('recovery', '상태창 복원 안내')) return;
-      const when = card('사용 시점', '', 'face-sheet');
+      const when = card('사용 시점', '');
       list(when, guide('상태창 복원').filter(x => x.trim() && !/https?:|🔗|(?:엘린|노디).*가이드|^사용 시점$/.test(x)));
       const url = window.SH_STATUS_GUIDE?.[platformSelections.recovery]?.recoveryUrl || guide('상태창 복원').find(x => x.startsWith('http'));
       panel.append(when, externalRow('상태창 복원 방법', url));
@@ -425,25 +397,6 @@
   function select(key, focus) {
     active = key; panel.style.minHeight=''; window.SH_STATUS_PREVIEW?.dispose(); panel.replaceChildren(); buttons.forEach(b => { const selected = b.dataset.guideItem === key; b.setAttribute('aria-selected', String(selected)); b.tabIndex = selected ? 0 : -1; });
     const selected = buttons.find(b => b.dataset.guideItem === key); panel.setAttribute('aria-labelledby', selected.id); renderers[key](); foldLongLists();
-    const notes = {
-      progress: '.guide-desk article:last-child p:last-child', tips: 'article:last-child p',
-      examples: '.play-ideas:not(.is-mascot) > li:last-child', budget: '.guide-list > li:last-child',
-      recommended: '.guide-note', models: '.guide-model-notes p',
-      output: '.guide-instructions p', memory: '.guide-note',
-      commands: '.guide-instructions p', status: '.guide-note',
-      transfer: '.guide-list > li:last-child', restore: '.guide-list > li:last-child'
-    };
-    const note = panel.querySelector(notes[key]);
-    if (note) {
-      const text = [...note.childNodes].find(n => n.nodeType === Node.TEXT_NODE && n.data.trim());
-      if (text) {
-        const sentence = text.data.match(/^.*?[.!?](?=\s|$)/)?.[0] || text.data;
-        const rest = text.splitText(sentence.length);
-        const paper = make('span', 'hand-note');
-        paper.append(text);
-        rest.before(paper);
-      }
-    }
     panel.animate([{opacity:.65,translate:'0 16px'},{opacity:1,translate:'0 0'}],{duration:365,easing:'cubic-bezier(.16,1,.3,1)'});
     const state = $('#status'); if (state) state.hidden = key !== 'status'; if (focus) selected.focus();
   }
