@@ -304,8 +304,8 @@ body *:has(.nz[open]) { animation: none; transform: none; filter: none; contain:
   }
   .site-shell #profile .profile-photo > div { grid-row: 2; }
   .site-shell #profile #profile-content > .file-section:first-child { min-height: 0; margin-left: 0; }
-  .site-shell #profile .profile-photo > details { grid-row: 1; min-height: 0; }
-  .site-shell #profile .profile-photo > details:not([open]) > summary { height: 100%; }
+  .site-shell #profile .profile-photo > details { grid-row: 1; min-height: 0; position: relative; }
+  .site-shell #profile .profile-photo > details:not([open]) > summary { position: absolute; inset: 0; }
   .site-shell #profile .profile-photo > details:not([open]) img {
     width: 100%;
     height: 100%;
