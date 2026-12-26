@@ -199,18 +199,14 @@ body *:has(.nz[open]) { animation: none; transform: none; filter: none; contain:
 /* ---------- 제목 띠와 이동 칸의 그림: 노디에 올린 그림을 img로 깐다 (홈페이지는 stage.css의 배경) ---------- */
 .site-shell .view:not(#home) > .page-title::before { background: var(--slats); }
 .site-shell .view#people > .page-title::before { content: none; }
-.site-shell .view#profile > .page-title::before { background: var(--heart) 50% 1.125rem / 29.375rem auto no-repeat; }
 .site-shell .home-bottom > .nody-link + .nody-link::before, .site-shell .home-bottom > .nody-link::before { background: linear-gradient(to top, #171717f2 6%, #17171726 74%); }
 .site-shell .stage-scene { position: absolute; z-index: -2; max-width: none; border: 0; object-fit: cover; pointer-events: none; }
 .site-shell .page-title > .stage-scene { inset: 0 0 0 calc(50% - 3.75rem); width: calc(50% + 3.75rem); height: 100%; -webkit-mask-image: linear-gradient(100deg, transparent 4%, #000 34%); mask-image: linear-gradient(100deg, transparent 4%, #000 34%); }
-.site-shell #profile > .page-title > .stage-scene { z-index: -1; inset: 0.5rem auto auto calc(50% + 2.875rem); width: 31.25rem; height: auto; -webkit-mask-image: none; mask-image: none; }
 .site-shell .home-bottom .stage-scene { inset: 0; width: 100%; height: 100%; object-position: center 60%; }
 .site-shell .home-bottom > .nody-link + .nody-link { border: 0; }
 .site-shell #guide #guide-tabs .nody-guide-choice[open] > summary { color: #fff; }
 @media (max-width: 800px) {
   .site-shell .page-title > .stage-scene { inset: auto 0 0; width: 100%; height: 11rem; -webkit-mask-image: linear-gradient(transparent, #000 40%); mask-image: linear-gradient(transparent, #000 40%); }
-  .site-shell .view#profile > .page-title::before { background-size: 16.875rem auto; background-position: 50% 0.375rem; }
-  .site-shell #profile > .page-title > .stage-scene { inset: calc(100% - 11.625rem) auto auto calc(50% - 9.375rem); width: 18.75rem; height: auto; }
 }
 
 /* ---------- 확대되는 그림: details 안에서도 칸을 채운다 ---------- */
