@@ -916,7 +916,7 @@ footer button { --hover-move: translateY(-8px); --hover-shadow: 0 8px 0 var(--in
   margin: 0 0 8px;
 }
 .text-block > h3 { color: var(--ink); line-height: 1.35; }
-.text-block h3::before, .guide-card h4::before, .guide-model-section h4::before {
+.text-block h3::before {
   content: '';
   position: absolute;
   left: 0;
@@ -1365,7 +1365,6 @@ footer button { --hover-move: translateY(-8px); --hover-shadow: 0 8px 0 var(--in
 .settings-platforms button + button { border-left: 0; }
 .settings-platforms button[aria-pressed="true"] { background: var(--red); color: var(--paper); }
 .settings-platform-title { margin-bottom: 20px; }
-.settings-platform-title.is-ruled { padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
 .settings-path {
   display: flex;
   align-items: baseline;
@@ -1420,9 +1419,9 @@ footer button { --hover-move: translateY(-8px); --hover-shadow: 0 8px 0 var(--in
   display: block;
   flex: 1 1 145px;
   min-width: 0;
-  padding: 9px 11px;
+  padding: 0;
   border: 0;
-  background: #f0eeec;
+  background: transparent;
   font: inherit;
   line-height: 1.75;
 }
