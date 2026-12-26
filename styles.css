@@ -1231,6 +1231,7 @@ footer button { --hover-move: translateY(-8px); --hover-shadow: 0 8px 0 var(--in
   border: 1px solid var(--line);
   padding: 18px 16px 16px;
 }
+.guidance-code-grid .copy-card, .settings-table-unit > .guide-card.is-boxed { border-block: 0; }
 .guide-card.is-boxed { margin-bottom: 0; }
 .guide-card > :first-child { margin-top: 0; }
 .guide-card > :last-child { margin-bottom: 0; }
@@ -1394,10 +1395,11 @@ footer button { --hover-move: translateY(-8px); --hover-shadow: 0 8px 0 var(--in
   text-align: left;
   word-break: keep-all;
 }
-.guide-table th { width: 32%; font-weight: 600; text-wrap: balance; }
+.guide-table th { width: 32%; font-weight: 600; text-wrap: balance; background: #f6e9e6; }
 .guide-table td > div { white-space: pre-line; }
 .guide-table p { margin-top: 10px; }
-.guide-model-operation .guide-table th { width: 68px; }
+.guide-model-operation .guide-table tr { display: grid; }
+.guide-model-operation .guide-table th { width: auto; }
 .guide-progress-table th { width: 7em; }
 .guide-model-features .guide-table th { width: 150px; }
 
@@ -1405,7 +1407,9 @@ footer button { --hover-move: translateY(-8px); --hover-shadow: 0 8px 0 var(--in
 .guide-table-disclosure > summary::-webkit-details-marker { display: none; }
 .guide-label-part { display: inline-block; }
 
+#guide-panel { --sh-reading-inset: clamp(14px, 2.1vw, 28px); }
 .guide-model-notes { padding: 12px 0 0; }
+.guide-model-notes h4 ~ p { padding-inline-start: var(--sh-reading-inset); }
 .guide-model-operation .model-flow {
   display: grid;
   grid-template-columns: var(--model-columns);
@@ -1417,7 +1421,8 @@ footer button { --hover-move: translateY(-8px); --hover-shadow: 0 8px 0 var(--in
   flex: 1 1 145px;
   min-width: 0;
   padding: 9px 11px;
-  border: 1px solid var(--line);
+  border: 0;
+  background: #f0eeec;
   font: inherit;
   line-height: 1.75;
 }
@@ -1430,8 +1435,8 @@ footer button { --hover-move: translateY(-8px); --hover-shadow: 0 8px 0 var(--in
 }
 .guide-model-operation .model-separate-choice {
   margin-top: 10px;
-  padding-top: 9px;
-  border-top: 1px dashed var(--line);
+  padding: 9px 11px;
+  background: #f6e9e6;
   font: inherit;
   line-height: 1.75;
 }
@@ -1537,7 +1542,8 @@ footer button { --hover-move: translateY(-8px); --hover-shadow: 0 8px 0 var(--in
   gap: 24px 18px;
 }
 .status-calendar-month { min-width: 0; }
-.status-calendar-table { width: 100%; border-collapse: collapse; }
+.guide-card .status-calendar-month h4 { margin-block-end: 5px; }
+.status-calendar-table { width: calc(100% - var(--sh-reading-inset)); margin-inline-start: var(--sh-reading-inset); border-collapse: collapse; }
 .status-calendar-table th, .status-calendar-table td {
   text-align: left;
   vertical-align: top;
@@ -1546,7 +1552,8 @@ footer button { --hover-move: translateY(-8px); --hover-shadow: 0 8px 0 var(--in
 }
 .status-calendar-table th {
   width: 46px;
-  padding-right: 8px;
+  padding-inline: 6px 8px;
+  background: #f6e9e6;
   white-space: nowrap;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -1956,7 +1963,7 @@ footer button { height: 40px; width: 40px; border: 0; background: var(--ink); co
   .site-shell { padding-inline: 16px; }
   .guide-model-features .guide-table th { width: 35%; }
   .guide-card-grid, .play-tip-grid, .command-guide-grid, .output-comparison { grid-template-columns: 1fr; }
-  .output-comparison { row-gap: 20px; }
+  .output-comparison { row-gap: 28px; }
   .output-comparison > .guide-card,
   .output-comparison > .guide-card > .guide-list { display: block; grid-row: auto; }
 
