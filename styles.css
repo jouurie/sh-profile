@@ -1631,8 +1631,8 @@ footer button { height: 2.5rem; width: 2.5rem; border: 0; background: var(--ink)
   @media (min-width: 760px) {
     .heart-outline { right: -1.5rem; top: calc(-6% - 2.25rem); }
   }
-  :root { --sh-nav-height: 6rem; }
   .site-header {
+    top: -2.75rem; /* 내리면 로고 줄은 지나가고 메뉴 줄 52px만 붙어 있다 */
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 2rem 2.5rem;
@@ -1917,6 +1917,19 @@ footer button { height: 2.5rem; width: 2.5rem; border: 0; background: var(--ink)
   footer a { font-size: 1.3125rem; }
   footer a span { display: block; font-size: 0.5rem; margin: 0; }
   footer button { width: 2.5rem; height: 2.5rem; }
+  /* 맨 위로: 꼬리말이 안 보이는 동안은 오른쪽 아래에 떠 있고, 스크롤할 때만 나타난다 */
+  #back-top.is-floating {
+    position: fixed;
+    right: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    z-index: 29;
+    width: 2.75rem;
+    height: 2.75rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .2s ease, visibility 0s .2s;
+  }
+  #back-top.is-floating:is(.is-awake, :focus-visible) { opacity: 1; visibility: visible; transition-delay: 0s; }
 }
 
 @media (max-width: 365px) {

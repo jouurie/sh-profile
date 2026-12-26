@@ -117,7 +117,7 @@ function route(){
   change.finished.catch(()=>{}).then(()=>{if(shownView===id)delete root.dataset.routeDir;});
 }
 function showView(id,target,slide){const generation=++routeGeneration;document.querySelectorAll('.view').forEach(e=>{e.hidden=e!==target;delete e.dataset.viewReady;});let activeNav=null;document.querySelectorAll('.site-header nav a').forEach(a=>{if(a.hash==='#'+id){a.setAttribute('aria-current','page');activeNav=a;}else a.removeAttribute('aria-current')});if(activeNav){const nav=activeNav.closest('nav');if(nav&&nav.scrollWidth>nav.clientWidth){const group=activeNav.closest('.sh-nav-group');if(group)nav.scrollLeft+=group.getBoundingClientRect().left-nav.getBoundingClientRect().left;}}document.title=(id==='home'?'권세혁 · 업무상 관심입니다.':target.querySelector('h1').textContent+' · 권세혁');window.scrollTo({top:0,behavior:'instant'});prepareReveal(target);settleRoute(target,generation);
-  const offset=document.querySelector('.site-header').getBoundingClientRect().height+8;
+  const header=document.querySelector('.site-header'),offset=header.offsetHeight+(parseFloat(getComputedStyle(header).top)||0)+8;
   document.documentElement.style.scrollPaddingTop=offset+'px';
   document.dispatchEvent(new Event('sh:viewchange'));
   if(slide)target.animate?.([{opacity:0,transform:'translateX(80px)'},{opacity:1,offset:.2},{opacity:1,transform:'none'}],{duration:356,easing:'cubic-bezier(.163,1,.304,1)'});
@@ -125,6 +125,10 @@ function showView(id,target,slide){const generation=++routeGeneration;document.q
 }
 document.addEventListener('click',event=>{const link=event.target.closest('a[href^="#"]');if(link&&link.hash===location.hash&&document.querySelector(link.hash)?.classList.contains('view')){event.preventDefault();route();}});
 window.addEventListener('hashchange',route);route();$('#back-top').onclick=()=>window.SHMotion.glide(document.documentElement,'scrollTop',0);
+/* 모바일: 꼬리말이 안 보이면 단추를 띄우고, 스크롤이 멈춘 뒤 1.5초가 지나면 숨긴다 */
+{const back=$('#back-top');let rest=0;
+new IntersectionObserver(([entry])=>back.classList.toggle('is-floating',!entry.isIntersecting)).observe(back.closest('footer'));
+addEventListener('scroll',()=>{clearTimeout(rest);const away=scrollY>160;back.classList.toggle('is-awake',away);if(away)rest=setTimeout(()=>back.classList.remove('is-awake'),1500);},{passive:true});}
 new MutationObserver(()=>prepareReveal($('#guide-panel'))).observe($('#guide-panel'),{childList:true,subtree:true});
 const interactive='a,button,summary';let pressed=null;
 document.addEventListener('pointerdown',e=>{const el=e.target.closest(interactive);if(!el)return;pressed=el;el.classList.add('is-pressed')},{passive:true});
