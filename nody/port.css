@@ -72,6 +72,7 @@
   .site-nav { justify-content: start; gap: 0; min-height: 2.875rem; scroll-snap-type: x mandatory; }
   .site-nav label { position: relative; display: flex; align-items: center; min-height: 2.75rem; padding: 0.4375rem 0; font-size: 0.9375rem; font-weight: 700; }
   .site-nav label > span { translate: 0 -2px; }
+  .site-nav .sh-nav-group { min-width: max-content; } /* 묶음이 칸보다 넓을 때 옆 묶음으로 비치지 않게 */
   /* 맨 위로: 스크롤할 때 떠오르고 멈추면 1.5초 뒤 사라진다. 맨 아래에서는 꼬리말 자리에 남는다.
      스크롤에 따라가는 위치(--sh-y)와 1.5초 늦은 위치(--sh-late)가 다르면 움직이는 중이다 */
   .nody-back { position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 29; width: 2.75rem; height: 2.75rem; }
@@ -85,6 +86,10 @@
       transition: opacity .2s ease;
     }
   }
+}
+@media (max-width: 365px) {
+  .site-header .sh-nav-rail.is-enhanced { column-gap: 2px; }
+  .site-nav .sh-nav-group { gap: 0.625rem; }
 }
 @property --sh-y { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --sh-late { syntax: "<number>"; inherits: true; initial-value: 0; }
