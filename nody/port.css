@@ -3,27 +3,27 @@
 
 /* ---------- 폭: 본문 920px, 양옆은 비운다 ---------- */
 @media (min-width: 1040px) {
-  .site-shell { max-width: 920px; padding-inline: 0; }
-  .hero-copy { padding: 36px 16px 0 36px; }
-  .hero-details { padding: 0 16px 40px 36px; }
-  .approval dd { font-size: 21px; }
-  .hand-note { font-size: 27px; }
-  .stamp { left: 0; width: 112px; height: 112px; }
-  .red-band { padding: 18px 36px; }
-  .red-band p { font-size: 25px; }
-  .intro-grid { grid-template-columns: 200px minmax(0, 1fr); gap: 36px; }
-  #intro-copy { column-gap: 36px; max-width: none; }
-  .starts-grid { gap: 24px 18px; }
-  .home-bottom strong { font-size: 23px; }
-  .guide-layout { grid-template-columns: 186px minmax(0, 1fr); gap: 32px; }
-  .music-layout { grid-template-columns: 280px minmax(0, 1fr); gap: 32px; }
-  .site-shell .intro-title > p { font-size: 28px; }
+  .site-shell { max-width: 57.5rem; padding-inline: 0; }
+  .hero-copy { padding: 2.25rem 1rem 0 2.25rem; }
+  .hero-details { padding: 0 1rem 2.5rem 2.25rem; }
+  .approval dd { font-size: 1.3125rem; }
+  .hand-note { font-size: 1.6875rem; }
+  .stamp { left: 0; width: 7rem; height: 7rem; }
+  .red-band { padding: 1.125rem 2.25rem; }
+  .red-band p { font-size: 1.5625rem; }
+  .intro-grid { grid-template-columns: 12.5rem minmax(0, 1fr); gap: 2.25rem; }
+  #intro-copy { column-gap: 2.25rem; max-width: none; }
+  .starts-grid { gap: 1.5rem 1.125rem; }
+  .home-bottom strong { font-size: 1.4375rem; }
+  .guide-layout { grid-template-columns: 11.625rem minmax(0, 1fr); gap: 2rem; }
+  .music-layout { grid-template-columns: 17.5rem minmax(0, 1fr); gap: 2rem; }
+  .site-shell .intro-title > p { font-size: 1.75rem; }
 }
 
 /* ---------- 한 장으로 이어지는 구획 ---------- */
-.view { position: relative; padding-bottom: 64px; }
+.view { position: relative; padding-bottom: 4rem; }
 .view:not(#home) { padding-top: 0; }
-.sh-section-break { display:flex; justify-content:center; margin-bottom:32px; color:var(--red); }
+.sh-section-break { display:flex; justify-content:center; margin-bottom:2rem; color:var(--red); }
 .sh-section-break svg { fill:none; stroke:currentColor; stroke-width:.8; overflow:visible; }
 .home-bottom { margin-bottom: 0; }
 /* ---------- 라벨로 움직이는 메뉴 ---------- */
@@ -39,8 +39,8 @@
   pointer-events: none;
 }
 /* 초점이 옮겨 갈 때 브라우저는 표식을 화면 가운데에 둔다. 표식을 화면만큼 길게 잡아야 제목이 위에 온다 */
-.nody-jump { top: -44px; left: 0; height: 100vh; }
-#jump-home { top: -160px; }
+.nody-jump { top: -2.75rem; left: 0; height: 100vh; }
+#jump-home { top: -10rem; }
 .site-shell { overflow-y: clip; }
 .site-shell :is(.nody-jump, .nody-nav-edge):focus-visible { outline: 0; }
 .sh-nav-group { position: relative; }
@@ -49,7 +49,7 @@
   flex: 1 1 auto;
   justify-content: flex-end;
   align-items: center;
-  gap: 24px;
+  gap: 1.5rem;
   width: 100%;
   min-width: 0;
   overflow-x: auto;
@@ -57,49 +57,49 @@
   scrollbar-width: none;
 }
 .site-nav::-webkit-scrollbar { display: none; }
-.site-nav label { flex: none; padding: 10px 0; font-size: 14px; font-weight: 600; line-height: 1.5; }
+.site-nav label { flex: none; padding: 0.625rem 0; font-size: 0.875rem; font-weight: 600; line-height: 1.5; }
 .site-nav label > span { border-bottom: 2px solid transparent; padding-bottom: 4px; transition: border-color .157s ease; }
-.site-footer { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; border-top: 2px solid var(--ink); }
-.site-footer .nody-link { font-family: var(--display); font-size: 23px; }
-.site-footer .nody-link span { margin-left: 20px; font-family: Georgia, serif; font-size: 9px; }
-.nody-back { display: grid; place-items: center; width: 40px; height: 40px; background: var(--ink); color: var(--paper); font-size: 20px; }
+.site-footer { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 0; border-top: 2px solid var(--ink); }
+.site-footer .nody-link { font-family: var(--display); font-size: 1.4375rem; }
+.site-footer .nody-link span { margin-left: 1.25rem; font-family: Georgia, serif; font-size: 0.5625rem; }
+.nody-back { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; background: var(--ink); color: var(--paper); font-size: 1.25rem; }
 
 @media (max-width: 800px) {
-  .view { padding-bottom: 44px; }
-  .sh-section-break { margin-bottom: 40px; }
-  .nody-jump { top: -56px; }
-  .site-header .sh-nav-rail.is-enhanced { grid-template-columns: 26px minmax(0, 1fr) 26px; }
-  .site-nav { justify-content: start; gap: 0; min-height: 46px; scroll-snap-type: x mandatory; }
-  .site-nav label { position: relative; display: flex; align-items: center; min-height: 44px; padding: 7px 0; font-size: 15px; font-weight: 700; }
+  .view { padding-bottom: 2.75rem; }
+  .sh-section-break { margin-bottom: 2.5rem; }
+  .nody-jump { top: -3.5rem; }
+  .site-header .sh-nav-rail.is-enhanced { grid-template-columns: 1.625rem minmax(0, 1fr) 1.625rem; }
+  .site-nav { justify-content: start; gap: 0; min-height: 2.875rem; scroll-snap-type: x mandatory; }
+  .site-nav label { position: relative; display: flex; align-items: center; min-height: 2.75rem; padding: 0.4375rem 0; font-size: 0.9375rem; font-weight: 700; }
   .site-nav label > span { translate: 0 -2px; }
 }
 @media (max-width: 540px) {
-  .site-shell { padding-inline: 16px; }
+  .site-shell { padding-inline: 1rem; }
 
-  .site-footer { padding: 18px 0; }
-  .site-footer .nody-link { font-size: 21px; }
-  .site-footer .nody-link span { display: block; margin: 0; font-size: 8px; }
+  .site-footer { padding: 1.125rem 0; }
+  .site-footer .nody-link { font-size: 1.3125rem; }
+  .site-footer .nody-link span { display: block; margin: 0; font-size: 0.5rem; }
 }
 
 /* ---------- 그림 확대 ---------- */
 .nz > summary { display: block; list-style: none; cursor: zoom-in; }
 .nz > summary::-webkit-details-marker { display: none; }
-.nz[open] { min-height: 100px; }
+.nz[open] { min-height: 6.25rem; }
 .site-shell .nz[open] > summary {
   position: fixed;
   inset: 0;
   z-index: 99999;
   display: grid;
   place-items: center;
-  padding: 20px;
+  padding: 1.25rem;
   background: #171717ef;
   box-shadow: none;
   transform: none;
   filter: none;
   cursor: zoom-out;
 }
-.site-shell .nz[open] img { width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 40px); aspect-ratio: auto; object-fit: contain; transform: none; animation: none; }
-.nz[open] > summary::after { content: '×'; position: fixed; right: 14px; top: 6px; color: var(--paper); font: 30px/1 sans-serif; }
+.site-shell .nz[open] img { width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 2.5rem); aspect-ratio: auto; object-fit: contain; transform: none; animation: none; }
+.nz[open] > summary::after { content: '×'; position: fixed; right: 0.875rem; top: 0.375rem; color: var(--paper); font: 1.875rem/1 sans-serif; }
 body *:has(.nz[open]) { animation: none; transform: none; filter: none; contain: none; overflow: visible; z-index: auto; }
 .opening-image { cursor: inherit; }
 
@@ -120,8 +120,8 @@ body *:has(.nz[open]) { animation: none; transform: none; filter: none; contain:
 .nody-guide-choice > summary { display: block; cursor: var(--sh-cur-act, pointer); list-style: none; }
 .nody-guide-choice > summary::-webkit-details-marker { display: none; }
 .nody-guide-choice + .nody-guide-choice > summary { border-top: 0; }
-.site-shell #guide-tabs .nody-guide-choice > summary { border-color: var(--line); --hover-move: translateX(8px); }
-@media (min-width: 1040px) and (pointer: fine) { #guide-tabs .nody-guide-choice > summary { min-height: 36px; padding: 7px 12px 7px 9px; font-size: 14px; } }
+.site-shell #guide-tabs .nody-guide-choice > summary { border-color: var(--line); --hover-move: translateX(0.5rem); }
+@media (min-width: 1040px) and (pointer: fine) { #guide-tabs .nody-guide-choice > summary { min-height: 2.25rem; padding: 0.4375rem 0.75rem 0.4375rem 0.5625rem; font-size: 0.875rem; } }
 .site-shell #guide-tabs .nody-guide-choice[open] > summary,
 .site-shell #guide:has(#guide-jump-recommended[open]) #guide-topic-recommended > summary,
 .site-shell #guide:has(#guide-jump-output[open]) #guide-topic-output > summary,
@@ -146,17 +146,17 @@ body *:has(.nz[open]) { animation: none; transform: none; filter: none; contain:
 
 .nody-url { font-weight:400; overflow-wrap:anywhere; user-select:all; }
 .copy-content { user-select:all; }
-.mascot-note { display: inline-block; position: relative; margin-left: 8px; vertical-align: middle; }
-.mascot-note > summary { padding: 2px 10px; border: 1px solid currentColor; font-size: 14px; list-style: none; cursor: var(--sh-cur-act, pointer); }
+.mascot-note { display: inline-block; position: relative; margin-left: 0.5rem; vertical-align: middle; }
+.mascot-note > summary { padding: 2px 0.625rem; border: 1px solid currentColor; font-size: 0.875rem; list-style: none; cursor: var(--sh-cur-act, pointer); }
 .mascot-note > summary::-webkit-details-marker { display: none; }
-.mascot-note .mascot-guidance { position: absolute; inset: calc(100% + 6px) auto auto 0; z-index: 20; width: min(300px, calc(100vw - 96px)); max-height: none; margin: 0; padding: 20px; }
+.mascot-note .mascot-guidance { position: absolute; inset: calc(100% + 0.375rem) auto auto 0; z-index: 20; width: min(18.75rem, calc(100vw - 6rem)); max-height: none; margin: 0; padding: 1.25rem; }
 
 /* ---------- 플레이리스트: 음반과 곡 목록 ---------- */
 .music-layout { align-items: stretch; }
 .record-sleeve { min-width: 0; }
 #track-list .track-button { cursor: inherit; }
 @media (min-width: 801px) {
-  #track-list { grid-template-rows: repeat(6, 1fr); grid-auto-flow: column; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+  #track-list { grid-template-rows: repeat(6, 1fr); grid-auto-flow: column; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5rem; }
   #track-list > li:nth-child(7) { border-top: 1px solid var(--line); }
   #track-list .track-button b { white-space: normal; }
 }
@@ -168,49 +168,49 @@ body *:has(.nz[open]) { animation: none; transform: none; filter: none; contain:
 
 /* ---------- 움직임: 홈페이지의 반응을 스크립트 없이 ---------- */
 .nody-link, .nody-back { transition: transform .236s cubic-bezier(.301, 1.702, .503, 1), box-shadow .197s ease-out, color .197s ease, background-color .157s ease, background-size .337s cubic-bezier(.203, .803, .204, 1); }
-.home-bottom .nody-link { display: block; padding: 20px 16px; background: linear-gradient(var(--red), var(--red)) no-repeat left bottom / 100% 0; }
+.home-bottom .nody-link { display: block; padding: 1.25rem 1rem; background: linear-gradient(var(--red), var(--red)) no-repeat left bottom / 100% 0; }
 .home-bottom .nody-link + .nody-link { border-left: 1px solid var(--line); }
 .home-bottom .nody-link:active { background-size: 100% 100%; color: var(--paper); }
 .site-nav label:active { color: var(--red); }
 .nody-back:active, .brand.nody-link:active { transform: translateY(2px) scale(.94); }
 @media (hover: hover) and (pointer: fine) {
   .home-bottom .nody-link:hover { background-size: 100% 100%; color: var(--paper); }
-  .home-bottom .nody-link:hover strong { left: 12px; }
+  .home-bottom .nody-link:hover strong { left: 0.75rem; }
   .site-nav label:hover { color: var(--red); }
   .site-nav label:hover > span { border-color: var(--red); }
-  .nody-back:hover { transform: translateY(-8px); box-shadow: 0 8px 0 var(--ink); background: var(--red); }
+  .nody-back:hover { transform: translateY(-0.5rem); box-shadow: 0 0.5rem 0 var(--ink); background: var(--red); }
   .nody-guide-panel > .guide-external-row:hover { border-color: var(--red); }
   .record-sleeve:is(:hover,:active) .record-disc { animation-play-state: running; }
   :is(.text-block, .person, .opening-copy, .reading-copy, .page-title, .guide-card, .guide-list) :is(p, li):hover { text-decoration: underline 1px var(--red); text-underline-offset: .22em; }
 }
-@media (min-width: 1040px) { .home-bottom .nody-link { padding: 24px 24px; } }
-@media (max-width: 540px) { .home-bottom .nody-link { padding: 18px; } }
+@media (min-width: 1040px) { .home-bottom .nody-link { padding: 1.5rem 1.5rem; } }
+@media (max-width: 540px) { .home-bottom .nody-link { padding: 1.125rem; } }
 @supports (animation-timeline: view()) {
   :is(.intro-section > .section-heading, .intro-title, .home-bottom, .file-section, .world-lead, .profile-photo, .person, .opening, .world-art, .music-sheet, .sh-section-break) {
     animation: nody-rise linear both;
     animation-timeline: view();
-    animation-range: entry 0% entry 120px;
+    animation-range: entry 0% entry 7.5rem;
   }
   .person:nth-child(even), .opening:nth-child(even) { --turn: -3deg; }
   :is(.person, .opening) { --turn: 3deg; }
-  @keyframes nody-rise { from { opacity: 0; translate: 0 48px; rotate: var(--turn, 0deg); } 30% { opacity: 1; } }
+  @keyframes nody-rise { from { opacity: 0; translate: 0 3rem; rotate: var(--turn, 0deg); } 30% { opacity: 1; } }
 }
 
 /* ---------- 제목 띠와 이동 칸의 그림: 노디에 올린 그림을 img로 깐다 (홈페이지는 stage.css의 배경) ---------- */
 .site-shell .view:not(#home) > .page-title::before { background: var(--slats); }
 .site-shell .view#people > .page-title::before { content: none; }
-.site-shell .view#profile > .page-title::before { background: var(--heart) 50% 18px / 470px auto no-repeat; }
+.site-shell .view#profile > .page-title::before { background: var(--heart) 50% 1.125rem / 29.375rem auto no-repeat; }
 .site-shell .home-bottom > .nody-link + .nody-link::before, .site-shell .home-bottom > .nody-link::before { background: linear-gradient(to top, #171717f2 6%, #17171726 74%); }
 .site-shell .stage-scene { position: absolute; z-index: -2; max-width: none; border: 0; object-fit: cover; pointer-events: none; }
-.site-shell .page-title > .stage-scene { inset: 0 0 0 calc(50% - 60px); width: calc(50% + 60px); height: 100%; -webkit-mask-image: linear-gradient(100deg, transparent 4%, #000 34%); mask-image: linear-gradient(100deg, transparent 4%, #000 34%); }
-.site-shell #profile > .page-title > .stage-scene { z-index: -1; inset: 8px auto auto calc(50% + 46px); width: 500px; height: auto; -webkit-mask-image: none; mask-image: none; }
+.site-shell .page-title > .stage-scene { inset: 0 0 0 calc(50% - 3.75rem); width: calc(50% + 3.75rem); height: 100%; -webkit-mask-image: linear-gradient(100deg, transparent 4%, #000 34%); mask-image: linear-gradient(100deg, transparent 4%, #000 34%); }
+.site-shell #profile > .page-title > .stage-scene { z-index: -1; inset: 0.5rem auto auto calc(50% + 2.875rem); width: 31.25rem; height: auto; -webkit-mask-image: none; mask-image: none; }
 .site-shell .home-bottom .stage-scene { inset: 0; width: 100%; height: 100%; object-position: center 60%; }
 .site-shell .home-bottom > .nody-link + .nody-link { border: 0; }
 .site-shell #guide #guide-tabs .nody-guide-choice[open] > summary { color: #fff; }
 @media (max-width: 800px) {
-  .site-shell .page-title > .stage-scene { inset: auto 0 0; width: 100%; height: 176px; -webkit-mask-image: linear-gradient(transparent, #000 40%); mask-image: linear-gradient(transparent, #000 40%); }
-  .site-shell .view#profile > .page-title::before { background-size: 270px auto; background-position: 50% 6px; }
-  .site-shell #profile > .page-title > .stage-scene { inset: calc(100% - 186px) auto auto calc(50% - 150px); width: 300px; height: auto; }
+  .site-shell .page-title > .stage-scene { inset: auto 0 0; width: 100%; height: 11rem; -webkit-mask-image: linear-gradient(transparent, #000 40%); mask-image: linear-gradient(transparent, #000 40%); }
+  .site-shell .view#profile > .page-title::before { background-size: 16.875rem auto; background-position: 50% 0.375rem; }
+  .site-shell #profile > .page-title > .stage-scene { inset: calc(100% - 11.625rem) auto auto calc(50% - 9.375rem); width: 18.75rem; height: auto; }
 }
 
 /* ---------- 확대되는 그림: details 안에서도 칸을 채운다 ---------- */
@@ -224,3 +224,7 @@ body *:has(.nz[open]) { animation: none; transform: none; filter: none; contain:
   .site-shell .secretary-art > .nz:not([open]) > summary { position: absolute; inset: 0; }
   .site-shell .secretary-art > .nz:not([open]) img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
 }
+
+/* ---------- 묶음 제목 밑 빨간 줄: 홈페이지는 스크립트가 긋는다 ---------- */
+.site-shell :is(#profile-content > .file-section, #world-content .file-section) > h2 { position: relative; }
+.site-shell :is(#profile-content > .file-section, #world-content .file-section) > h2::after { content: ''; position: absolute; left: 0; bottom: -4px; width: 2.625rem; height: 2px; background: var(--red); }

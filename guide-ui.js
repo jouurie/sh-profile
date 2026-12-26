@@ -73,7 +73,7 @@
   const face = (node, name) => { node.classList.add('face-' + name); return node; };
   function board(...columns) { const grid = make('div', 'settings-board'); columns.forEach(nodes => { const column = make('div', 'settings-column'); column.append(...nodes); grid.append(column); }); panel.append(grid); }
   function metricsSection(title, rows) {
-    const section = face(make('section', 'guide-metrics'), 'red'), grid = make('dl', 'settings-metrics');
+    const section = make('section', 'guide-metrics'), grid = make('dl', 'settings-metrics');
     rows.forEach(row => { const metric = make('div', 'setting-metric'); metric.append(make('dt', '', row.label), make('dd', '', row.value)); grid.append(metric); });
     section.append(make('h3', '', title), grid);
     return section;
