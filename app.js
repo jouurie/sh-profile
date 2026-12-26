@@ -168,10 +168,10 @@ document.addEventListener('pointerup',clearPress,{passive:true});document.addEve
  const show=e=>{
   const target=e.target;
   if(!(target instanceof Element)||target.closest('h1,h2,h3,h4,h5,h6,button,a,summary,input,textarea,select,img,.hero-art,.profile-photo,.hero,.red-band,.settings-path')){clear();return;}
-  const node=target.closest('th,td')||target.closest('p,li');
+  const node=target.closest('#guide dt,#guide dd')||target.closest('p,li');
   if(!node||!node.closest('main')){clear();return;}
   if(current!==node)clear();current=node;
-  node.dataset.roleFeedback=node.matches('th')?'label':node.matches('td')?'value':'prose';
+  node.dataset.roleFeedback=node.matches('dt')?'label':node.matches('dd')?'value':'prose';
  };
  document.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')show(e);},{passive:true});
  document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){touch={x:e.clientX,y:e.clientY};show(e);}},{passive:true});
