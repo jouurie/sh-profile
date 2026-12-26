@@ -72,7 +72,23 @@
   .site-nav { justify-content: start; gap: 0; min-height: 2.875rem; scroll-snap-type: x mandatory; }
   .site-nav label { position: relative; display: flex; align-items: center; min-height: 2.75rem; padding: 0.4375rem 0; font-size: 0.9375rem; font-weight: 700; }
   .site-nav label > span { translate: 0 -2px; }
+  /* 맨 위로: 스크롤할 때 떠오르고 멈추면 1.5초 뒤 사라진다. 맨 아래에서는 꼬리말 자리에 남는다.
+     스크롤에 따라가는 위치(--sh-y)와 1.5초 늦은 위치(--sh-late)가 다르면 움직이는 중이다 */
+  .nody-back { position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 29; width: 2.75rem; height: 2.75rem; }
+  @supports (animation-timeline: scroll()) {
+    html { animation: sh-y linear both; animation-timeline: scroll(root); }
+    body { --sh-late: var(--sh-y); transition: --sh-late 1.5s step-end; }
+    .nody-back {
+      --on: min(1, max(var(--sh-y) - var(--sh-late), var(--sh-late) - var(--sh-y), var(--sh-y) - .998) * 99999, var(--sh-y) * 200);
+      opacity: var(--on);
+      translate: 0 calc((1 - min(1, max(0, var(--on)) * 99)) * 6rem);
+      transition: opacity .2s ease;
+    }
+  }
 }
+@property --sh-y { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --sh-late { syntax: "<number>"; inherits: true; initial-value: 0; }
+@keyframes sh-y { from { --sh-y: 0; } to { --sh-y: 1; } }
 @media (max-width: 540px) {
   .site-shell { padding-inline: 1rem; }
 
