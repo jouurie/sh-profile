@@ -336,7 +336,7 @@ html, body { overflow-x: clip; }
 .site-shell .person h2::before { content: none; }
 
 .site-shell :is(#profile-content, #world-content, #people-content) .text-block p,
-.site-shell #people-content .person p { font-size: max(1rem, var(--sh-body-size)); }
+.site-shell #people-content .person p { font-size: max(var(--sh-prose-min, 1rem), var(--sh-body-size)); }
 
 @media (min-width: 801px) {
   .site-shell #world-content > .world-lead { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -398,6 +398,9 @@ html, body { overflow-x: clip; }
 @media (min-width: 1040px) {
   .site-shell #playlist .music-layout { grid-template-columns: 23.75rem minmax(0, 1fr); gap: 3.5rem; }
   .site-shell #playlist #track-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.75rem; }
+}
+@media (max-width: 540px) {
+  .site-shell { --sh-prose-min: var(--sh-body-size); }
 }
 @media (max-width: 800px) {
   .site-shell .view:not(#home) > .page-title { min-height: 0; margin-bottom: 2rem; padding: 1.75rem calc(50vw - 50%) 12.25rem; }

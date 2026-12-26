@@ -1294,7 +1294,7 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
 .page-guide :is(#guide-panel,.nody-guide-panel) > :is(.guide-note + .guide-note, .guide-list + *, .copy-card + .guide-note) { margin-top:1.75rem; }
 .page-guide :is(#guide-panel,.nody-guide-panel) > .guide-note + .guide-note { margin-top:0.75rem; }
 .guide-models { display:grid; gap:var(--gap); }
-.page-guide :is(p,li,dd,dt) { font-size:var(--text); line-height:1.75; text-wrap:pretty; }
+.page-guide :is(p,li,dd,dt) { font-size:var(--text); line-height:var(--sh-reading-leading); text-wrap:pretty; }
 .page-guide :is(p,h4) { margin:0; }
 .page-guide p + p { margin-top:0.625rem; }
 .page-guide .page-title p { margin-top:0.875rem; font-size:var(--sh-body-size); }
@@ -1781,13 +1781,15 @@ footer button { height: 2.5rem; width: 2.5rem; border: 0; background: var(--ink)
 /* Narrow Mobile (<= 540px) */
 @media (max-width: 540px) {
   :root {
-    --sh-body-size: 0.875rem;
+    --sh-body-size: 0.8125rem;
+    --sh-reading-leading: 1.55;
     --sh-small-size: 0.75rem;
     --sh-section-size: 1.5rem;
     --sh-panel-heading-size: 1.25rem;
     --sh-subsection-size: 1.0625rem;
     scrollbar-gutter: auto;
   }
+  .page-guide { --text: var(--sh-body-size); }
   .site-shell { overflow-x: clip; }
   .view { padding: 1.25rem 0.875rem 2.5rem; }
   .document-top { font-size: 0.625rem; padding: 1rem; gap: 0.75rem; }
@@ -1837,8 +1839,8 @@ footer button { height: 2.5rem; width: 2.5rem; border: 0; background: var(--ink)
 
   .hero-lede {
     margin-top: 1.5rem;
-    font-size: 1rem;
-    line-height: 1.75;
+    font-size: var(--sh-body-size);
+    line-height: var(--sh-reading-leading);
     background: var(--paper);
   }
 
