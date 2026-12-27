@@ -61,10 +61,10 @@ html, body { overflow-x: clip; }
   color: #fff;
 }
 .site-shell .view:not(#home) > .page-title > :is(h1, span)::before, .site-shell .view:not(#home) > .page-title > span::after { content: none; }
-.site-shell .view:not(#home) > .page-title p { margin-top: 0.875rem; padding: 0; }
+.site-shell .view:not(#home) > .page-title p { margin-top: var(--title-copy-gap, 0.875rem); padding: 0; }
 #profile { --scene: url(https://cdn.imgchest.com/files/1324d41941b6.webp); }
 #world { --scene: url(https://cdn.imgchest.com/files/29c377d08a1c.webp); }
-#starts { --scene: url(https://cdn.imgchest.com/files/b4e1f41b48c1.webp); }
+#starts { --title-copy-gap: 0.625rem; --title-label-gap: 0.75rem; --scene: url(https://cdn.imgchest.com/files/b4e1f41b48c1.webp); }
 #guide { --scene: url(https://cdn.imgchest.com/files/925566133cd8.webp); }
 #playlist { --scene: url(https://cdn.imgchest.com/files/b8facd79bd8a.webp); }
 
@@ -180,7 +180,7 @@ html, body { overflow-x: clip; }
 .site-shell #profile-content { columns: auto; min-width: 0; }
 .site-shell #profile-content > .file-section { min-width: 0; margin: 0 0 1.75rem; padding: 0; border: 0; }
 .site-shell #profile-content > .file-section:last-child { margin-bottom: 0; }
-.site-shell #profile-content > .file-section > h2 { border: 0; padding: 0; margin: 0 0 1rem; font-size: 1.625rem; line-height: 1.3; background: none; }
+.site-shell #profile-content > .file-section > h2 { border: 0; padding: 0; margin: 0 0 1rem; font-size: 1.4375rem; line-height: 1.3; background: none; }
 .site-shell #profile-content > .file-section > h2::after { content: none; }
 .site-shell #profile-content > .file-section:nth-child(1) {
   --red: #fff;
@@ -238,7 +238,7 @@ html, body { overflow-x: clip; }
 .site-shell #world-content > .world-lead > p { margin: 0; font-size: 1.0625rem; line-height: var(--sh-reading-leading); }
 .site-shell .world-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
 .site-shell #world-content .file-section { min-width: 0; border: 0; margin: 0; padding: 0; }
-.site-shell #world-content .file-section > h2 { border: 0; padding: 0; margin: 0 0 1rem; font: 400 1.625rem/1.3 var(--display); background: none; }
+.site-shell #world-content .file-section > h2 { border: 0; padding: 0; margin: 0 0 1rem; font: 400 1.4375rem/1.3 var(--display); background: none; }
 .site-shell #world-content .file-section:has(h3) > h2 { margin-bottom: 1.75rem; }
 .site-shell #world-content .file-section > h2::after { content: none; }
 .site-shell #world-content .world-grid > .file-section:is(:first-child, :last-child),
@@ -332,7 +332,7 @@ html, body { overflow-x: clip; }
 .site-shell .person-mark img { height: auto; aspect-ratio: 1; scale: 1.5; translate: 0 0.5625rem; transform-origin: 50% 78%; }
 .site-shell .person:nth-child(n+4) .person-mark img { width: 10.25rem; margin: 0 auto; scale: 1.12; translate: 0 0.75rem; transform-origin: 50% 100%; }
 .site-shell .person > div:last-child { min-width: 0; padding: 0; }
-.site-shell .person h2 { margin: 0 0 0.625rem; padding: 0; border: 0; font-size: 1.5rem; line-height: 1.3; color: var(--red); }
+.site-shell .person h2 { margin: 0 0 0.625rem; padding: 0; border: 0; font-size: 1.3125rem; line-height: 1.3; color: var(--red); }
 .site-shell .person h2::before { content: none; }
 
 .site-shell :is(#profile-content, #world-content, #people-content) .text-block p,
@@ -401,11 +401,14 @@ html, body { overflow-x: clip; }
 }
 @media (max-width: 540px) {
   .site-shell { --sh-prose-min: var(--sh-body-size); }
+  .site-shell #profile-content > .file-section:nth-child(1) .text-block > h3 { font-size: 2.1875rem; }
+  .site-shell #profile-content > .file-section:not(:first-child) .text-block > h3,
+  .site-shell #world .ideas-grid > .text-block > h3 { font-size: .9375rem; }
 }
 @media (max-width: 800px) {
   .site-shell .view:not(#home) > .page-title { min-height: 0; margin-bottom: 2rem; padding: 1.75rem calc(50vw - 50%) 12.25rem; }
   .site-shell .view:not(#home) > .page-title::before { inset: auto 0 0; height: 11rem; -webkit-mask-image: linear-gradient(transparent, #000 40%); mask-image: linear-gradient(transparent, #000 40%); }
-  .site-shell .view:not(#home) > .page-title > span:first-child { position: static; margin: 0 0 0.5rem; font: 0.75rem/1.5 Georgia, serif; letter-spacing: .14em; color: #ffffffb3; }
+  .site-shell .view:not(#home) > .page-title > span:first-child { position: static; margin: 0 0 var(--title-label-gap, 0.5rem); font: 0.75rem/1.5 Georgia, serif; letter-spacing: .14em; color: #ffffffb3; }
   .site-shell .view#people > .page-title { padding-bottom: 2rem; }
   .site-shell .view#playlist > .page-title { margin-bottom: 0; }
   .site-shell .intro-title { padding: 1.5rem 1.25rem; }

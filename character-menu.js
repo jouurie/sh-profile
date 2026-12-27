@@ -5,8 +5,6 @@
   const menu = header?.querySelector('.character-switcher');
   if (!menu) return;
   const trigger = menu.querySelector('summary');
-  const mark = menu.querySelector('.character-switch-mark');
-  menu.addEventListener('toggle',()=>{mark.style.transform=menu.open?'rotate(45.03deg)':'rotate(0deg)';});
   document.addEventListener('click', event => { if (!menu.contains(event.target)) menu.open = false; });
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && menu.open) { menu.open = false; trigger.focus(); } });
   const nav=header.querySelector('nav');

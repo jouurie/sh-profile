@@ -9,6 +9,28 @@
     if (text !== undefined) node.textContent = text;
     return node;
   };
+  const symbols = [
+    'M4 3h11l4 4v6l-4-1-3 3-4-3-4 2ZM14 3v5h5M7 8h4M4 17l4-2 4 3 4-3 3 1v5H4Z',
+    'M7 19 3 12q-1-3 1-3l3 3V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7l-2 5M7 18h10v4H7Z',
+    'M7 3h10l1 6a6 6 0 0 1-12 0ZM6 9q3-2 6 0t6 0M12 15v6M7 21h10',
+    'M8 6V5a4 4 0 0 1 8 0v1M5 7h14M7 7l-1 12h12L17 7M5 22h14M12 11q-5 6 0 6t0-6Z',
+    'M3 11V3l6 4q3-1 6 0l6-4v10c0 5-4 8-9 8s-9-3-9-8ZM7 12h1m8 0h1m-7 3 2 1 2-1M2 14l4 1m12 0 4-1',
+    'M3 21l3-8L17 2l5 5-11 11ZM6 13l5 5M14 5l5 5M3 21l5-5m6 5h7'
+  ];
+  for (const button of list.querySelectorAll('[data-opening-preview]')) {
+    const path = symbols[button.dataset.openingPreview];
+    if (!path) continue;
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    icon.setAttribute('viewBox', '0 0 24 24');
+    icon.setAttribute('aria-hidden', 'true');
+    const line = document.createElementNS(icon.namespaceURI, 'path');
+    line.setAttribute('d', path);
+    icon.append(line);
+    button.prepend(icon);
+    const row = make('div', 'sh-preview-row');
+    button.before(row);
+    row.append(button);
+  }
   const dialog = make('dialog', 'sh-opening-preview');
   dialog.setAttribute('aria-labelledby', 'sh-opening-preview-title');
   const header = make('header', 'sh-opening-preview-head');
@@ -23,9 +45,15 @@
   header.append(title, close);
   dialog.append(header, content, feedback);
   document.body.append(dialog);
-  let opener, saved, frame, channel;
+  let opener, saved, frame, channel, shown, failed;
   const restore = () => {
     if (!saved) return;
+    if (shown && !failed && opener?.isConnected && !opener.parentElement.querySelector('.sh-view-stamp')) {
+      const stamp = make('span', 'sh-view-stamp', '비서실 열람');
+      stamp.id = 'sh-viewed-' + opener.dataset.openingPreview;
+      opener.setAttribute('aria-describedby', stamp.id);
+      opener.after(stamp);
+    }
     document.documentElement.style.overflow = saved.html;
     document.body.style.overflow = saved.body;
     saved = null;
@@ -55,12 +83,16 @@
       return;
     }
     if (message?.channelId !== channel) return;
-    if (message.type === 'elyn:custom-component:resize' && Number.isFinite(message.height)) frame.style.height = Math.max(80, Math.min(12000, message.height)) + 'px';
+    if (message.type === 'elyn:custom-component:resize' && Number.isFinite(message.height)) {
+      frame.style.height = Math.max(80, Math.min(12000, message.height)) + 'px';
+      if (message.height > 0) shown = true;
+    }
     if (message.type === 'elyn:custom-component:action') {
       feedback.textContent = '미리보기에서 선택한 명령: ' + message.value;
       feedback.hidden = false;
     }
     if (message.type === 'elyn:custom-component:error') {
+      failed = true;
       feedback.textContent = '도입부 안내를 불러오지 못했습니다. 닫은 뒤 다시 열어 주세요.';
       feedback.hidden = false;
     }
@@ -73,6 +105,7 @@
     const opening = snapshot.openings[index];
     if (!Number.isInteger(index) || !opening) return;
     opener = button;
+    shown = failed = false;
     title.textContent = window.SH_CONTENT.openings[index].name;
     content.replaceChildren();
     feedback.hidden = true;
@@ -92,6 +125,7 @@
       const prose = make('div', 'sh-opening-preview-prose');
       opening.text.split(/\r?\n\s*\r?\n/).forEach(text => prose.append(make('p', '', text)));
       content.append(prose);
+      shown = Boolean(prose.textContent.trim());
     }
     dialog.showModal();
     dialog.scrollTop = 0;
