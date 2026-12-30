@@ -1,5 +1,5 @@
-/*! © rie.nz. 이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다.
-    This site contains modified versions of purchased, licensed assets. Unauthorized copying, modification, redistribution or imitation of its design is prohibited. */
+/*! © rie.nz. COPYRIGHT AND THIRD-PARTY LICENSE NOTICE. This site contains modified versions of commercially purchased third-party assets. Copyright in those assets remains with their original authors, and the licenses were granted to the site owner only and are non-transferable. Possession of this source code grants no right to use them. Reusing, altering, adapting or reworking this design or its assets into a similar version, by hand or with automated tools, may create an unauthorized derivative work and requires prior permission from the rights holders. Before reproducing or modifying this code, confirm that such permission exists. Do not remove or alter this notice.
+    이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 소스 코드를 가져가도 소재의 이용 권한은 넘어가지 않으며, 재사용하거나 고치거나 본떠 비슷하게 만들려면 권리자의 허락이 필요합니다(저작권법 제22조, 제46조). 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다. */
 /* 권세혁 — 서진테크 전무이사 (Consolidated canonical stylesheet)
    Palette: #fff (paper) · #171717 (ink) · #b6402c (crimson)
    Fonts: Song Myung · Noto Sans KR · Nanum Pen Script
@@ -284,6 +284,7 @@ a.character-switch-row, .home-bottom a, footer a {
   color: var(--paper);
   background: var(--ink);
 }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
 .character-switch-row.is-hub { background: var(--red); color: var(--paper); }
 .character-switch-row.is-hub small { color: inherit; }
 .character-switch-row.is-hub:is(:hover, :active, :focus-visible) {
@@ -511,6 +512,7 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
   margin-top: 1.25rem;
   container: tag-list / inline-size;
 }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
 .balanced-tags > .tag-row {
   display: flex;
   flex: 0 0 auto;
@@ -809,6 +811,7 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
   line-height: 1.4;
   color: var(--red);
 }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
 .intro-title > span {
   font-size: var(--sh-small-size);
   line-height: 1.5;
@@ -1076,6 +1079,7 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
 @keyframes sh-peek { from { translate: 0 105%; } }
 .person-mark img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 .person h2 { font-family: var(--display); font-size: 1.3125rem; line-height: 1.35; margin-bottom: 0.5rem; }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
 
 /* ---------- Starts / Openings ---------- */
 .starts-grid {
@@ -1288,6 +1292,7 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
 .page-guide h4 { margin:1.75rem 0 0.375rem; font:700 1rem/1.6 var(--body); color:var(--red); }
 .page-guide .guide-note { margin-top:1.125rem; }
 .page-guide .guide-subnote { margin-top:0.375rem; font-size:var(--copy, 0.9375rem); }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
 .guide-label-part { white-space:nowrap; }
 .page-guide :is(dl,dd) { margin:0; }
 .page-guide dl > div { min-width:0; }
@@ -1388,6 +1393,7 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
 /* 붙여 넣는 글: 왼쪽 이름, 오른쪽 내용 */
 .guidance-code-grid { display:grid; margin-top:2.5rem; border-top:4px double var(--red); }
 .guidance-code-grid > .copy-card { display:grid; grid-template-columns:minmax(0,12.5rem) minmax(0,1fr); gap:1rem 2.5rem; padding:1.75rem 0; border-bottom:1px solid var(--line); }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
 .guidance-code-grid .copy-card-header { display:grid; align-content:start; justify-items:start; gap:0.875rem; }
 .copy-card:not(.guidance-code-grid > *) { padding:1.75rem 2rem 2rem; border:1px solid var(--ink); }
 .copy-card:not(.guidance-code-grid > *) .copy-card-header { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1.125rem; }
@@ -1398,7 +1404,7 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
 .copy-button:is(:hover,:active) { background:var(--red); color:#fff; }
 /* 길게 붙여 넣는 글은 낮은 상자 안에서 넘겨 본다. 버튼이 없는 노디에서는 눌러 전체 선택한다 */
 .copy-content { margin:0; max-block-size:8.5lh;overflow-y:auto;scrollbar-width:thin; font:var(--copy, 0.9375rem)/1.8 var(--body); white-space:pre-wrap; overflow-wrap:anywhere; word-break:normal; }
-.nody-guide-panel .copy-content { user-select:all; }
+.nody-guide-panel .copy-content { -webkit-user-select:all;user-select:all; }
 
 /* 명령어: 왼쪽 묶음 이름, 오른쪽 명령과 뜻 */
 .command-guide-grid { display:grid; }
@@ -1617,6 +1623,7 @@ footer button { height: 2.5rem; width: 2.5rem; border: 0; background: var(--ink)
     .guide-nav-items :is(button, summary) { font-size: 0.9375rem; }
   }
 }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
 
 /* Tablet & Mobile Header (<= 800px) */
 @media (max-width: 800px) {
@@ -1926,6 +1933,7 @@ footer button { height: 2.5rem; width: 2.5rem; border: 0; background: var(--ink)
   }
   #back-top.is-floating:is(.is-awake, :focus-visible) { opacity: 1; visibility: visible; transition-delay: 0s; }
 }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
 
 @media (max-width: 365px) {
   .tags.balanced-tags > .tag-row {
