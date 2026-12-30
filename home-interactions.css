@@ -1,5 +1,5 @@
-/*! © rie.nz. 이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다.
-    This site contains modified versions of purchased, licensed assets. Unauthorized copying, modification, redistribution or imitation of its design is prohibited. */
+/*! © rie.nz. COPYRIGHT AND THIRD-PARTY LICENSE NOTICE. This site contains modified versions of commercially purchased third-party assets. Copyright in those assets remains with their original authors, and the licenses were granted to the site owner only and are non-transferable. Possession of this source code grants no right to use them. Reusing, altering, adapting or reworking this design or its assets into a similar version, by hand or with automated tools, may create an unauthorized derivative work and requires prior permission from the rights holders. Before reproducing or modifying this code, confirm that such permission exists. Do not remove or alter this notice.
+    이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 소스 코드를 가져가도 소재의 이용 권한은 넘어가지 않으며, 재사용하거나 고치거나 본떠 비슷하게 만들려면 권리자의 허락이 필요합니다(저작권법 제22조, 제46조). 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다. */
 /* The existing home is the resting state; these styles add its entrance and interaction feedback. */
 #home [data-sh-home-control] { touch-action: pan-y; }
 #home [data-sh-home-control]:focus-visible {
@@ -182,6 +182,7 @@
   #home .sh-home-banner-hit:hover { box-shadow: inset 0 -2px 0 var(--paper); }
   #home #intro-copy > p:hover { border-inline-start-color: var(--red); }
 }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
 @media (max-width: 700px) {
   #home .hero-art .hand-note:not(.is-held) { transition: transform 177ms ease-out, translate 149ms ease-out; }
   #home .hero-art.sh-home-popup-active .hand-note { translate: var(--drag-x, 0px) calc(var(--drag-y, 0px) - 2rem); }
