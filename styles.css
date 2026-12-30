@@ -1,3 +1,5 @@
+/*! © rie.nz. 이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다.
+    This site contains modified versions of purchased, licensed assets. Unauthorized copying, modification, redistribution or imitation of its design is prohibited. */
 /* 권세혁 — 서진테크 전무이사 (Consolidated canonical stylesheet)
    Palette: #fff (paper) · #171717 (ink) · #b6402c (crimson)
    Fonts: Song Myung · Noto Sans KR · Nanum Pen Script
@@ -1392,7 +1394,9 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
 .copy-field-label { display:none; }
 .copy-button { flex:none; min-height:2.5rem; padding:0.375rem 1rem; border:1px solid var(--ink); font-size:0.875rem; font-weight:600; }
 .copy-button:is(:hover,:active) { background:var(--red); color:#fff; }
-.copy-content { margin:0; font:var(--copy, 0.9375rem)/1.8 var(--body); white-space:pre-wrap; overflow-wrap:anywhere; word-break:normal; }
+/* 길게 붙여 넣는 글은 낮은 상자 안에서 넘겨 본다. 버튼이 없는 노디에서는 눌러 전체 선택한다 */
+.copy-content { margin:0; max-block-size:8.5lh;overflow-y:auto;scrollbar-width:thin; font:var(--copy, 0.9375rem)/1.8 var(--body); white-space:pre-wrap; overflow-wrap:anywhere; word-break:normal; }
+.nody-guide-panel .copy-content { user-select:all; }
 
 /* 명령어: 왼쪽 묶음 이름, 오른쪽 명령과 뜻 */
 .command-guide-grid { display:grid; }

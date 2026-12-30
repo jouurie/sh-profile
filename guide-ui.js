@@ -1,3 +1,5 @@
+/*! © rie.nz. 이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다.
+    This site contains modified versions of purchased, licensed assets. Unauthorized copying, modification, redistribution or imitation of its design is prohibited. */
 (() => {
   'use strict';if(window.SH_FRAME_SHELL)return;
   const d = window.SH_CONTENT, extra = window.SH_SUPPLEMENT;
@@ -213,6 +215,12 @@
     }
   }
   const renderers = {
+    material() {
+      topicTitle('소재와 서체');
+      const desk = make('div', 'guide-desk');
+      [['무단 사용 금지', '이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다.', '무단으로 저장하거나, 고치거나, 다시 올리는 것을 금지합니다.'], ['소재', '생성형 AI · 유료 구매 후 재가공'], ['서체', 'Noto Sans KR · Song Myung · Nanum Pen Script']].forEach(([label, ...lines]) => { const sheet = make('article'); sheet.append(make('h3', '', label), ...lines.map(line => { const row = make('p'); row.append(line); return row; })); desk.append(sheet); });
+      panel.append(desk);
+    },
     progress() {
       topicTitle('진행 안내');
       const desk = make('div', 'guide-desk');
@@ -356,7 +364,8 @@
     ['play', '플레이 방법', [['progress', '진행 안내'], ['tips', '플레이 팁'], ['examples', '추천 플레이']]],
     ['settings', '시작 전 설정', [['budget', '로어북 예산'], ['recommended', '추천 설정값'], ['models', '모델 추천'], ['output', '출력 가이던스'], ['memory', '기억 지침']]],
     ['commands', '명령어와 상태창', [['commands', '명령어'], ['status', '상태창']]],
-    ['recovery', '복원과 이전', [['transfer', '채팅방 이전 안내'], ['restore', '상태창 복원 안내']]]
+    ['recovery', '복원과 이전', [['transfer', '채팅방 이전 안내'], ['restore', '상태창 복원 안내']]],
+    ['license', '라이선스 안내', [['material', '소재와 서체']]]
   ];
   const choices = groups.flatMap(group => group[2]), buttons = [], groupNodes = []; let active = 'progress';
   tabBar.setAttribute('aria-label', '가이드 메뉴');
