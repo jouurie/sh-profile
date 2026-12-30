@@ -235,7 +235,7 @@ html, body { overflow-x: clip; }
   color: var(--ink);
   background: none;
 }
-.site-shell #world-content > .world-lead > p { margin: 0; font-size: 1.0625rem; line-height: var(--sh-reading-leading); }
+.site-shell #world-content > .world-lead > p { margin: 0; font-size: var(--sh-lead-size, 1.0625rem); line-height: var(--sh-reading-leading); }
 .site-shell .world-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
 .site-shell #world-content .file-section { min-width: 0; border: 0; margin: 0; padding: 0; }
 .site-shell #world-content .file-section > h2 { border: 0; padding: 0; margin: 0 0 1rem; font: 400 1.4375rem/1.3 var(--display); background: none; }
@@ -400,7 +400,7 @@ html, body { overflow-x: clip; }
   .site-shell #playlist #track-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.75rem; }
 }
 @media (max-width: 540px) {
-  .site-shell { --sh-prose-min: var(--sh-body-size); }
+  .site-shell { --sh-prose-min: var(--sh-body-size); --sh-lead-size: 0.875rem; }
   .site-shell #profile-content > .file-section:nth-child(1) .text-block > h3 { font-size: 2.1875rem; }
   .site-shell #profile-content > .file-section:not(:first-child) .text-block > h3,
   .site-shell #world .ideas-grid > .text-block > h3 { font-size: .9375rem; }
