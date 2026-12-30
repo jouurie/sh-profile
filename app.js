@@ -1,3 +1,5 @@
+/*! © rie.nz. 이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다.
+    This site contains modified versions of purchased, licensed assets. Unauthorized copying, modification, redistribution or imitation of its design is prohibited. */
 (() => {
 const d=window.SH_CONTENT,$=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[ \t]*·[ \t]*/g,'·').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

@@ -1293,6 +1293,8 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
 .page-guide dl > div { min-width:0; }
 .page-guide dt { font-weight:700; }
 .page-guide dd small,.model-separate-choice { display:block; margin-top:2px; font-size:min(0.875rem, var(--text, 0.875rem)); text-wrap:balance; }
+.page-guide :is(.guide-model-operation,.is-models) :is(dd small,.model-separate-choice) { margin-top:8px; padding-left:10px; border-left:3px solid var(--red); }
+.model-separate-choice > b { display:inline-block; margin-right:7px; padding:0 7px; background:var(--red); color:#fff; font-weight:700; }
 .model-recommended { background:none; color:var(--red); }
 .guide-table-disclosure > summary { --hover-move:none; display:block; list-style:none; cursor:default; }
 .guide-table-disclosure > summary::-webkit-details-marker { display:none; }

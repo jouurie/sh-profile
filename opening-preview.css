@@ -1,3 +1,5 @@
+/*! © rie.nz. 이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다.
+    This site contains modified versions of purchased, licensed assets. Unauthorized copying, modification, redistribution or imitation of its design is prohibited. */
 .sh-preview-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.875rem .375rem 0 0}
 .opening .sh-preview-row .sh-opening-preview-button{display:inline-flex;align-items:center;gap:.5rem;margin:0;width:auto;padding:0;min-height:2.75rem;border:0;border-bottom:1px solid currentColor;background:transparent;color:inherit;font-family:inherit;cursor: var(--sh-cur-act, pointer);text-align:left;text-decoration:none}
 .sh-opening-preview-button svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}

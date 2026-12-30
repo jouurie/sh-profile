@@ -115,7 +115,9 @@
     if (separateAt >= 0) {
       const group = make('div', 'model-value'), regular = value.slice(0, separateAt).replace(/\s*\/\s*$/, '').trim();
       if (regular) group.append(modelValue(regular, nody));
-      group.append(recommendedModelText('div', 'model-separate-choice', value.slice(separateAt).trim(), false, nody));
+      const extra = recommendedModelText('div', 'model-separate-choice', value.slice(separateAt).replace('별도 선택:', '').trim(), false, nody);
+      extra.prepend(make('b', '', '별도 선택'));
+      group.append(extra);
       return group;
     }
     if (!value.includes('↔')) return recommendedModelText('div', '', value, false, nody);
