@@ -6,7 +6,9 @@
 'use strict';
 /* ───────── 여기만 고치면 된다 ───────── */
 const SAY = { paper: '사직서', ask: '관둬?', answer: '누가 관두래.', files: ['미결 결재 목록', '인수인계표', '사직서 양식'], stamp: ['APPROVED', '업무상 관심'] };
-const TIME = { cover: 210, again: 150, hold: 720, out: 240, outAgain: 170, font: 420, read: 760 }; // 천분의 1초. read는 첫 대사를 읽는 시간
+const TIME = { cover: 210, again: 150, hold: 720, out: 240, outAgain: 170, font: 420 }; // 천분의 1초
+/* 첫 화면. 노디 소개(nody/port.css의 .sh-t)와 같은 시간이다. 한쪽을 바꾸면 다른 쪽도 바꾼다. wait*는 읽거나 멈추는 시간 */
+const OPEN = { look: 300, sheet: 600, pen: 350, penGap: 140, waitPaper: 900, rip: 500, ask: 350, waitAsk: 600, bang: 200, jolt: 160, waitAnswer: 1000, off: 380, offGap: 85 };
 const SIZE = { wide: .085, narrow: .2, tall: .17, paper: .3, quote: .15 }; // 글자 크기. 화면 폭과 높이에 대한 비율
 const MENU = { home: 'tear', profile: 'stamp', world: 'blinds', people: 'plates', starts: 'wiper', guide: 'files', playlist: 'record' }; // 화면 이름: 장면
 const NAV = '.site-header nav';
@@ -161,22 +163,35 @@ const SCENES = {
   }
 };
 
-/* 첫 화면: 사직서를 찢고, 붉은 띠에 세혁의 말이 박힌다 */
+/* 첫 화면: 사직서가 덮이고, 찢기고, 붉은 띠에 세혁의 말이 박힌다 */
 open([], async c => {
-  const { s, W, H } = c, wide = W > 700, cover = el('tm-fill tm-paper', null, s);
+  const { s, W, H } = c, wide = W > 700, O = OPEN, skip = () => { if (c.on()) live.end(); };
+  for (const type of ['wheel', 'keydown']) addEventListener(type, skip, { capture: true, passive: true, once: true });
+  /* 종이가 덮이기 전에 완성된 홈이 보이도록 홈의 등장 움직임을 끝까지 보낸다 */
+  let settle = true; (function done() { if (!settle || !c.on()) return; held.forEach(a => a.playState === 'paused' && a.finish()); requestAnimationFrame(done); })();
   await c.font(); if (!c.on()) return;
-  const bh = Math.min(H * .36, wide ? W * .24 : W * .62), band = el('tm-red', { left: 0, right: 0, top: px((H - bh) / 2), height: px(bh) }, s), size = fit(s, SAY.paper, W * .78, H * SIZE.paper), words = [];
-  const pair = halves(s, W, H, 'tm-paper', h => { for (let k = 1; k < 9; k++) el('', { left: '8%', right: '8%', top: k * 11.5 + '%', height: '1px', background: 'var(--tm-rule)' }, h); const l = line(h, hand(SAY.paper), size, { letterSpacing: '.12em' }); words.push(l); l.glyphs.forEach((i, n) => go(i, [{ opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1 }], 170, n * 65)); });
-  s.insertBefore(cover, pair[0]); await wait(400); if (!c.on()) return;
-  cover.remove(); rip(pair, 430); c.clear();
-  /* 띠 */
-  const box = el('tm-fill', null, band), parts = wide ? [[hand(SAY.ask + ' ' + SAY.answer), '50%']] : [[hand(SAY.ask), '29%'], [hand(SAY.answer), '69%']], q = Math.min(...parts.map(p => fit(s, p[0], W * .84, wide ? Math.min(bh * .5, W * SIZE.quote) : bh * .34)));
-  const G = parts.flatMap(p => line(box, p[0], q, { top: p[1] }).glyphs), cut = SAY.ask.length + (wide ? 1 : 0);
-  G.forEach((i, n) => go(i, [{ opacity: 0, scale: 1.9 }, { opacity: 1, scale: .95, offset: .55 }, { opacity: 1, scale: 1 }], 210, (n < cut ? 90 + n * 22 : 330 + (n - cut) * 34)));
-  go(box, [{ transform: 'none' }, { transform: `translate(${-q * .06}px,${q * .05}px)` }, { transform: `translate(${q * .04}px,${-q * .02}px)` }, { transform: 'none' }], 160, 200, 'linear');
-  await wait(330 + (G.length - cut) * 34 + TIME.read); if (!c.on()) return;
+  /* 제목 글꼴과 그림을 다 받을 때까지, 늦어도 0.9초까지만 기다린다 */
+  const dressed = () => document.fonts.status === 'loaded' && [...document.fonts].some(f => /Song Myung/.test(f.family) && f.status === 'loaded') && document.querySelector('.hero-art img')?.complete;
+  for (const from = performance.now(); !dressed() && performance.now() - from < 900;) await wait(30);
+  if (!c.on()) return;
+  const pen = O.look + O.sheet + 50, tear = pen + O.penGap * 2 + O.pen + O.waitPaper, ask = tear + O.rip + 50, bang = ask + O.ask + O.waitAsk, jolt = bang + O.bang, off = jolt + O.jolt + O.waitAnswer, t0 = performance.now(), until = ms => wait(ms - (performance.now() - t0));
+  const bh = Math.min(H * .36, wide ? W * .24 : W * .62), top = (H - bh) / 2, band = el('tm-red', { left: 0, right: 0, top: px(top), height: px(bh) }, s), gap = .12, room = fit(s, hand(SAY.paper), W * .78, 1e6), size = Math.min(H * SIZE.paper, 1 / (1 / room + gap * (SAY.paper.length - 1) / (W * .78)));
+  go(band, [{ opacity: 0 }, { opacity: 1 }], 1, O.look + O.sheet);
+  /* 사직서 */
+  const sheet = el('tm-fill', null, s), cover = el('tm-fill tm-paper', null, sheet); go(sheet, [{ transform: 'translateY(-101%)' }, { transform: 'none' }], O.sheet, O.look, 'cubic-bezier(.451,0,.202,1)');
+  const pair = halves(sheet, W, H, 'tm-paper', h => { h.style.borderBottom = '1px solid var(--tm-ink)'; for (let k = 1; k < 9; k++) el('', { left: '8%', right: '8%', top: k * 11.5 + '%', height: '1px', background: 'var(--tm-rule)' }, h); line(h, hand(SAY.paper), size, { gap: gap + 'em' }).glyphs.forEach((i, n) => go(i, [{ opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1 }], O.pen, pen + n * O.penGap)); });
+  /* 띠의 두 마디. 한 줄일 때도 따로 움직이도록 같은 줄을 겹쳐 두고 한쪽씩 감춘다. */
+  const parts = wide ? [[hand(SAY.ask + ' ' + SAY.answer), '50%']] : [[hand(SAY.ask), '29%'], [hand(SAY.answer), '69%']], q = Math.min(...parts.map(p => fit(s, p[0], W * .84, wide ? Math.min(bh * .5, W * SIZE.quote) : bh * .34))), cut = SAY.ask.length;
+  const words = [0, 1].map(k => { const box = el('tm-fill', null, band), p = parts[wide ? 0 : k], l = line(box, p[0], q, { top: p[1] }); if (wide) l.glyphs.forEach((i, n) => { if (n < cut === !!k) i.style.visibility = 'hidden'; }); return box; });
+  go(words[0], [{ opacity: 0, transform: 'translateY(6%)' }, { opacity: 1, transform: 'none' }], O.ask, ask);
+  go(words[1], [{ opacity: 0, transform: 'scale(1.9)' }, { opacity: 1, offset: .45 }, { opacity: 1, transform: 'none' }], O.bang, bang, 'cubic-bezier(.601,0,.902,.504)');
+  words.forEach(n => go(n, [{ transform: 'none' }, { transform: `translate(${-W * .005}px,3%)`, offset: .25 }, { transform: `translate(${W * .003}px,-1.5%)`, offset: .6 }, { transform: 'none' }], O.jolt, jolt, 'linear', { fill: 'none' }));
+  await until(tear); if (!c.on()) return;
+  settle = false; cover.remove(); c.clear();
+  pair.forEach((h, k) => { const d = k ? 1 : -1; go(h, [{ transform: 'none', easing: 'cubic-bezier(.203,.801,.403,1)' }, { transform: `translate(${d * 1.2}%,0) rotate(${d * .8}deg)`, offset: .34, easing: 'cubic-bezier(.603,0,.853,.601)' }, { transform: `translate(${d * 62}%,14%) rotate(${d * 15}deg)` }], O.rip, 0, 'linear'); });
+  await until(off); if (!c.on()) return;
   /* 블라인드처럼 걷힌다 */
-  const N = 7, h = bh / N; for (let k = 0; k < N; k++) { const b = el('tm-red', { left: 0, right: 0, top: px((H - bh) / 2 + k * h - .5), height: px(h + 1), overflow: 'hidden', transformOrigin: '50% 100%' }, s), body = el('', { left: 0, right: 0, top: px(-k * h), height: px(bh) }, b); parts.forEach(p => line(body, p[0], q, { top: p[1] })); go(b, [{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], 200, k * 14, SWEEP); }
-  band.remove(); await wait(300);
+  const N = 7, h = bh / N; for (let k = 0; k < N; k++) { const b = el('tm-red', { left: 0, right: 0, top: px(top + k * h - .5), height: px(h + 1), overflow: 'hidden', transformOrigin: '50% 100%' }, s), body = el('', { left: 0, right: 0, top: px(-k * h + .5), height: px(bh) }, b); parts.forEach(p => line(body, p[0], q, { top: p[1] })); go(b, [{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], O.off, k * O.offGap, 'cubic-bezier(.604,0,.203,1)'); }
+  band.remove(); await wait(O.off + (N - 1) * O.offGap + 20);
 });
 })();
