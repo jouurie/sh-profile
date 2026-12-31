@@ -92,3 +92,18 @@
     reflow();
   }
 })();
+(async () => {
+  // The fixed bar stays on every view, so it asks for each face early. Sliced
+  // faces need every letter the page can show, not a sample word.
+  async function prepareType() {
+    await Promise.all([...document.querySelectorAll('link.type-face')].map(link =>
+      link.media === 'all' || new Promise(done => {
+        link.addEventListener('load', done, { once:true });
+        link.addEventListener('error', done, { once:true });
+      })));
+    const letters = [...new Set(document.body.textContent)].join('');
+    await Promise.allSettled(['400 16px "Noto Sans KR"','700 16px "Noto Sans KR"','400 16px "Song Myung"','400 16px "Nanum Pen Script"'].map(face => document.fonts.load(face, letters)));
+  }
+  await prepareType();
+  window.shHeaderReflow?.();
+})();

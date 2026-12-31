@@ -111,6 +111,7 @@ function route(){
   const id=location.hash.slice(1)||'home',target=document.getElementById(id);
   if(!target?.classList.contains('view'))return;
   const from=shownView;shownView=id;
+  if(from!==null&&from!==id&&window.TypeMotion){window.TypeMotion.turn(id,()=>showView(id,target,false));return;}
   if(from===null||from===id||document.hidden||!document.startViewTransition){showView(id,target,from!==null&&from!==id);return;}
   const root=document.documentElement;
   root.dataset.routeDir=viewOrder.indexOf(id)>viewOrder.indexOf(from)?'next':'prev';
@@ -138,15 +139,9 @@ const clearPress=()=>{pressed?.classList.remove('is-pressed');pressed=null};
 document.addEventListener('pointerup',clearPress,{passive:true});document.addEventListener('pointercancel',clearPress,{passive:true});window.addEventListener('blur',clearPress);
   // Warm later views once from the persistent document shell.
   const warmLaterViews = () => {
-    const faces = [
-      ["400 1em \"Song Myung\"", "인사기록 Aa0"],
-      ["400 1em \"Noto Sans KR\"", "세혁 Aa0"],
-      ["700 1em \"Noto Sans KR\"", "이용 가이드 Aa0"],
-      ["400 1em \"Nanum Pen Script\"", "저녁 예약 Aa0"],
-    ];
-    faces.forEach(([face, sample]) => document.fonts?.load(face, sample).catch(() => {}));
     const assets = [
       ...Array.from(document.querySelectorAll('main img[loading="lazy"]'), image => image.src),
+      ...Array.from(document.querySelectorAll('.view'), view => getComputedStyle(view).getPropertyValue('--scene').match(/url\(["']?([^"')]+)/)?.[1]).filter(Boolean),
     ];
     const requested = new Set(Array.from(document.images).filter(image => image.loading !== 'lazy').map(image => image.src));
     for (const src of assets) {

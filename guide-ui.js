@@ -73,7 +73,6 @@
     const row = make('div'), value = make('dd'); value.append(link); row.append(make('dt', '', label), value); section.querySelector('.guide-table').append(row);
   }
   const face = (node, name) => { node.classList.add('face-' + name); return node; };
-  function board(...columns) { const grid = make('div', 'settings-board'); columns.forEach(nodes => { const column = make('div', 'settings-column'); column.append(...nodes); grid.append(column); }); panel.append(grid); }
   function metricsSection(title, rows) {
     const section = make('section', 'guide-metrics'), grid = make('dl', 'settings-metrics');
     rows.forEach(row => { const metric = make('div', 'setting-metric'); metric.append(make('dt', '', row.label), make('dd', '', row.value)); grid.append(metric); });
@@ -99,7 +98,7 @@
   }
   function recommendedModelText(tag, className, text, includeFlash37 = false, nody = false) {
     const node = make(tag, className), pattern = nody ? /(?:Gemini\s)?Helium|(?:Gemini\s)?4\s(?:Argon|Carbon|Neon)|(?:Claude\s)?Opus(?:\s\d+(?:\.\d+)*)?|GPT[\s-]5\.6\sSol/g : includeFlash37 ? /(?:Gemini\s)?3\.7\sFlash|(?:Gemini\s)?3\.8\sFlash|(?:Gemini\s)?4\s(?:Argon|Carbon|Hydrogen)|(?:Claude\s)?Opus(?:\s\d+(?:\.\d+)*)?|GPT[\s-]5\.6\sSol/g : /(?:Gemini\s)?3\.8\sFlash|(?:Gemini\s)?4\s(?:Argon|Carbon|Hydrogen)|(?:Claude\s)?Opus(?:\s\d+(?:\.\d+)*)?|GPT[\s-]5\.6\sSol/g;
-    text = text.replace(/[A-Za-z0-9.-]+(?: [A-Za-z0-9.-]+)+/g, name => name.replaceAll(' ', '\u00a0'));
+    text = text.replace(/[A-Za-z0-9.-]+(?: [A-Za-z0-9.-]+)+/g, name => name.replaceAll(' ', '\u00a0')).replace(/ (?=[/(])/g, '\u00a0'); // 줄은 빗금 뒤에서만 바뀌고 (SFW)는 이름과 붙어 다닌다
     let end = 0;
     for (const match of text.matchAll(pattern)) {
       node.append(document.createTextNode(text.slice(end, match.index)));
@@ -115,8 +114,8 @@
     if (separateAt >= 0) {
       const group = make('div', 'model-value'), regular = value.slice(0, separateAt).replace(/\s*\/\s*$/, '').trim();
       if (regular) group.append(modelValue(regular, nody));
-      const extra = recommendedModelText('div', 'model-separate-choice', value.slice(separateAt).replace('별도 선택:', '').trim(), false, nody);
-      extra.prepend(make('b', '', '별도 선택'));
+      const extra = make('div', 'model-separate-choice');
+      extra.append(make('b', '', '별도 선택'), ' ', recommendedModelText('span', '', value.slice(separateAt).replace('별도 선택:', '').trim(), false, nody));
       group.append(extra);
       return group;
     }
@@ -164,7 +163,7 @@
 
   const panel = $('#guide-panel'), tabBar = $('#guide-tabs');
   if (!panel || !tabBar) return;
-  const platformSelections = { settings: null, recovery: null, status: null };
+  const platformSelections = { settings: null, recovery: null };
   function platformSection(section, title) {
     const selected = platformSelections[section], platforms = make('nav', 'settings-platforms');
     platforms.setAttribute('aria-label', title + ' 플랫폼');
@@ -174,40 +173,62 @@
     });
     topicTitle(title, platforms);
     if (!selected) { panel.append(make('p', 'guide-note', '엘린 또는 노디를 선택하세요.')); return false; }
-    if (selected === 'nody' && section === 'settings') { renderNody(section); return false; }
+    if (selected === 'nody' && section === 'settings') { if (active === 'recommended') renderKeepSettings('nody'); else renderNody(section); return false; }
     return true;
+  }
+  /* 꼭 유지할 설정. 프롬프트가 고정한 방식이나 상태창·기억과 짝인 설정만 싣고, 유저가 취향대로 고를 토글은 싣지 않는다.
+     값은 유저가 할 조작으로 적는다: 끝까지 당기면 최대·최소, 올려도 되면 이상, 꼭 그 값이면 숫자만. */
+  const keepSettings = {
+    elyn: [
+      { path: '채팅 설정 → 출력', groups: [
+        { block: '답변\n과금 방식: 종량제\n출력 길이: 5,000 이상\n로어북 예산: 최대', notes: ['정량제에서는 출력 길이, 로어북 예산, 출력 가이던스를 조절할 수 없습니다.', '답변이 중간에 잘리면 맨 끝에 나오는 상태창이 빠질 수 있습니다.', '로어북 예산을 줄이면 필요한 설정이 빠질 수 있습니다. 비용 때문에 줄이더라도 12,000 이상은 유지하세요.'] },
+        { block: '출력 가이던스\n역할극 유지: 적용\n관계 진행: 적용\n분량과 리듬: 적용', link: ['넣을 내용', '가이던스 보기', 'guide-output'] },
+        { block: '프롬프트와 사칭\n프롬프트: 작가 또는 문학 프롬프트\n사칭 방지: 끔', notes: ['소설 프롬프트를 쓰면 상태창이 가끔 빠지니 작가 또는 문학 프롬프트를 사용하세요.', '사칭 방지 지침이 두 프롬프트에 들어 있으니 토글은 꺼 두세요.'] }
+      ] },
+      { path: '채팅 설정 → 기억', groups: [{ block: '장기기억', link: ['요약 지침', '기억 지침 보기', 'guide-memory'] }] }
+    ],
+    nody: [
+      { path: '채팅방 설정 → 대화', groups: [
+        { block: '답변\n출력량: 길게\n최대 출력량: 6,000토큰 이상\n로어북 예산: 최대', notes: ['답변이 중간에 잘리면 맨 끝에 나오는 상태창이 빠질 수 있습니다.', '로어북 예산은 한 번에 불러올 설정의 글자수 한도이며, 캐시 금액이 아닙니다. 예산을 줄이면 필요한 설정이 빠질 수 있습니다.'] },
+        { block: '출력 가이던스\n역할극 유지: 적용\n관계 진행: 적용\n분량과 리듬: 적용', link: ['넣을 내용', '가이던스 보기', 'guide-output'] },
+        { block: '화면과 연기\n상태창 표시: 켬\n지문 별표 쓰기: 끔\n캐릭터 태도: 중립 또는 거칠게', notes: ['상태창과 연결된 로어북이 있으므로, 상태창 표시를 켜 주세요.'] }
+      ] },
+      { path: '채팅방 설정 → 기억', groups: [
+        { block: '대화 기억과 요약\n최근 대화: 5턴\n요약 주기: 최소\n요약 글자수: 6,000자 이상\n자동으로 요약하기: 켬', link: ['요약 방식', '기억 지침 보기', 'guide-memory'], notes: ['원문 비용을 줄이려면 최근 대화부터 조절하세요.', '대화가 길어져 기억할 내용이 많아지면 요약 글자수를 늘리세요.'] }
+      ] }
+    ]
+  };
+  function renderKeepSettings(platform) {
+    keepSettings[platform].forEach(place => {
+      const board = make('div', 'settings-board');
+      place.groups.forEach(({ block, link, notes = [] }, index) => {
+        const section = settingList(block);
+        if (link) { if (!section.querySelector('.guide-table')) section.append(make('dl', 'guide-table')); appendSettingLink(section, link[0], disclosureLink(link[1], link[2])); }
+        const aside = notes.map(text => make('p', 'guide-note', text));
+        if (index) section.append(...aside);
+        else { // 첫 묶음은 전체 폭에 항목과 설명을 나란히 놓는다
+          const pair = make('div', 'settings-pair'); pair.append(section.querySelector('.guide-table'));
+          if (aside.length) { const side = make('div'); side.append(...aside); pair.append(side); }
+          section.append(pair);
+        }
+        board.append(section);
+      });
+      panel.append(settingsPath(place.path), board);
+    });
   }
   function renderNody(section) {
     if (section === 'recovery') { panel.append(card('안내', '등록된 안내가 없습니다.')); return; }
-    if (active === 'budget') {
-      settingsList(panel, ["로어북은 키워드가 나올 때만 꺼내 쓰는 설정입니다.","로어북 예산은 한 번의 답변에 가져올 수 있는 로어북 내용의 글자수 한도이며, 캐시 금액이 아닙니다.","내용이 예산 한도로 잘리지 않도록 최대로 설정하는 것을 권장합니다. 예산을 늘리면 더 많은 설정을 담는 대신 매 턴 캐시 사용량도 늘 수 있습니다."]); panel.append(referenceRow('권장 예산', '추천 설정값', 'guide-recommended'));
-    } else if (active === 'recommended') {
-      panel.append(settingsPath('채팅방 설정 → 대화'));
-      const answer = metricsSection('답변', rowsFromBlock("답변\n출력량: 길게\n최대 출력량: 6,000토큰\n추론 조절: 최대 권장\n로어북 예산: 50,000자\n출력 속도: 즉시")); answer.classList.add('is-list');
-      answer.append(make('p', 'guide-note', '응답 속도와 캐시 사용량이 부담되면 꼼꼼히로 낮춰 사용하세요.')); panel.append(answer);
-      const style = settingList("추천 답변 문체\n지문 표기: 안 씀\n인칭: 3인칭\n시제: 과거"), marks = settingList("문체\n지문 별표 쓰기: 끔");
-      const guidance = settingList('출력 가이던스\n역할극 유지: 적용\n관계 진행: 적용\n분량과 리듬: 선택 적용'); appendSettingLink(guidance,'입력 위치',disclosureLink('가이던스 내용과 입력 위치', 'guide-output'));
-      const acting = settingList("AI 연기 방식\n이야기 전개: 차분하게 또는 적극적으로\n캐릭터 태도: 중립 또는 거칠게"), statusDisplay = settingList("기타\n상태창 표시: 켬");
-      statusDisplay.append(make("p", "guide-note", "상태창과 연결된 로어북이 있으므로, 상태창 표시를 켜 주세요."));
-      board([style, marks, statusDisplay], [guidance, acting]);
-      panel.append(settingsPath('채팅방 설정 → 기억'));
-      const recent = settingList("대화 기억 범위\n최근 대화: 5턴"), memorySettings = settingList("장기기억 설정\n요약 주기: 5턴\n요약 글자수: 6,000자\n자동으로 요약하기: 켬");
-      appendSettingLink(memorySettings,'요약 방식',disclosureLink('기억 지침', 'guide-memory'));
-      board([recent], [memorySettings]);
-      const memoryNotes = make('div', 'guide-memory-notes');
-      memoryNotes.append(make('p', 'guide-note', '1턴은 내 말과 캐릭터 답변 한 쌍입니다. 최근 대화는 원문으로 기억할 범위이고, 요약 주기는 장기기억을 갱신할 간격입니다. 원문 비용을 줄이려면 최근 대화부터 조절하세요.'), make('p', 'guide-note', '요약 주기가 짧을수록 장기기억을 더 자주 갱신합니다. 요약 글자수는 6,000자로 시작하세요. 대화가 길어져 기억할 내용이 많아지면 요약 글자수를 늘리세요.'));
-      panel.append(memoryNotes);
-    } else if (active === 'models') {
+    if (active === 'models') {
       const model = make('div', 'guide-models'); model.id = 'guide-models';
-      ["운용\n가성비: Gemini Helium / Gemini 3.8 Flash / Gemini 4 Hydrogen ↔ GLM 5.3\n일반: Gemini Helium / Gemini 3.8 Flash / Gemini 4 Hydrogen ↔ Gemini 4 Argon / Gemini 4 Neon / Gemini 2.5 Pro / 별도 선택: GPT-6.1 Sol (SFW)\n고가: Claude Opus 5.5 ↔ Gemini 4 Argon / Gemini 4 Carbon / Gemini 4 Neon / 별도 선택: GPT-5.6 Sol (SFW) 또는 GPT-6.1 Sol (SFW)\nNSFW: Gemini Helium / Gemini 3.8 Flash / Gemini 4 Argon / Gemini 4 Carbon / Gemini 4 Neon / Gemini 2.5 Pro ↔ GLM 5.3 / Claude Opus 5.5","모델별 특징\nGemini Helium: 설정과 지시를 잘 따르고, 군더더기 없이 대사와 행동 위주로 깔끔하게 이어 갑니다.\nGemini 3.8 Flash: 대사가 자연스럽고 진행이 능동적입니다. 다소 부정적으로 전개하는 경향이 있습니다.\nGLM 5.3: Opus와 비슷한 감정선을 더 가볍게 이어 갑니다.\nDeepSeek Flash: 저렴한 축이라 긴 대화의 비용 부담이 적습니다. 상태창 출력이 잘 되지 않습니다.\nKimi 3: 차분하고 정돈된 문장을 씁니다. 답변이 길고 느린 편이라 실제 비용이 커질 수 있습니다.\nGemini 2.5 Pro: 캐릭터 해석은 안정적이며 소유욕이나 집착이 강해질 수 있습니다.\nGemini 4 Argon: 인물별 상호작용이 생생하며, 풍부한 동작과 감각 묘사에 강합니다.\nGemini 4 Carbon: 누가 무엇을 보고 들었는지 짚어, 다음 행동을 자연스럽게 이어 갑니다.\nGemini 4 Neon: 맥락과 지시를 안정적으로 챙기며, 담백하고 정돈된 문장으로 현장감 있게 장면을 그립니다.\nGemini 4 Hydrogen: 가벼운 농담과 다정한 대사를 짧은 호흡으로 주고받습니다.\nClaude Opus: Claude Opus 4.6: 순애와 감정선 복원에 강합니다.\n↳ Claude Opus 4.8: 정돈된 문장과 자연스러운 장면 확장에 강합니다.\n↳ Claude Opus 5: 캐릭터성과 관계를 유지하며 능동적으로 진행합니다.\n↳ Claude Opus 5.5: 능동적인 진행과 4.6에 가까운 감정선이 장점입니다.\nGPT-5.6 Sol (SFW): 밀도 있게 서술하며 능동적으로 진행합니다. 여러 인물의 대화와 복잡한 관계에 강합니다.\nGPT-6.1 Sol (SFW): 능동적으로 진행하며, 여러 인물의 티키타카와 관계 전개에 강합니다.","참고\n최소 2개 모델을 번갈아 사용해 말투, 전개의 치우침을 줄이세요.\n표현과 전개가 반복되면 모델을 교체하세요."].forEach(block => model.append(settingList(block, true))); panel.append(model);
+      ["운용\n가성비: Gemini Helium / Gemini 3.8 Flash / Gemini 4 Hydrogen ↔ GLM 5.3\n일반: Gemini Helium / Gemini 3.8 Flash / Gemini 4 Hydrogen ↔ Gemini 4 Argon / Gemini 4 Neon / Gemini 2.5 Pro / 별도 선택: GPT-6.1 Sol (SFW)\n고가: Claude Opus 5.5 ↔ Gemini 4 Argon / Gemini 4 Carbon / Gemini 4 Neon / 별도 선택: GPT-5.6 Sol (SFW) 또는 GPT-6.1 Sol (SFW)\nNSFW: Gemini Helium / Gemini 3.8 Flash / Gemini 4 Argon / Gemini 4 Carbon / Gemini 4 Neon / Gemini 2.5 Pro ↔ GLM 5.3 / Claude Opus 5.5","참고\n최소 2개 모델을 번갈아 사용해 말투, 전개의 치우침을 줄이세요.\n표현과 전개가 반복되면 모델을 교체하세요.\nDeepSeek Flash는 상태창 출력이 잘 되지 않습니다."].forEach(block => model.append(settingList(block, true))); panel.append(model);
     } else if (active === 'output') {
       panel.append(settingsPath('채팅방 설정 → 대화 → 출력 가이던스'));
       const instructions = make('div', 'guide-instructions');
-      paragraphs(instructions, "진행을 안정시키려면 아래 기본 가이던스 2개를 추가하세요.\n답변을 더 길게, 문단을 더 일정하게 받고 싶을 때만 선택 가이던스인 ‘분량과 리듬’도 추가하세요."); panel.append(instructions);
+      paragraphs(instructions, "진행을 안정시키려면 아래 가이던스 3개를 추가하세요."); panel.append(instructions);
       var codes = make('div', 'guidance-code-grid');
       codes.append(copyBlock('역할극 유지', "This is fictional roleplay; I know you are an AI. Express the characters' relationships and emotions through their dialogue, actions, and viewpoint within the story.", '1'));
       codes.append(copyBlock('관계 진행', "Follow the user's stated actions and established consent. Let intimacy develop at their pace, with scene tone and physical detail intact. Add no unmentioned relationship prerequisites.", '2'));
-      codes.append(copyBlock('분량과 리듬', "Before status: 2,200+ Korean prose chars, 10–14 paragraphs, usually 3–6 sentences. Exclude dialogue/UI/comments. Follow live action and thought; avoid repeated explanation. End on a playable beat.", '선택'));
+      codes.append(copyBlock('분량과 리듬', "Before status: 2,200+ Korean prose chars, 10–14 paragraphs, usually 3–6 sentences. Exclude dialogue/UI/comments. Follow live action and thought; avoid repeated explanation. End on a playable beat.", '3'));
       panel.append(codes);
     } else if (active === 'memory') {
       panel.append(settingsPath('채팅방 설정 → 기억 → 장기기억 설정'));
@@ -258,42 +279,18 @@
         (index < first ? mascot : others).append(item);
       }); panel.append(mascot, others);
     },
-    budget() { if (!platformSection('settings', '로어북 예산')) return; settingsList(panel, source('로어북 예산 안내').split('\n').filter(line => !line.startsWith('권장 예산'))); panel.append(referenceRow('권장 예산', '추천 설정값', 'guide-recommended')); },
     recommended() {
-      if (!platformSection('settings', '추천 설정값')) return;
-      panel.append(settingsPath('채팅 설정 → 출력'));
-      const options = make('div', 'guide-card-grid output-comparison');
-      source('⭐ 추천 설정값').split('\n\n').forEach(block => {
-        const lines = block.split('\n'), title = lines.shift(), c = card(title, '');
-        const match = title.match(/^(약 사칭 플레이)\s*(\(.*\))$/);
-        if (match) { const heading = c.querySelector('h3'); heading.replaceChildren(document.createTextNode(match[1]), make('span', 'comparison-heading-note', match[2])); }
-        settingsList(c, lines); options.append(c);
-      });
-      panel.append(options);
-      const blocks = source('⭐ 모델 추천').split('\n\n'), common = rowsFromBlock(blocks[0]);
-      const basics = metricsSection('공통 설정', common.slice(0, 3)); basics.append(make('p', 'guide-note', common.slice(3).map(x => x.value).join(' '))); panel.append(basics);
-      const settings = make('div', 'guide-models');
-      settings.append(settingList('모델별 추론값\n' + rowsFromBlock(blocks[2]).map(row => row.label + ': ' + row.value).join('\n')), settingList(blocks[3]));
-      const settingsNotes = rowsFromBlock(blocks[4]).filter(row => row.label);
-      settings.append(settingList('설정 참고\n' + settingsNotes.map(row => row.label + ': ' + row.value).join('\n'))); panel.append(settings);
-      const rest = settingList('그 밖의 설정\n프롬프트: 위에서 고른 플레이 방식에 맞춰 선택\n사칭 방지: OFF');
-      appendSettingLink(rest, '채팅 모델', disclosureLink('모델 추천에서 선택', 'guide-models'));
-      appendSettingLink(rest, '출력 가이던스', disclosureLink('가이던스 내용과 입력 위치', 'guide-output'));
-      appendSettingLink(rest, '추가 요약 지침', disclosureLink('기억 지침 내용과 입력 위치', 'guide-memory')); panel.append(rest);
+      if (platformSection('settings', '꼭 유지할 설정')) renderKeepSettings('elyn');
     },
     models() {
       if (!platformSection('settings', '모델 추천')) return;
-      const blocks = source('⭐ 모델 추천').split('\n\n');
-      const model = make('div', 'guide-models'); model.id = 'guide-models'; model.append(settingList(blocks[1]));
-      const features = rowsFromBlock(blocks[2]).map(row => row.label + ': ' + row.notes.join('\n↳ ')).join('\n');
-      model.append(settingList('모델별 특징\n' + features.replace(/(^4 Argon: [^\n]+)/m, '$1\n' + "4 Carbon: 누가 무엇을 보고 들었는지 짚어, 다음 행동을 자연스럽게 이어 갑니다.\n4 Hydrogen: 가벼운 농담과 다정한 대사를 짧은 호흡으로 주고받습니다.")));
-      model.append(settingList('참고\n' + rowsFromBlock(blocks[4]).filter(row => !row.label).map(row => row.value).join('\n'))); panel.append(model);
-      panel.append(referenceRow('공통 기본값과 모델별 추론 조절', '추천 설정값', 'guide-recommended'));
+      const model = make('div', 'guide-models'); model.id = 'guide-models';
+      source('⭐ 모델 추천').split('\n\n').forEach(block => model.append(settingList(block))); panel.append(model);
     },
     output() {
       if (!platformSection('settings', '출력 가이던스')) return;
       const output = make('section', 'guide-output'); output.id = 'guide-output'; const outputBlocks = source('⭐ 출력 가이던스').split('\n\n');
-      output.append(settingsPath(outputBlocks[0])); const instructions = make('div', 'guide-instructions'); paragraphs(instructions, outputBlocks[1]); paragraphs(instructions, "기본 프롬프트는 유저 행동을 일부 묘사할 수 있는 약사칭 기준이므로, 사칭 플레이를 원할 때는 플랫폼 토글 대신 선택 항목인 ‘대필 가이던스’를 추가하세요."); output.append(instructions);
+      output.append(settingsPath(outputBlocks[0])); const instructions = make('div', 'guide-instructions'); paragraphs(instructions, outputBlocks[1]); paragraphs(instructions, "기본 프롬프트는 유저 행동을 일부 묘사할 수 있는 약사칭 기준이므로, 사칭 플레이를 원할 때는 플랫폼 토글 대신 선택 항목인 ‘소설식 진행과 유저 대필’을 추가하세요."); output.append(instructions);
       const codes = make('div', 'guidance-code-grid'); let optional = false, ruleNumber = 0;
       outputBlocks.slice(2).forEach(block => { const lines = block.split('\n'); if (lines[0] === '(선택 사항)') { optional = true; lines.shift(); } if (!lines.length) return; const title = lines.shift(); codes.append(copyBlock(title, lines.join('\n'), optional ? '선택' : String(++ruleNumber))); optional = false; }); output.append(codes); panel.append(output);
     },
@@ -308,15 +305,20 @@
       panel.append(grid);
     },
     status() {
-      if (!platformSection('status', '상태창')) return;
-      const platform = platformSelections.status, data = window.SH_STATUS_GUIDE?.[platform];
+      topicTitle('상태창');
+      const data = window.SH_STATUS_GUIDE?.elyn, nodyFormat = window.SH_STATUS_GUIDE?.nody;
       if (!data) { panel.append(make('p', 'guide-note', '상태창 안내를 불러오지 못했습니다.')); return; }
       const intro = card('상태창 읽는 법', ''); list(intro, data.summary); panel.append(intro);
       const preview = card('실제 상태창 미리보기');
       preview.dataset.reveal = 'true';
       preview.append(make('p', 'guide-note', '예시 상태입니다. 펼치기와 명령어 버튼을 눌러 볼 수 있으며 실제 채팅에는 전송되지 않습니다.'));
-      const stage = make('div', 'status-preview-stage'); preview.append(stage); panel.append(preview);
-      window.SH_STATUS_PREVIEW?.mount(stage, platform);
+      const disclosure = make('details', 'status-preview-disclosure');
+      const stage = make('div', 'status-preview-stage');
+      disclosure.append(make('summary', '', '상태창 보기'), stage);
+      disclosure.addEventListener('toggle', () => {
+        if (disclosure.open && !stage.childElementCount) window.SH_STATUS_PREVIEW?.mount(stage);
+      });
+      preview.append(disclosure); panel.append(preview);
       const calendar = card('월별 정기 일정');
     const months = make('div', 'status-calendar-grid');
     let quarter;
@@ -344,9 +346,10 @@
         data.fields.forEach(text => { const split = text.indexOf(': '), name = split < 0 ? text : text.slice(0, split); if (!match(name)) return; const row = make('div'), key = make('dt'); key.append(make('code', '', name)); row.append(key, make('dd', '', split < 0 ? '' : text.slice(split + 2))); table.append(row); });
         if (table.childElementCount) tables.append(table);
       });
-      referenceBody.append(tables, copyBlock(platform === 'nody' ? '기본 상태 JSON' : '기본 호출문', data.basic), copyBlock('입력 예시', data.example));
+      referenceBody.append(tables, copyBlock('엘린 기본 호출문', data.basic), copyBlock('엘린 입력 예시', data.example));
+      if (nodyFormat) referenceBody.append(copyBlock('노디 기본 상태 JSON', nodyFormat.basic), copyBlock('노디 입력 예시', nodyFormat.example));
       preview.after(fields);
-      if (data.recoveryUrl) panel.append(externalRow('상태창 복원 방법', data.recoveryUrl));
+      if (nodyFormat?.recoveryUrl) panel.append(externalRow('노디 상태창 복원 방법', nodyFormat.recoveryUrl));
     },
     transfer() {
       if (!platformSection('recovery', '채팅방 이전 안내')) return;
@@ -364,7 +367,7 @@
   };
   const groups = [
     ['play', '플레이 방법', [['progress', '진행 안내'], ['tips', '플레이 팁'], ['examples', '추천 플레이']]],
-    ['settings', '시작 전 설정', [['budget', '로어북 예산'], ['recommended', '추천 설정값'], ['models', '모델 추천'], ['output', '출력 가이던스'], ['memory', '기억 지침']]],
+    ['settings', '시작 전 설정', [['recommended', '꼭 유지할 설정'], ['models', '모델 추천'], ['output', '출력 가이던스'], ['memory', '기억 지침']]],
     ['commands', '명령어와 상태창', [['commands', '명령어'], ['status', '상태창']]],
     ['recovery', '복원과 이전', [['transfer', '채팅방 이전 안내'], ['restore', '상태창 복원 안내']]],
     ['license', '라이선스 안내', [['material', '소재와 서체']]]

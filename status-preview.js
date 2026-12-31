@@ -3,15 +3,15 @@
 (() => {
   'use strict';
   let disposeCurrent = () => {};
-  function mount(host, platform) {
+  function mount(host) {
     disposeCurrent();
-    const payload = window.SH_STATUS_PREVIEW_DATA?.[platform];
+    const payload = window.SH_STATUS_PREVIEW_DATA;
     if (!host || !payload?.source) {
       if (host) host.textContent = '상태창 미리보기를 불러오지 못했습니다.';
       return;
     }
     const abort = new AbortController();
-    const channel = 'sh-status-' + platform + '-' + Date.now();
+    const channel = 'sh-status-' + Date.now();
     let ready = false, revision = 0, lastWidth = 0;
     const controls = document.createElement('div');
     controls.className = 'status-preview-controls';
