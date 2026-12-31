@@ -60,12 +60,18 @@
 .page-music .player-controls #track-play { background: var(--red); color: var(--paper); }
 .page-music .player-controls #track-play:disabled { opacity: 1; background: var(--red); color: var(--paper); cursor: wait; }
 .page-music .player-controls #track-repeat[aria-pressed="true"] { color: var(--red); background: transparent; }
-.page-music .player-controls :is(button, #track-play, #track-repeat, #track-link):not(:disabled):is(:hover, :active, :focus-visible, .is-pressed) {
+.page-music .player-controls :is(button, #track-play, #track-repeat, #track-link):not(:disabled):is(:active, :focus-visible, .is-pressed) {
   background: var(--ink);
   color: var(--paper);
   box-shadow: none;
   transform: none;
 }
+@media (hover: hover) and (pointer: fine) { .page-music .player-controls :is(button, #track-play, #track-repeat, #track-link):not(:disabled):hover {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: none;
+  transform: none;
+} }
 .page-music button:disabled:not(#track-play) { opacity: .551; cursor: wait; }
 
 .track-timeline { display: grid; grid-template-columns: 2rem minmax(0, 1fr) 2rem; gap: 0.5rem; align-items: center; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
@@ -84,7 +90,8 @@
 #track-mute svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 #track-mute .track-sound-off, #track-mute[aria-pressed="true"] .track-sound-waves { display: none; }
 #track-mute[aria-pressed="true"] .track-sound-off { display: block; }
-.page-music #track-mute:not(:disabled):is(:hover, :active) { color: var(--red); background: color-mix(in srgb, var(--red) 9%, var(--paper)); }
+.page-music #track-mute:not(:disabled):active { color: var(--red); background: color-mix(in srgb, var(--red) 9%, var(--paper)); }
+@media (hover: hover) and (pointer: fine) { .page-music #track-mute:not(:disabled):hover { color: var(--red); background: color-mix(in srgb, var(--red) 9%, var(--paper)); } }
 
 #player-status { min-height: 1.25rem; margin-top: 0.625rem; text-align: center; font-size: 0.6875rem; line-height: 1.7; }
 .page-music #player-status:empty { display: none; }
@@ -112,13 +119,16 @@
 #track-list .track-button span { min-width: 0; }
 #track-list .track-button :is(b, small) { transition: translate .337s cubic-bezier(.163, 1, .304, 1); }
 #track-list .track-button small { transition-delay: 0s; }
-#track-list .track-button:is(:hover, .is-pressed) :is(b, small) { translate: 1rem 0; }
+#track-list .track-button.is-pressed :is(b, small) { translate: 1rem 0; }
+@media (hover: hover) and (pointer: fine) { #track-list .track-button:hover :is(b, small) { translate: 1rem 0; } }
 #track-list .track-button b { display: block; font-size: 0.8125rem; font-weight: 500; line-height: 1.65; white-space: nowrap; }
 #track-list .track-button small { display: block; font-size: 0.6875rem; line-height: 1.65; margin-top: 3px; }
 #track-list .track-button[aria-pressed="true"] { color: var(--red); background-color: color-mix(in srgb, var(--red) 7%, var(--paper)); }
-#track-list .track-button:hover, #track-list .track-button:active, #track-list .track-button.is-pressed { background-size: 100% 100%; }
+#track-list .track-button:active, #track-list .track-button.is-pressed { background-size: 100% 100%; }
+@media (hover: hover) and (pointer: fine) { #track-list .track-button:hover { background-size: 100% 100%; } }
 
 .page-music .youtube-engine { position: fixed; left: -10000px; top: 0; width: 12.5rem; height: 12.5rem; overflow: hidden; pointer-events: none; }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
 .page-music .youtube-engine iframe { display: block; width: 12.5rem; height: 12.5rem; border: 0; }
 @keyframes sh-record-spin { to { transform: rotate(360deg); } }
 
@@ -136,7 +146,6 @@
   .page-music .player-controls :is(button, #track-play, #track-repeat, #track-link) { height: 2.75rem; min-height: 2.75rem; }
   .page-music input[type="range"] { height: 2.75rem; }
 }
-/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
 
 .player-function-tip {
   position: fixed;

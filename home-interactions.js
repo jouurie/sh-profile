@@ -73,7 +73,9 @@
   function animate(element, frames, duration, easing = 'cubic-bezier(.222,.722,.321,1)') {
     if (!active() || !element.animate) return;
     animations.get(element)?.cancel();
-    const animation = element.animate(frames, { duration, easing });
+    // 그림들은 포인터를 따라 translate로 밀려 있다. 누름 이동은 그 자리에 더해서, 되돌아갈 때 튀지 않게 한다.
+    const moves = frames.some(frame => frame.translate) && !frames.some(frame => 'opacity' in frame || 'clipPath' in frame);
+    const animation = element.animate(frames, { duration, easing, composite: moves ? 'add' : 'replace' });
     animations.set(element, animation);
     animation.onfinish = animation.oncancel = () => {
       if (animations.get(element) === animation) animations.delete(element);
@@ -211,6 +213,7 @@
     '비서실 실전 해석: 관심 맞음.'
   ];
 
+  // 도장이 닿으면 서류가 덜컹한다. 자리만 흔들고 크기는 그대로다.
   const jolt = () => animate(page, [{ translate: '0 0' }, { translate: '0 7px' }, { translate: '-4px -4px' }, { translate: '3px 3px' }, { translate: '0 0' }], 300, 'linear');
 
   function centre(element, event) {
@@ -225,9 +228,9 @@
     let line;
     if (patronTaps >= 5) {
       line = '…자꾸 그렇게 건드리시면, 오늘 진짜 집에 안 보내드립니다.';
-      animate(heart, [{ scale: '1' }, { scale: '1.22' }, { scale: '.95' }, { scale: '1' }], 640);
-      burst(...centre(portrait, event), 16);
+      animate(heart, [{ translate: '0 0' }, { translate: '0 6px' }, { translate: '0 -4px' }, { translate: '0 0' }], 640);
       jolt();
+      burst(...centre(portrait, event), 16);
       sound('heart', event);
     } else if (patronTaps >= 3) {
       line = '…업무에만 집중하라고 했을 텐데요. 제가 먼저 흔들리게 하시네요.';
@@ -239,15 +242,15 @@
       sound('fabric', event);
     }
     animate(portrait, patronTaps >= 3
-      ? [{ rotate: '0deg' }, { rotate: '-1.6deg' }, { rotate: '1.4deg' }, { rotate: '-.8deg' }, { rotate: '0deg' }]
-      : [{ scale: '1' }, { scale: '1.05' }, { scale: '1' }, { scale: '1.012' }, { scale: '1' }], 460);
+      ? [{ translate: '0 0' }, { translate: '-6px 0' }, { translate: '5px 0' }, { translate: '-2px 0' }, { translate: '0 0' }]
+      : [{ translate: '0 0' }, { translate: '0 5px' }, { translate: '0 0' }], 460);
     showResponse(line);
   }
 
   function heartReaction(event, longPress = false) {
     heartTaps += 1;
     const sincere = longPress || heartTaps % 3 === 0;
-    animate(heart, [{ scale: '1' }, { scale: '.84' }, { scale: '1.2' }, { scale: '.96' }, { scale: '1' }], 620);
+    animate(heart, [{ translate: '0 0' }, { translate: '0 6px' }, { translate: '0 -4px' }, { translate: '0 0' }], 620);
     burst(...centre(heart, event), sincere ? 22 : 12);
     heart.querySelector('.sh-home-heart-ripple')?.remove();
     const ripple = heartPath.cloneNode(false);
@@ -308,7 +311,7 @@
     clearResponse();
     stampState = (stampState + 1) % 3;
     updateStamp();
-    animate(stamp, [{ scale: '1' }, { scale: '1.7', rotate: '-14deg', offset: .4, easing: 'ease-in' }, { scale: '.84', rotate: '0deg', offset: .66 }, { scale: '1.08', offset: .84 }, { scale: '1' }], 480);
+    animate(stamp, [{ translate: '0 0', rotate: '0deg' }, { translate: '0 -26px', rotate: '-5deg', offset: .4, easing: 'ease-in' }, { translate: '0 5px', rotate: '0deg', offset: .66 }, { translate: '0 0', rotate: '0deg' }], 480);
     after(jolt, 300);
     sound('stamp', event);
   }
@@ -322,7 +325,7 @@
     read.textContent = '읽음 18:59 · 답장 기다리는 중…';
     back.append(read, document.createTextNode('P.S. 거절 사유서는 받지 않습니다.'));
     note.append(back);
-    animate(note, [{ rotate: '1 0 0 -96deg', scale: '1.12' }, { rotate: '1 0 0 24deg', scale: '1.08', offset: .6 }, { rotate: '1 0 0 0deg', scale: '1' }], 520);
+    animate(note, [{ rotate: '1 0 0 -96deg' }, { rotate: '1 0 0 24deg', offset: .6 }, { rotate: '1 0 0 0deg' }], 520);
     noteOpen = true;
     note.setAttribute('aria-pressed', 'true');
     note.setAttribute('aria-label', '읽음 18:59, 답장 기다리는 중. P.S. 거절 사유서는 받지 않습니다. 다시 눌러 닫기');
@@ -376,7 +379,7 @@
         break;
       case 'tag':
         selectTemporarily(control, 'sh-home-selected', 3000);
-        animate(control, [{ scale: '1 1' }, { scale: '1.25 .72' }, { scale: '.84 1.24' }, { scale: '1.08 .94' }, { scale: '1 1' }], 460);
+        animate(control, [{ translate: '0 0' }, { translate: '0 4px' }, { translate: '0 -3px' }, { translate: '0 0' }], 460);
         showResponse(tagLines[control.textContent.trim()] || '업무상 확인했습니다.', 'portrait', 3000);
         sound('pen', event);
         break;
@@ -545,11 +548,11 @@
   function pulse() {
     pulseTimer = null;
     if (!active() || performance.now() > feltUntil) return;
-    const force = .035 + closeness * .06, gap = 1150 - closeness * 640;
+    const force = 3 + closeness * 5, gap = 1150 - closeness * 640;
     if (!animations.has(heart)) {
       animate(heart, [
-        { scale: '1' }, { scale: `${1 + force}`, offset: .2 }, { scale: `${1 - force * .3}`, offset: .42 },
-        { scale: `${1 + force * .55}`, offset: .6 }, { scale: '1' }
+        { translate: '0 0' }, { translate: `0 ${-force}px`, offset: .2 }, { translate: `0 ${force * .3}px`, offset: .42 },
+        { translate: `0 ${-force * .55}px`, offset: .6 }, { translate: '0 0' }
       ], Math.min(620, gap * .86), 'ease-out');
     }
     pulseTimer = after(pulse, gap);

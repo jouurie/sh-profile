@@ -140,8 +140,7 @@
 }
 #home [data-sh-home-control="tag"] { transition-duration: 149ms; }
 #home .red-band > p { position: relative; }
-#home .sh-home-banner-hit,
-#home .sh-home-banner-hit:is(:hover,:active,.is-pressed) {
+#home .sh-home-banner-hit, #home .sh-home-banner-hit:is(:active, .is-pressed) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -158,6 +157,23 @@
   transform: none;
   filter: none;
 }
+@media (hover: hover) and (pointer: fine) { #home .sh-home-banner-hit:hover {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem; min-width: 2.5rem;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+  box-shadow: none;
+  transform: none;
+  filter: none;
+} }
 #home .sh-home-banner-hit.sh-home-selected { box-shadow: inset 0 -2px 0 var(--paper); }
 #home .sh-home-banner-hit:focus-visible { outline-color: var(--paper); }
 #home #intro-copy > p {
@@ -175,6 +191,7 @@
 }
 #home .home-bottom strong .sh-home-link-arrow { display: inline-block; font: inherit; }
 #home .sh-home-heart-ripple { fill: none; stroke: var(--red); stroke-width: 2.5; pointer-events: none; transform-box: fill-box; transform-origin: center; }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
 #home .hero-actions .button.sh-home-cta-hint { box-shadow: inset 0 -2px 0 var(--red); }
 @media (hover: hover) and (pointer: fine) {
   #home .heart-outline.sh-home-heart-hover { filter: drop-shadow(-0.875rem 0.875rem 0 var(--ink)) brightness(1.055); }
@@ -182,7 +199,6 @@
   #home .sh-home-banner-hit:hover { box-shadow: inset 0 -2px 0 var(--paper); }
   #home #intro-copy > p:hover { border-inline-start-color: var(--red); }
 }
-/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
 @media (max-width: 700px) {
   #home .hero-art .hand-note:not(.is-held) { transition: transform 177ms ease-out, translate 149ms ease-out; }
   #home .hero-art.sh-home-popup-active .hand-note { translate: var(--drag-x, 0px) calc(var(--drag-y, 0px) - 2rem); }

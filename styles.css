@@ -189,7 +189,7 @@ main { flex: 1; }
   border-bottom: 2px solid transparent;
 }
 .site-header nav a[aria-current] { color: var(--red); border-color: var(--red); }
-.site-header nav a:hover { color: var(--red); }
+@media (hover: hover) and (pointer: fine) { .site-header nav a:hover { color: var(--red); border-color: var(--red); } .site-header nav a[aria-current]:hover { color: var(--ink); } }
 
 /* Mobile horizontal nav edge fade masks */
 .sh-nav-rail.has-overflow nav { padding-inline: 2px 0.875rem; }
@@ -232,12 +232,18 @@ main { flex: 1; }
   cursor: var(--sh-cur-act, pointer);
 }
 .character-switcher > summary::-webkit-details-marker { display: none; }
-.character-switcher > summary:is(:hover, :active, :focus-visible) {
+.character-switcher > summary:is(:active, :focus-visible) {
   box-shadow: none;
   transform: none;
   background: var(--ink);
   color: var(--paper);
 }
+@media (hover: hover) and (pointer: fine) { .character-switcher > summary:hover {
+  box-shadow: none;
+  transform: none;
+  background: var(--ink);
+  color: var(--paper);
+} }
 .character-switcher > summary svg {
   width: 1.125rem;
   height: 1.125rem;
@@ -274,23 +280,33 @@ a.character-switch-row, .home-bottom a, footer a {
   text-underline-offset: 3px;
 }
 .character-switch-row small { font-size: 0.6875rem; white-space: nowrap; }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
 .character-switch-row.is-current {
   color: var(--red);
   background: color-mix(in srgb, var(--red) 7%, var(--paper));
 }
-.character-switch-row:is(:hover, :active, :focus-visible) {
+.character-switch-row:is(:active, :focus-visible) {
   box-shadow: none;
   transform: none;
   color: var(--paper);
   background: var(--ink);
 }
-/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
+@media (hover: hover) and (pointer: fine) { .character-switch-row:hover {
+  box-shadow: none;
+  transform: none;
+  color: var(--paper);
+  background: var(--ink);
+} }
 .character-switch-row.is-hub { background: var(--red); color: var(--paper); }
 .character-switch-row.is-hub small { color: inherit; }
-.character-switch-row.is-hub:is(:hover, :active, :focus-visible) {
+.character-switch-row.is-hub:is(:active, :focus-visible) {
   background: var(--red);
   color: var(--paper);
 }
+@media (hover: hover) and (pointer: fine) { .character-switch-row.is-hub:hover {
+  background: var(--red);
+  color: var(--paper);
+} }
 .character-switch-row.is-hub:focus-visible { outline-color: var(--ink); }
 .site-header nav a:focus-visible { outline-offset: -2px; }
 
@@ -349,8 +365,13 @@ a.character-switch-row, .home-bottom a, footer a {
 }
 footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 var(--ink); }
 .guide-nav-items button { --hover-move: translateX(0.5rem); }
-:is(.opening-image, .track-button, .home-bottom a) { --hover-move: none; }
+:is(.site-header nav a, .opening-image, .track-button, .home-bottom a, .hook-reveal, .hero-actions .button, .hero-platform-chooser > summary, .tw > summary, #track-mute) { --hover-move: none; }
 .person h2, .opening h2, .file-section > h2 { transition: color 139ms ease-out; }
+.site-header .brand svg { transition: translate .236s cubic-bezier(.301, 1.702, .503, 1), rotate .236s cubic-bezier(.301, 1.702, .503, 1); }
+.site-header .brand:active svg { translate: 0 3px; }
+.guide-topic-head { transition: border-color .197s ease; }
+.guide-desk article > h3 { transition: translate .236s cubic-bezier(.301, 1.702, .503, 1); }
+.world-art img { transition: scale 1198ms cubic-bezier(.163, 1, .304, 1); }
 .tags span {
   transition: color 119ms ease-out, background-color 119ms ease-out, border-color 119ms ease-out, box-shadow 157ms ease-out, transform 257ms cubic-bezier(.304, 1.904, .501, 1);
 }
@@ -370,12 +391,27 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
     transform: translateY(-0.3125rem) rotate(-4.03deg);
   }
   footer button:hover { background: var(--red); }
+  /* 들린 만큼 투명한 자락을 남겨, 끝을 가리켜도 떨지 않는다 */
+  :where(footer a, footer button, .tags span, .guide-nav-items button, .text-link, .copy-button):hover::after { content: ''; position: absolute; inset: 0 0 -5px; z-index: -1; }
+  footer button:hover::after { inset-block-end: -0.75rem; }
+  .tags span:hover::after { inset: -0.25rem -0.25rem -0.875rem; }
+  .guide-nav-items button:hover::after { inset: 0 0 0 -0.75rem; }
+  /* 읽는 곳에 비서의 빨간 펜이 지나간다 */
+  .site-header .brand:hover { color: var(--red); }
+  .site-header .brand:hover svg { translate: 0 -0.3125rem; rotate: -10deg; }
+  .guide-desk article:hover > h3 { translate: 0.5rem 0; }
+  #guide-panel:hover > .guide-topic-head { border-bottom-color: var(--red); }
+  .world-art:hover img { scale: 1.04; }
+  :is(.text-block, .world-lead, .person, .opening-copy, .guide-desk article, .guide-card, .guide-list) :is(p, li):hover,
+  .page-guide :is(.guide-table, .settings-metrics) > div:hover > dd,
+  .approval dd:hover { text-decoration: underline 1px var(--red); text-underline-offset: .22em; }
+  .approval :is(dt:hover, dt:hover + dd, dd:hover), .approval dt:has(+ dd:hover) { color: var(--red); }
 }
 :is(button:not(:disabled), summary, a[href]):not(.character-switcher > summary):not(.character-switch-row):not(.mascot-note-trigger):focus-visible {
   box-shadow: 0 3px 0.5rem rgba(23, 23, 23, .142);
 }
 :is(button:not(:disabled), summary, a[href]):not(.character-switcher > summary):not(.character-switch-row):not(.mascot-note-trigger):is(:active, .is-pressed) {
-  transform: var(--press-move, translateY(2px) scale(.94));
+  transform: var(--press-move, translateY(3px));
   box-shadow: none;
   filter: brightness(.92);
 }
@@ -409,6 +445,7 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
   isolation: isolate;
   overflow: clip;
 }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
 .hero-copy, .hero-details {
   grid-column: 1;
   position: relative;
@@ -472,14 +509,16 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
   box-shadow: none;
   transform: none;
 }
-.hero h1 .hook-reveal:is(:hover, :active, :focus-visible) { box-shadow: none; transform: none; filter: none; }
+.hero h1 .hook-reveal:is(:active, :focus-visible) { box-shadow: none; transform: none; filter: none; }
+@media (hover: hover) and (pointer: fine) { .hero h1 .hook-reveal:hover { box-shadow: none; transform: none; filter: none; } }
 .hero h1 .hook-reveal i {
   display: inline-block;
   font-style: normal;
   filter: blur(0.375rem);
   transition: filter .177s ease;
 }
-.hero h1 .hook-reveal:is(:hover, :focus) i { filter: blur(0); }
+.hero h1 .hook-reveal:focus i { filter: blur(0); }
+@media (hover: hover) and (pointer: fine) { .hero h1 .hook-reveal:hover i { filter: blur(0); } }
 
 .hero-lede {
   position: relative;
@@ -512,7 +551,6 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
   margin-top: 1.25rem;
   container: tag-list / inline-size;
 }
-/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
 .balanced-tags > .tag-row {
   display: flex;
   flex: 0 0 auto;
@@ -596,7 +634,7 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
 .hero-actions .button { flex: 1; }
 .button.primary { background-color: var(--red); color: var(--paper); border-color: var(--red); }
 .button { background-image: linear-gradient(var(--ink), var(--ink)); background-repeat: no-repeat; background-size: 0 100%; }
-.button:hover { background-size: 100% 100%; color: var(--paper); border-color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .button:hover { background-size: 100% 100%; color: var(--paper); border-color: var(--ink); } }
 
 .hero-platform-chooser { position: relative; flex: 1; min-width: 0; }
 .hero-platform-chooser > summary { cursor: var(--sh-cur-act, pointer); list-style: none; }
@@ -626,8 +664,7 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
   transform: none;
   filter: none;
 }
-.hero-actions .button:is(:hover, :active, .is-pressed, :focus-visible),
-.hero-platform-menu .button:not(:disabled):is(:hover, :active, .is-pressed, :focus-visible) {
+.hero-actions .button:is(:active, .is-pressed, :focus-visible), .hero-platform-menu .button:not(:disabled):is(:active, .is-pressed, :focus-visible) {
   box-shadow: none;
   transform: none;
   filter: none;
@@ -635,10 +672,20 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
   border-color: var(--ink);
   color: var(--paper);
 }
-.hero-actions .button:is(:hover, :active, .is-pressed, :focus-visible) > span,
-.hero-platform-menu .button:is(:hover, :active, .is-pressed, :focus-visible) > span {
+@media (hover: hover) and (pointer: fine) { .hero-actions .button:hover, .hero-platform-menu .button:not(:disabled):hover {
+  box-shadow: none;
+  transform: none;
+  filter: none;
+  background-size: 100% 100%;
+  border-color: var(--ink);
+  color: var(--paper);
+} }
+.hero-actions .button:is(:active, .is-pressed, :focus-visible) > span, .hero-platform-menu .button:is(:active, .is-pressed, :focus-visible) > span {
   animation: sh-arrow-run 457ms cubic-bezier(.504, 0, .203, 1);
 }
+@media (hover: hover) and (pointer: fine) { .hero-actions .button:hover > span, .hero-platform-menu .button:hover > span {
+  animation: sh-arrow-run 457ms cubic-bezier(.504, 0, .203, 1);
+} }
 @keyframes sh-arrow-run {
   45% { translate: 1.625rem 0; opacity: 0; }
   46% { translate: -1.625rem 0; opacity: 0; }
@@ -699,9 +746,9 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
   transition: transform 298ms cubic-bezier(.302, 1.804, .504, 1);
 }
 @media (hover: hover) and (pointer: fine) {
-  .hand-note:hover { transform: rotate(-5.09deg) translateY(-0.375rem) scale(1.06); }
+  .hand-note:hover { transform: rotate(-5.09deg) translateY(-0.375rem); }
 }
-.hand-note.is-touch-active { transform: rotate(-5.09deg) translateY(-0.375rem) scale(1.06); }
+.hand-note.is-touch-active { transform: rotate(-5.09deg) translateY(-0.375rem); }
 
 .stamp {
   position: absolute;
@@ -723,6 +770,7 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
   place-items: center;
   padding: 0.875rem 0 0.625rem;
 }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
 .stamp > span { font-family: Georgia, serif; font-size: 0.625rem; line-height: 1.2; letter-spacing: .08em; white-space: nowrap; }
 .stamp > svg { width: 1.625rem; height: 1.625rem; color: var(--ink); margin: 0; }
 .stamp > small { font-size: 0.6875rem; line-height: 1.2; white-space: nowrap; }
@@ -764,13 +812,20 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
   color: var(--red);
   cursor: var(--sh-cur-act, pointer);
 }
-.hero-document + .tw > summary:is(:hover, :active, :focus-visible) {
+.hero-document + .tw > summary:is(:active, :focus-visible) {
   box-shadow: none;
   transform: none;
   filter: none;
   background: var(--red);
   color: var(--paper);
 }
+@media (hover: hover) and (pointer: fine) { .hero-document + .tw > summary:hover {
+  box-shadow: none;
+  transform: none;
+  filter: none;
+  background: var(--red);
+  color: var(--paper);
+} }
 
 /* ---------- Home Intro Section & Bottom Nav ---------- */
 .intro-section { padding: 2rem 0 1.25rem; }
@@ -811,7 +866,6 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
   line-height: 1.4;
   color: var(--red);
 }
-/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
 .intro-title > span {
   font-size: var(--sh-small-size);
   line-height: 1.5;
@@ -840,8 +894,10 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
 .home-bottom a + a { border-left: 1px solid var(--line); }
 .home-bottom span { font-size: 0.75rem; display: block; }
 .home-bottom strong { font-family: var(--display); font-size: 1.3125rem; font-weight: 400; }
-.home-bottom a:is(:hover, .is-pressed) { background-size: 100% 100%; color: var(--paper); }
-.home-bottom a:is(:hover, .is-pressed) strong { left: 0.75rem; }
+.home-bottom a.is-pressed { background-size: 100% 100%; color: var(--paper); }
+@media (hover: hover) and (pointer: fine) { .home-bottom a:hover { background-size: 100% 100%; color: var(--paper); } }
+.home-bottom a.is-pressed strong { left: 0.75rem; }
+@media (hover: hover) and (pointer: fine) { .home-bottom a:hover strong { left: 0.75rem; } }
 
 /* ---------- Shared Reading Hierarchy & Page Titles ---------- */
 .page-title {
@@ -988,6 +1044,7 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
   stroke-linejoin: round;
   overflow: visible;
 }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
 .profile-age-annotation path { --ink-delay: 139ms; }
 .profile-age-arrow path { --ink-delay: 419ms; }
 .reveal-ready.is-visible .profile-age-annotation path { animation: sh-ink-draw 557ms ease-in-out var(--ink-delay) backwards; }
@@ -1079,7 +1136,6 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
 @keyframes sh-peek { from { translate: 0 105%; } }
 .person-mark img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 .person h2 { font-family: var(--display); font-size: 1.3125rem; line-height: 1.35; margin-bottom: 0.5rem; }
-/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
 
 /* ---------- Starts / Openings ---------- */
 .starts-grid {
@@ -1204,7 +1260,7 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
   border-left-color: var(--red);
 }
 .guide-nav-items button + button { border-top: 0; }
-.guide-nav-items button:hover { color: var(--red); }
+@media (hover: hover) and (pointer: fine) { .guide-nav-items button:hover { color: var(--red); } }
 
 /* Handwritten mascot note trigger & popover guidance */
 .play-ideas .mascot-note-trigger {
@@ -1225,10 +1281,12 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
   border-radius: 2px;
   touch-action: manipulation;
 }
-.play-ideas .mascot-note-trigger:hover,
 .play-ideas .mascot-note-trigger:active {
   background: color-mix(in srgb, var(--red) 12%, transparent);
 }
+@media (hover: hover) and (pointer: fine) { .play-ideas .mascot-note-trigger:hover {
+  background: color-mix(in srgb, var(--red) 12%, transparent);
+} }
 .mascot-guidance {
   position: fixed;
   inset: 0;
@@ -1246,6 +1304,7 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
 }
 .mascot-guidance::backdrop { background: color-mix(in srgb, var(--ink) 18%, transparent); }
 .mascot-guidance h3 { font: 1.375rem/1.4 var(--display); margin: 0 0 1rem; color: var(--red); }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
 .mascot-guidance p { margin: 0; font: 0.875rem/1.9 var(--body); }
 .mascot-guidance-close {
   display: block;
@@ -1255,7 +1314,8 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
   border: 1px solid var(--ink);
   font: 0.8125rem/1.5 var(--body);
 }
-.mascot-guidance-close:hover, .mascot-guidance-close:active { background: var(--ink); color: var(--paper); }
+.mascot-guidance-close:active { background: var(--ink); color: var(--paper); }
+@media (hover: hover) and (pointer: fine) { .mascot-guidance-close:hover { background: var(--ink); color: var(--paper); } }
 
 /* Compact optional state reference */
 
@@ -1270,14 +1330,18 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
 /* ---------- 이용 가이드 ----------
    한 화면에서 면을 채운 묶음은 가장 중요한 하나뿐이다. 나머지는 제목, 줄, 두 단 글로 나눈다.
    항목 제목은 검은 굵은 줄, 묶음 제목은 빨강과 겹줄, 이름은 검정으로 가른다. */
-.page-guide { --gap:3.5rem; --title:1.3125rem; --name:1.25rem; --text:1rem; }
+.page-guide { --gap:3.5rem; --title:1.5rem; --name:1.25rem; --text:1rem; }
 #guide-panel,.nody-guide-panel,.guide-card,.guide-model-section { min-width:0; overflow-wrap:anywhere; }
 .guide-topic-head { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:0.75rem 1.5rem; margin-bottom:2rem; padding-bottom:0.875rem; border-bottom:3px solid var(--ink); }
 .page-guide .settings-platform-title { margin:0; font:1.875rem/1.3 var(--display); }
 .settings-platforms { display:flex; border:1px solid var(--ink); }
-.settings-platforms button { min-width:4.75rem; min-height:2.625rem; padding:0 1.125rem; border:0; font-size:0.875rem; font-weight:600; }
+.settings-platforms button, .status-preview-disclosure > summary { min-width:4.75rem; min-height:2.625rem; padding:0 1.125rem; border:0; font-size:0.875rem; font-weight:600; }
+.status-preview-disclosure > summary { display:list-item; width:fit-content; align-content:center; border:1px solid var(--ink); cursor:pointer; }
+.status-preview-disclosure { margin-top:1rem; }
+.status-preview-disclosure[open] > .status-preview-stage { margin-top:0.75rem; }
 .settings-platforms [aria-pressed=true] { background:var(--red); color:#fff; }
-.settings-platforms [aria-pressed=false]:is(:hover,:active) { color:var(--red); }
+.settings-platforms [aria-pressed=false]:active { color:var(--red); }
+@media (hover: hover) and (pointer: fine) { .settings-platforms [aria-pressed=false]:hover { color:var(--red); } }
 .page-guide :is(.guide-card,.guide-desk article,.guide-model-section,.guide-metrics) > h3, .guide-table-disclosure > summary, .status-reference > summary { margin:0 0 1rem; font:var(--title)/1.35 var(--display); color:var(--red); }
 .page-guide :is(#guide-panel,.nody-guide-panel) > * + * { margin-top:var(--gap); }
 .page-guide :is(#guide-panel,.nody-guide-panel) > .guide-topic-head + * { margin-top:0; }
@@ -1292,14 +1356,16 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
 .page-guide h4 { margin:1.75rem 0 0.375rem; font:700 1rem/1.6 var(--body); color:var(--red); }
 .page-guide .guide-note { margin-top:1.125rem; }
 .page-guide .guide-subnote { margin-top:0.375rem; font-size:var(--copy, 0.9375rem); }
-/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
 .guide-label-part { white-space:nowrap; }
 .page-guide :is(dl,dd) { margin:0; }
 .page-guide dl > div { min-width:0; }
 .page-guide dt { font-weight:700; }
-.page-guide dd small,.model-separate-choice { display:block; margin-top:2px; font-size:min(0.875rem, var(--text, 0.875rem)); text-wrap:balance; }
+.page-guide dd small { display:block; }
+.page-guide dd small,.model-separate-choice { margin-top:2px; font-size:min(0.875rem, var(--text, 0.875rem)); text-wrap:balance; }
 .page-guide :is(.guide-model-operation,.is-models) :is(dd small,.model-separate-choice) { margin-top:8px; padding-left:10px; border-left:3px solid var(--red); }
-.model-separate-choice > b { display:inline-block; margin-right:7px; padding:0 7px; background:var(--red); color:#fff; font-weight:700; }
+/* 이름표와 모델 이름을 나눠, 줄이 바뀌어도 이름표 밑으로 들어가지 않는다 */
+.model-separate-choice { display:flex; align-items:baseline; gap:0.6875rem; }
+.model-separate-choice > b { flex:none; padding:0 7px; background:var(--red); color:#fff; font-weight:700; }
 .model-recommended { background:none; color:var(--red); }
 .guide-table-disclosure > summary { --hover-move:none; display:block; list-style:none; cursor:default; }
 .guide-table-disclosure > summary::-webkit-details-marker { display:none; }
@@ -1307,8 +1373,8 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
 .guide-copy-label { font-weight:700; }
 
 /* 이름과 값이 한 줄로 이어지는 목록 */
-.guide-model-section .guide-table { border-top:4px double var(--red); }
-.guide-table > div { display:grid; grid-template-columns:minmax(0,34%) minmax(0,1fr); align-items:baseline; gap:4px 1.5rem; padding:0.8125rem 0; border-bottom:1px solid var(--line); }
+.guide-model-section :is(:not(.settings-pair) > .guide-table, .settings-pair) { border-top:4px double var(--red); }
+.guide-table > div { display:grid; grid-template-columns:minmax(calc(var(--item-in) + 8.4em),34%) minmax(0,1fr); align-items:baseline; gap:4px 1.5rem; padding:0.8125rem 0; border-bottom:1px solid var(--line); }
 
 /* 가장 중요한 묶음 */
 .face-red { padding:2rem; background:#b6402c; color:#fff; --red:#fff; --ink:#fff; --line:#ffffff6b; }
@@ -1349,9 +1415,12 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
 
 /* 이동 줄 */
 .guide-external-row,.nody-url-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:2px 1.5rem; min-height:3.5rem; padding:0.875rem 1.5rem; border:1px solid var(--ink); background:linear-gradient(#b6402c,#b6402c) no-repeat left / 0 100%; color:var(--ink); font-weight:700; text-decoration:none; transition:background-size .34s cubic-bezier(.2,.8,.2,1),color .16s; }
-.guide-external-row:is(:hover,:active) { background-size:100% 100%; color:#fff; }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
+.guide-external-row:active { background-size:100% 100%; color:#fff; }
+@media (hover: hover) and (pointer: fine) { .guide-external-row:hover { background-size:100% 100%; color:#fff; } }
 .guide-row-action { color:var(--red); }
-.guide-external-row:is(:hover,:active) .guide-row-action { color:#fff; }
+.guide-external-row:active .guide-row-action { color:#fff; }
+@media (hover: hover) and (pointer: fine) { .guide-external-row:hover .guide-row-action { color:#fff; } }
 .guide-row-action::after { content:' →'; }
 
 /* 설정 위치 */
@@ -1366,7 +1435,13 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
 .output-comparison article { padding:1.75rem 2rem 2rem; }
 .output-comparison article + article { border-left:1px solid var(--ink); }
 .settings-board { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.75rem 3rem; align-items:start; }
-.settings-column { display:grid; gap:2.75rem; }
+.settings-board .guide-note { text-wrap:balance; }
+/* 첫 묶음은 전체 폭에서 항목과 설명을 나란히 놓고, 나머지는 두 칸에 하나씩 놓는다 */
+.settings-board > :first-child { grid-column:1/-1; }
+@media(min-width:651px){
+ .settings-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 3rem; }
+ .page-guide .settings-pair .guide-note:first-child { margin-top:0.8125rem; }
+}
 .guide-memory-notes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0.75rem 3rem; }
 .page-guide .guide-memory-notes .guide-note { margin:0; }
 /* 추론 조절: 막대가 쓰는 폭을 보여 준다(전체 4,096) */
@@ -1393,15 +1468,27 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
 /* 붙여 넣는 글: 왼쪽 이름, 오른쪽 내용 */
 .guidance-code-grid { display:grid; margin-top:2.5rem; border-top:4px double var(--red); }
 .guidance-code-grid > .copy-card { display:grid; grid-template-columns:minmax(0,12.5rem) minmax(0,1fr); gap:1rem 2.5rem; padding:1.75rem 0; border-bottom:1px solid var(--line); }
-/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
 .guidance-code-grid .copy-card-header { display:grid; align-content:start; justify-items:start; gap:0.875rem; }
 .copy-card:not(.guidance-code-grid > *) { padding:1.75rem 2rem 2rem; border:1px solid var(--ink); }
 .copy-card:not(.guidance-code-grid > *) .copy-card-header { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1.125rem; }
 .page-guide .copy-card-header h3 { margin:0; font:var(--copy-name, 1.375rem)/1.35 var(--display); color:var(--red); }
 .copy-card-badge { display:inline-block; margin-top:0.375rem; color:var(--ink); font-size:0.875rem; font-weight:700; }
 .copy-field-label { display:none; }
-.copy-button { flex:none; min-height:2.5rem; padding:0.375rem 1rem; border:1px solid var(--ink); font-size:0.875rem; font-weight:600; }
-.copy-button:is(:hover,:active) { background:var(--red); color:#fff; }
+.copy-button { position:relative; flex:none; min-height:2.5rem; padding:0.375rem 0.375rem 0.375rem 1.625rem; border:1px solid var(--ink); font-size:0.875rem; font-weight:600; }
+.copy-button::before {
+  content:"";
+  position:absolute;
+  inset-inline-start:0.375rem;
+  top:50%;
+  transform:translateY(-50%);
+  width:1rem;
+  height:1.125rem;
+  background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 18'%3E%3Cpath d='M3 1.5h6.5L13 5v11.5H3zM9.5 1.5V5H13M5.5 9h5m-5 3h5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events:none;
+}
+.copy-button:active { background:var(--red); color:#fff; }
+@media (hover: hover) and (pointer: fine) { .copy-button:hover { background:var(--red); color:#fff; } }
 /* 길게 붙여 넣는 글은 낮은 상자 안에서 넘겨 본다. 버튼이 없는 노디에서는 눌러 전체 선택한다 */
 .copy-content { margin:0; max-block-size:8.5lh;overflow-y:auto;scrollbar-width:thin; font:var(--copy, 0.9375rem)/1.8 var(--body); white-space:pre-wrap; overflow-wrap:anywhere; word-break:normal; }
 .nody-guide-panel .copy-content { -webkit-user-select:all;user-select:all; }
@@ -1438,13 +1525,14 @@ footer button { --hover-move: translateY(-0.5rem); --hover-shadow: 0 0.5rem 0 va
  .page-guide { --gap:2.75rem; }
  .page-guide .guide-layout { gap:2.5rem; }
 }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
 @media(max-width:650px){
  .command-explainer code { font-size:var(--name); }
- .page-guide { --title:1.375rem; --name:1.28125rem; --text:0.9375rem; }
+ .page-guide { --title:1.375rem; --name:1.125rem; --text:0.9375rem; }
  .page-guide .settings-platform-title { font-size:1.5625rem; }
  .face-red,.play-ideas.is-mascot { padding:1.5rem 1.25rem; }
  .page-guide :is(.guide-desk,.play-tip-grid,.output-comparison,.settings-board,.guide-memory-notes,.guidance-code-grid > .copy-card,.command-guide-grid article,:is(.guide-model-operation,.guide-model-features,.is-models) .guide-table) { grid-template-columns:minmax(0,1fr); }
- .guide-desk,.play-tip-grid,.settings-board,.settings-column { gap:2.25rem; }
+ .guide-desk,.play-tip-grid,.settings-board { gap:2.25rem; }
  .output-comparison article { padding:1.375rem 1.25rem 1.5rem; }
  .output-comparison article + article { border:0; border-top:1px solid var(--ink); }
  .play-ideas { columns:auto; }
@@ -1742,8 +1830,10 @@ footer button { height: 2.5rem; width: 2.5rem; border: 0; background: var(--ink)
   .site-header .character-switcher > :is(summary,.character-switch-list) { pointer-events: auto; }
   .site-header .character-switcher > summary:not(.primary) { position: relative; left: 0.375rem; top: -0.375rem; width: 2.75rem; min-width: 2.75rem; height: 2.75rem; min-height: 2.75rem; padding: 4px; border-color: transparent; }
   .site-header .character-switcher > summary::before { content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: var(--switch-visual-width); height: 2rem; box-sizing: border-box; border: 1px solid var(--ink); pointer-events: none; }
-  .site-header .character-switcher > summary:is(:hover,:active,:focus-visible) { background: transparent; }
-  .site-header .character-switcher > summary:is(:hover,:active,:focus-visible)::before { background: var(--ink); }
+  .site-header .character-switcher > summary:is(:active, :focus-visible) { background: transparent; }
+@media (hover: hover) and (pointer: fine) { .site-header .character-switcher > summary:hover { background: transparent; } }
+  .site-header .character-switcher > summary:is(:active, :focus-visible)::before { background: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .site-header .character-switcher > summary:hover::before { background: var(--ink); } }
   .site-header .character-switcher > summary > svg { position: relative; z-index: 1; }
   .site-header .character-switch-list { top: calc(100% + 3px); }
 
@@ -1788,7 +1878,7 @@ footer button { height: 2.5rem; width: 2.5rem; border: 0; background: var(--ink)
     --sh-subsection-size: calc((1.0625rem) * .88);
     scrollbar-gutter: auto;
   }
-  .page-guide { --title: .9375rem; --name: .9375rem; --text: var(--sh-body-size); --copy: var(--sh-body-size); --copy-name: 1rem; --field-name: .9375rem; --path: .8125rem; }
+  .page-guide { --title: 1.125rem; --name: .9375rem; --text: var(--sh-body-size); --copy: var(--sh-body-size); --copy-name: 1rem; --field-name: .9375rem; --path: .8125rem; }
   .site-shell { overflow-x: clip; }
   .view { padding: 1.25rem 0.875rem 2.5rem; }
   .document-top { font-size: 0.75rem; padding: 1rem; gap: 0.5rem; }

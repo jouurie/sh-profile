@@ -161,7 +161,8 @@ body *:has(.nz[open]) { animation: none; transform: none; filter: none; contain:
 .nody-guide-jump > summary::-webkit-details-marker { display: none; }
 /*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
 .nody-guide-jump > .guide-inline-link { display: inline-block; }
-.guide-inline-link.nody-link:is(:hover, :active) { background: var(--red); color: var(--paper); }
+.guide-inline-link.nody-link:active { background: var(--red); color: var(--paper); }
+@media (hover: hover) and (pointer: fine) { .guide-inline-link.nody-link:hover { background: var(--red); color: var(--paper); } }
 @media (max-width: 800px) {
   #guide-tabs > .guide-nav-group:nth-child(2) { grid-area: 1 / 2 / 3 / 3; }
   #guide-tabs > .guide-nav-group:nth-child(3) { grid-area: 2 / 1 / 4 / 2; }
@@ -192,18 +193,22 @@ body *:has(.nz[open]) { animation: none; transform: none; filter: none; contain:
 #home .hero-art :is(.hand-note, .stamp) { cursor: inherit; touch-action: auto; }
 
 /* ---------- 움직임: 홈페이지의 반응을 스크립트 없이 ---------- */
+.nody-guide-choice > summary { transition: translate .236s cubic-bezier(.301, 1.702, .503, 1); }
 .nody-link, .nody-back { transition: transform .236s cubic-bezier(.301, 1.702, .503, 1), box-shadow .197s ease-out, color .197s ease, background-color .157s ease, background-size .337s cubic-bezier(.203, .803, .204, 1); }
 .home-bottom .nody-link { display: block; padding: 1.25rem 1rem; background: linear-gradient(var(--red), var(--red)) no-repeat left bottom / 100% 0; }
 .home-bottom .nody-link + .nody-link { border-left: 1px solid var(--line); }
 .home-bottom .nody-link:active { background-size: 100% 100%; color: var(--paper); }
 .site-nav label:active { color: var(--red); }
-.nody-back:active, .brand.nody-link:active { transform: translateY(2px) scale(.94); }
+.nody-back:active, .brand.nody-link:active { transform: translateY(3px); }
 @media (hover: hover) and (pointer: fine) {
   .home-bottom .nody-link:hover { background-size: 100% 100%; color: var(--paper); }
   .home-bottom .nody-link:hover strong { left: 0.75rem; }
   .site-nav label:hover { color: var(--red); }
   .site-nav label:hover > span { border-color: var(--red); }
   .nody-back:hover { transform: translateY(-0.5rem); box-shadow: 0 0.5rem 0 var(--ink); background: var(--red); }
+  .nody-back:hover::after { content: ''; position: absolute; inset: 0 0 -0.75rem; z-index: -1; }
+  .site-footer .nody-link:hover { color: var(--red); }
+  .nody-guide-choice[open]:hover > summary { translate: 0.5rem 0; }
   .nody-guide-panel > .guide-external-row:hover { border-color: var(--red); }
   .record-sleeve:is(:hover,:active) .record-disc { animation-play-state: running; }
   :is(.text-block, .person, .opening-copy, .reading-copy, .page-title, .guide-card, .guide-list) :is(p, li):hover { text-decoration: underline 1px var(--red); text-underline-offset: .22em; }

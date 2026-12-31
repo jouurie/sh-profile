@@ -69,7 +69,7 @@
     lean.x += (goal.x - lean.x) * .36;
     lean.y += (goal.y - lean.y) * .36;
     const max = card.max;
-    card.element.style.transform = `perspective(900px) rotateX(${(-lean.y * max).toFixed(2)}deg) rotateY(${(lean.x * max).toFixed(2)}deg) translateZ(14px)`;
+    card.element.style.transform = `perspective(900px) rotateX(${(-lean.y * max).toFixed(2)}deg) rotateY(${(lean.x * max).toFixed(2)}deg)`;
     card.element.style.setProperty('--pan-x', (-lean.x * 5).toFixed(2) + '%');
     card.element.style.setProperty('--pan-y', (-lean.y * 5).toFixed(2) + '%');
     card.element.style.boxShadow = `${(-lean.x * 12).toFixed(1)}px ${(10 - lean.y * 6).toFixed(1)}px 0 var(--red)`;
@@ -87,10 +87,16 @@
   }
   document.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse' || !hover.matches) return;
-    let found = null;
-    for (const [selector, max] of cards) {
+    const x = event.clientX + scrollX, y = event.clientY + scrollY;
+    // 기울면 가장자리가 물러난다. 눕기 전 자리 안에 있는 동안은 그 카드를 계속 잡아, 끝에서 떨지 않게 한다.
+    const inRest = card && x >= card.rest.left && x <= card.rest.right && y >= card.rest.top && y <= card.rest.bottom && !event.target.closest?.('dialog, [popover]');
+    let found = inRest ? card : null;
+    if (!found) for (const [selector, max] of cards) {
       const element = event.target.closest?.(selector);
-      if (element) { found = { element, max }; break; }
+      if (!element) continue;
+      const box = element.getBoundingClientRect();
+      found = { element, max, rest: { left: box.left + scrollX, right: box.right + scrollX, top: box.top + scrollY, bottom: box.bottom + scrollY } };
+      break;
     }
     if (found?.element !== card?.element) {
       dropCard();
@@ -98,9 +104,9 @@
       if (card?.element.matches('.person')) hop(card.element);
     }
     if (!card) return;
-    const box = card.element.getBoundingClientRect();
-    goal.x = clamp(((event.clientX - box.left) / box.width - .5) * 2, -1, 1);
-    goal.y = clamp(((event.clientY - box.top) / box.height - .5) * 2, -1, 1);
+    const { rest } = card;
+    goal.x = clamp(((x - rest.left) / (rest.right - rest.left) - .5) * 2, -1, 1);
+    goal.y = clamp(((y - rest.top) / (rest.bottom - rest.top) - .5) * 2, -1, 1);
     if (!frame) frame = requestAnimationFrame(drawCard);
   }, { passive: true });
   root.addEventListener('pointerleave', dropCard);
@@ -109,16 +115,16 @@
 
   function hop(person) {
     person.querySelector('.person-mark img')?.animate([
-      { translate: '0 0', scale: '1 1' }, { translate: '0 4px', scale: '1.12 .82', offset: .16 },
-      { translate: '0 -22px', scale: '.94 1.1', rotate: '-9deg', offset: .42 }, { translate: '0 3px', scale: '1.1 .86', rotate: '5deg', offset: .7 },
-      { translate: '0 0', scale: '1 1', rotate: '0deg' }
-    ], { duration: 618, easing: 'ease-out' });
+      { translate: '0 0', rotate: '0deg' }, { translate: '0 4px', offset: .16 },
+      { translate: '0 -22px', rotate: '-9deg', offset: .42 }, { translate: '0 3px', rotate: '5deg', offset: .7 },
+      { translate: '0 0', rotate: '0deg' }
+    ], { duration: 618, easing: 'ease-out', composite: 'add' });
   }
   document.addEventListener('click', event => {
     const person = event.target.closest?.('.person');
     if (person) hop(person);
     const copy = event.target.closest?.('.copy-button');
-    if (copy) copy.animate([{ scale: '1' }, { scale: '1.35', rotate: '-9deg', offset: .35 }, { scale: '.86', rotate: '0deg', offset: .62 }, { scale: '1.06', offset: .82 }, { scale: '1' }], { duration: 419, easing: 'ease-out' });
+    if (copy) copy.animate([{ translate: '0 0' }, { translate: '0 -9px', offset: .35 }, { translate: '0 4px', offset: .66 }, { translate: '0 0' }], { duration: 419, easing: 'ease-out' });
     const topic = event.target.closest?.('#guide-tabs button');
     if (topic) topic.animate([{ translate: '0 0' }, { translate: '14px 0' }, { translate: '-3px 0' }, { translate: '0 0' }], { duration: 379, easing: 'ease-out' });
   });
@@ -211,7 +217,7 @@
   addEventListener('resize', queueScroll, { passive: true });
   document.addEventListener('sh:viewchange', () => {
     queueScroll();
-    $('.site-header .brand svg')?.animate([{ scale: '1' }, { scale: '1.5' }, { scale: '.86' }, { scale: '1.18' }, { scale: '1' }], { duration: 618, easing: 'ease-out' });
+    $('.site-header .brand svg')?.animate([{ translate: '0 0' }, { translate: '0 -9px' }, { translate: '0 3px' }, { translate: '0 -4px' }, { translate: '0 0' }], { duration: 618, easing: 'ease-out' });
   });
   queueScroll();
 })();
