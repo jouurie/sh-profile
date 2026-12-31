@@ -144,6 +144,8 @@ body *:has(.nz[open]) { animation: none; transform: none; filter: none; contain:
 .nody-guide-choice > summary::-webkit-details-marker { display: none; }
 .nody-guide-choice + .nody-guide-choice > summary { border-top: 0; }
 .site-shell #guide-tabs .nody-guide-choice > summary { border-color: var(--line); --hover-move: translateX(0.5rem); }
+/* 항목이 옆으로 밀리는 0.5rem만큼 오른쪽을 비워 가로 막대가 생기지 않게 한다. */
+@media (min-width: 1040px) { .site-shell #guide-tabs { padding-right: 0.625rem; margin-right: -0.25rem; } }
 @media (min-width: 1040px) and (pointer: fine) { #guide-tabs .nody-guide-choice > summary { min-height: 2.25rem; padding: 0.4375rem 0.75rem 0.4375rem 0.5625rem; font-size: 0.875rem; } }
 .site-shell #guide-tabs .nody-guide-choice[open] > summary,
 .site-shell #guide:has(#guide-jump-recommended[open]) #guide-topic-recommended > summary,
@@ -156,10 +158,10 @@ body *:has(.nz[open]) { animation: none; transform: none; filter: none; contain:
   color: #fff;
   pointer-events: none;
 }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
 /* 본문 이동과 메뉴는 같은 details 그룹의 선택 상태를 쓴다. */
 .nody-guide-jump > summary { list-style: none; cursor: var(--sh-cur-act, pointer); }
 .nody-guide-jump > summary::-webkit-details-marker { display: none; }
-/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
 .nody-guide-jump > .guide-inline-link { display: inline-block; }
 .guide-inline-link.nody-link:active { background: var(--red); color: var(--paper); }
 @media (hover: hover) and (pointer: fine) { .guide-inline-link.nody-link:hover { background: var(--red); color: var(--paper); } }
