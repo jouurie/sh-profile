@@ -23,10 +23,11 @@
       before.setAttribute('aria-disabled', String(!overflow || nav.scrollLeft <= 1));
       after.setAttribute('aria-disabled', String(!overflow || nav.scrollLeft >= nav.scrollWidth - nav.clientWidth - 1));
     }
+    const stopsOf = () => [...nav.children].map(group => group.offsetLeft - nav.firstElementChild.offsetLeft);
     function move(event, direction) {
       event.preventDefault();
       if (event.currentTarget.getAttribute('aria-disabled') === 'true') return;
-      const stops = [...nav.children].map(group => group.offsetLeft - nav.firstElementChild.offsetLeft);
+      const stops = stopsOf();
       const target = direction > 0 ? stops.find(left => left > nav.scrollLeft + 1) : stops.findLast(left => left < nav.scrollLeft - 1);
       if (target !== undefined) window.SHMotion.glide(nav, 'scrollLeft', target);
     }
@@ -72,9 +73,10 @@
           return group;
         });
         nav.replaceChildren(...groups);
-        const active = nav.querySelector('[aria-current="page"]')?.closest('.sh-nav-group');
-        if (active) nav.scrollLeft = groups.indexOf(active) * nav.clientWidth;
       }
+      // 화면 크기가 바뀌면 묶음 너비도 바뀌므로, 묶음 수가 같아도 현재 메뉴가 든 묶음으로 다시 맞춘다
+      const active = nav.querySelector('[aria-current="page"]')?.closest('.sh-nav-group');
+      if (active) nav.scrollTo({left: active.offsetLeft - nav.firstElementChild.offsetLeft, behavior:'instant'});
       update();
     }
     before.addEventListener('click', event => move(event, -1));
@@ -82,13 +84,12 @@
     nav.addEventListener('scroll', update, {passive:true});
     new ResizeObserver(reflow).observe(rail);
     mobile.addEventListener('change', reflow);
-    window.shHeaderReflow = () => {
-      reflow();
-      const active = nav.querySelector('[aria-current="page"]')?.closest('.sh-nav-group');
-      if (active && mobile.matches) nav.scrollTo({left: active.offsetLeft - nav.firstElementChild.offsetLeft, behavior:'instant'});
-      update();
-    };
-    document.fonts.ready.then(() => window.shHeaderReflow());
+    // 높이만 바뀔 때는 묶음 중간에 멈춘 경우만 되돌린다. 직접 넘겨 본 묶음은 그대로 둔다
+    addEventListener('resize', () => requestAnimationFrame(() => {
+      if (mobile.matches && !stopsOf().some(left => Math.abs(left - nav.scrollLeft) < 2)) reflow();
+    }));
+    window.shHeaderReflow = reflow;
+    document.fonts.ready.then(reflow);
     reflow();
   }
 })();
