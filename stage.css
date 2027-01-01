@@ -270,6 +270,8 @@ html, body { overflow-x: clip; }
 .site-shell .world-grid h3 { margin-bottom: 0.375rem; color: var(--red); font: 400 1.375rem/1.35 var(--display); }
 .site-shell .world-grid > .file-section:last-child { background: none; }
 .site-shell #world-content .world-grid .secretary-art { border: 0; margin: 0 0 1.75rem; }
+.site-shell .world-grid > .file-section:last-child .text-block { padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.site-shell .world-grid > .file-section:last-child .text-block + .text-block { margin-top: 1.75rem; }
 .site-shell #world-content > .file-section { margin-top: 2.5rem; }
 .site-shell #world .ideas-grid { grid-template-columns: minmax(0, 1fr); gap: 2.25rem 2.5rem; }
 .site-shell #world .ideas-grid > .text-block {
@@ -344,9 +346,9 @@ html, body { overflow-x: clip; }
 .site-shell .person { grid-column: auto; grid-template: auto auto / minmax(0, 1fr); align-content: start; border: 0; padding: 0; gap: 0.875rem; background: none; overflow: clip; }
 .site-shell .person:nth-child(-n+3) { --ink: #171717; grid-template: auto / minmax(0, 30%) minmax(0, 1fr); color: var(--ink); background: none; }
 .site-shell .person:nth-child(3) { margin-bottom: 1rem; }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
 .site-shell .person:nth-child(n) > .person-mark { height: auto; min-height: 9.375rem; border: 0; background: transparent; align-items: end; }
 .site-shell .person-mark img { height: auto; aspect-ratio: 1; scale: 1.5; translate: 0 0.5625rem; transform-origin: 50% 78%; }
-/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
 .site-shell .person:nth-child(n+4) .person-mark img { width: 10.25rem; margin: 0 auto; scale: 1.12; translate: 0 0.75rem; transform-origin: 50% 100%; }
 .site-shell .person > div:last-child { min-width: 0; padding: 0; }
 .site-shell .person h2 { margin: 0 0 0.625rem; padding: 0; border: 0; font-size: 1.3125rem; line-height: 1.3; color: var(--red); }
@@ -363,7 +365,7 @@ html, body { overflow-x: clip; }
   .site-shell #world-content .world-grid > .file-section:nth-child(3) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-shell .world-grid > .file-section:nth-child(3) > h2 { grid-column: 1 / -1; }
   .site-shell .world-grid > .file-section:nth-child(3) .text-block + .text-block { margin-top: 0; }
-  .site-shell .world-grid > .file-section:last-child { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.75rem 2.5rem; }
+  .site-shell .world-grid > .file-section:last-child { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 2.5rem; }
   .site-shell #world-content .world-grid > .file-section:last-child > :is(h2, .secretary-art, .text-block:last-child) { grid-column: 1 / -1; margin: 0; }
   .site-shell .world-grid > .file-section:last-child .text-block + .text-block { margin-top: 0; }
   .site-shell #world .ideas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
